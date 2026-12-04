@@ -1,0 +1,145 @@
+"""Recover period, ridge width, and height from paired transmission scans."""
+from types import SimpleNamespace
+
+import numpy as np
+import torch
+from threadpoolctl import threadpool_limits
+
+from .model import ANGLES, WAVES, bound_geometry, decode_geometry, encode_geometry, optical_grid
+
+
+def _distances(training, queries):
+    """Squared distances between maps after pixelwise standardization on training data."""
+    train = training.reshape(len(training), -1)
+    query = queries.reshape(len(queries), -1)
+    distances = np.zeros((len(query), len(train)), dtype=np.float64)
+    with threadpool_limits(limits=2, user_api="blas"):
+        for start in range(0, train.shape[1], 512):
+            x = train[:, start:start + 512].astype(np.float64)
+            q = query[:, start:start + 512].astype(np.float64)
+            center = x.mean(axis=0)
+            scale = np.maximum(x.std(axis=0), 1e-8)
+            x -= center
+            x /= scale
+            q -= center
+            q /= scale
+            distances += np.sum(x * x, axis=1)[None, :]
+            distances += np.sum(q * q, axis=1)[:, None]
+            distances -= 2 * (q @ x.T)
+    return np.maximum(distances / train.shape[1], 0.)
+
+
+@torch.no_grad()
+def _library_starts(model, observed, coords, grid):
+    """Keep six separated candidate geometries from a library of 16,384 Sobol samples."""
+    shapes = torch.quasirandom.SobolEngine(3, scramble=True, seed=433).draw(16384).to(coords.device)
+    bound_geometry(shapes)
+    pixels = grid[::20, ::6].flatten()
+    points = coords[pixels]
+    spectra = []
+    for group in shapes.split(16384 // len(points)):
+        response = model(group.repeat_interleave(len(points), dim=0), points.repeat(len(group), 1))
+        spectra.append(response.reshape(len(group), -1))
+    distances = torch.cdist(observed[:, pixels].flatten(1), torch.cat(spectra))
+    choices = []
+    for _ in range(6):
+        selected = shapes[distances.argmin(1)]
+        choices.append(selected)
+        distances.masked_fill_(torch.cdist(selected, shapes) < .12, torch.inf)
+    return torch.stack(choices, dim=1)
+
+
+def _residuals(model, candidates, points, measured):
+    n, k, _ = candidates.shape
+    units = candidates.reshape(n*k, 3).repeat_interleave(len(points), 0)
+    powers = model(units, points.repeat(n*k, 1))[:, [0, 1]].reshape(n, k, len(points), 2)
+    return (powers - measured[:, None]).square().mean(dim=(-1, -2))
+
+
+def _fit_candidates(model, starts, observed, coords, ranking, samples):
+    candidates = torch.nn.Parameter(starts.clone())
+    bound_geometry(candidates)
+    optimizer = torch.optim.Adam([candidates], lr=.012)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, 80, eta_min=.001)
+    rows = torch.arange(len(starts), device=coords.device)
+    with torch.no_grad():
+        best, idx = _residuals(model, candidates, coords[ranking], observed[:, ranking]).min(1)
+        best_geom = candidates[rows, idx].clone()
+    for step, pixels in enumerate(samples, 1):
+        optimizer.zero_grad(set_to_none=True)
+        score = _residuals(model, candidates, coords[pixels], observed[:, pixels])
+        score.sum().backward()
+        optimizer.step()
+        bound_geometry(candidates)
+        schedule.step()
+        if step % 10 == 0:
+            with torch.no_grad():
+                error, idx = _residuals(model, candidates, coords[ranking], observed[:, ranking]).min(1)
+                best_geom = torch.where((error < best)[:, None], candidates[rows, idx], best_geom)
+                best = torch.minimum(best, error)
+    return decode_geometry(best_geom)
+
+
+def _refine(model, dimensions, measured, points):
+    """Refine each best candidate for 48 updates using the paired Huber objective."""
+    units = torch.nn.Parameter(encode_geometry(dimensions).clone())
+    optimizer = torch.optim.Adam([units], lr=.004)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, 48, eta_min=.00015)
+    best_loss = torch.full((len(units),), torch.inf, device=points.device)
+    best = units.detach().clone()
+    for step in range(49):
+        prediction = model(units.repeat_interleave(len(points), 0), points.repeat(len(units), 1))
+        errors = torch.nn.functional.huber_loss(prediction.reshape_as(measured), measured,
+                                                delta=.07, reduction="none")
+        score = errors.mean(dim=(1, 2))
+        with torch.no_grad():
+            best = torch.where((score < best_loss)[:, None], units, best)
+            best_loss = torch.minimum(best_loss, score)
+        if step == 48:
+            break
+        optimizer.zero_grad(set_to_none=True)
+        score.sum().backward()
+        optimizer.step()
+        bound_geometry(units)
+        schedule.step()
+    return decode_geometry(best)
+
+
+def recover(model, train_geometry, train_maps, query_maps, device):
+    """Fit [period, width, height] in nm for each query, using only training references.
+
+    Each mapping has TE and TM arrays of shape [gratings, 301 wavelengths, 51 angles],
+    in fractions of incident power. Supply queries in the archived order to reproduce
+    its exact random coordinate batches. The network weights are frozen during fitting.
+    """
+    train_geometry = np.asarray(train_geometry)
+    ntrain, nquery = len(train_geometry), len(query_maps["TE"])
+    if train_geometry.shape != (ntrain, 3) or ntrain < 4 or nquery == 0:
+        raise ValueError("Expected at least four training geometries with three dimensions and one query")
+    for mapping, n in ((train_maps, ntrain), (query_maps, nquery)):
+        if any(np.shape(mapping[p]) != (n, len(WAVES), len(ANGLES)) for p in ("TE", "TM")):
+            raise ValueError("TE and TM must both have shape [gratings, 301, 51]")
+    distances = sum(_distances(train_maps[p], query_maps[p]) for p in ("TE", "TM"))
+    near = np.argsort(distances, axis=1, kind="stable")[:, :4].copy()
+    reference = encode_geometry(torch.as_tensor(train_geometry, dtype=torch.float32, device=device))
+    starts = reference[torch.as_tensor(near, device=device)]
+    observed = np.stack([query_maps[p].reshape(nquery, -1) for p in ("TE", "TM")], axis=-1)
+    observed = torch.as_tensor(observed, dtype=torch.float32, device=device)
+    model.to(device).eval().requires_grad_(False)
+    coords = optical_grid(SimpleNamespace(wavelengths=WAVES, angles=ANGLES), device)
+    grid = torch.arange(len(coords), device=device).reshape(len(WAVES), len(ANGLES))
+    starts = torch.cat((starts, _library_starts(model, observed, coords, grid)), dim=1)
+    ranking = grid[::5, ::2].flatten()
+    generator = torch.Generator(device=device).manual_seed(43)
+    guesses = []
+    for start in range(0, nquery, 5):
+        samples = torch.randint(len(coords), (80, 192), generator=generator, device=device)
+        batch = slice(start, start + 5)
+        guesses.append(_fit_candidates(model, starts[batch], observed[batch], coords, ranking, samples))
+    guesses = torch.cat(guesses)
+    pixels = grid[::10, ::4].flatten()
+    result = []
+    for start in range(0, nquery, 12):
+        batch = slice(start, start + 12)
+        result.append(_refine(model, guesses[batch], observed[batch, pixels], coords[pixels]))
+    return torch.cat(result).cpu().numpy()
