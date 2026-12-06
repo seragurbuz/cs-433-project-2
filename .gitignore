@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+raw_gratings/
+expanded_study/data/staging/
+expanded_study/data/arrays.npz
+augmentation_study/results/
+*.tmp
+*.tmp.npz
+writing.pt
