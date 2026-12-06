@@ -11,6 +11,17 @@ from .inverse import recover
 from .predict import CHECKPOINT, DIMS, load_checkpoint, reference_data
 
 
+def geometry_metrics(predictions, truth):
+    if predictions.shape != truth.shape or not np.isfinite(predictions).all():
+        raise ValueError("Invalid inverse predictions")
+    errors = np.abs(predictions.astype(np.float64) - truth)
+    return {
+        "all_three_within_nm": {t: int((errors.max(axis=1) <= t).sum()) for t in (5, 10, 20, 50)},
+        "mean_absolute_error_nm": dict(zip(DIMS, errors.mean(axis=0).tolist(), strict=True)),
+        "overall_mae_nm": float(errors.mean()),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -23,14 +34,9 @@ def main():
     train, test = split["train"], split["test"]
     predictions = recover(model, geometry[train], {p: m[train] for p, m in maps.items()},
                           {p: m[test] for p, m in maps.items()}, args.device)
-    if predictions.shape != (len(test), 3) or not np.isfinite(predictions).all():
-        raise ValueError("Invalid inverse predictions")
-    errors = np.abs(predictions.astype(np.float64) - geometry[test])
     print(json.dumps({
         "epoch": state["epoch"], "test_gratings": len(test),
-        "all_three_within_nm": {t: int((errors.max(axis=1) <= t).sum()) for t in (5, 10, 20, 50)},
-        "mean_absolute_error_nm": dict(zip(DIMS, errors.mean(axis=0).tolist(), strict=True)),
-        "overall_mae_nm": float(errors.mean()),
+        **geometry_metrics(predictions, geometry[test]),
     }, indent=2))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -55,3 +55,38 @@ The training run uses 4,000 training gratings, 500 validation gratings and 500 t
 The inverse search samples optical coordinates in batches. The evaluation command preserves the archived test order. An individual scan fitted separately can give a slightly different estimate.
 
 [Split IDs](artifacts/split.npz) · [Run settings](artifacts/config.json) · [Training history](artifacts/history.csv) · [Test predictions](artifacts/test_predictions.csv) · [Full epoch-100 metrics and checkpoint SHA-256](artifacts/metrics.json)
+
+## Test robustness to measurement noise
+
+Run a clean baseline and three Gaussian noise levels on the same 500 test gratings.
+
+```sh
+python -m dense_mlp.evaluate_noise --data data --device cpu --sigmas 0.001 0.005 0.01
+```
+
+The standard deviations are in linear transmission units. For example, `0.01` means one percentage point. Noise is independent across pixels and polarizations. The checkpoint and training reference maps stay fixed. Within each seed, the script uses the same noise pattern at every level and scales its amplitude. By default the noisy values can extend outside `[0, 1]`. Use `--clip` to model a measurement pipeline that clips them.
+
+Use `--seeds 0 1 2 3 4` for five independent noise draws on the same test split. The JSON report retains each run and summarizes each noise level with the mean and sample standard deviation of MAE and the joint success percentages. The standard deviation is `null` when there is only one draw.
+
+```sh
+python -m dense_mlp.evaluate_noise --data data --device cpu --sigmas 0.01 --seeds 0 1 2 3 4 --output runs/noise_iid_sigma01_five_seeds.json
+```
+
+Add `--clip` and use a different output path to evaluate the same draws with clipping. Use `--noise-mode gain` to simulate a relative calibration or source-gain error. Each grating receives one Gaussian multiplier shared by all wavelengths, angles, and both polarizations. In this mode, `--sigmas 0.01` means a 1% relative gain standard deviation.
+
+For a quick check, use `--limit 5 --sigmas 0.01 --output runs/noise_smoke.json`. The full report defaults to `runs/noise_results.json` and includes per-grating predictions, per-parameter MAE, and joint tolerance counts. Use the same device for clean and noisy comparisons.
+
+Add `--resume` to reuse completed conditions in a saved report. The script checks the checkpoint hash, device, library versions, noise settings, and test IDs before appending missing runs.
+
+### CPU results
+
+These runs used the published epoch-100 checkpoint, the same 500 archived test geometries, PyTorch `2.15.0+cpu`, and NumPy `2.5.5`. Independent additive Gaussian noise was applied without clipping. Each noisy row reports the mean and sample standard deviation across seeds 0-4 on the fixed test set.
+
+| Noise standard deviation | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Overall MAE (nm) | All three within 10 nm (%) |
+|---:|---:|---:|---:|---:|---:|
+| 0 (clean) | 2.231 | 0.751 | 1.246 | 1.409 | 95.60 |
+| 0.001 | 2.179 ± 0.044 | 0.704 ± 0.020 | 1.176 ± 0.049 | 1.353 ± 0.033 | 96.28 ± 0.36 |
+| 0.005 | 2.305 ± 0.110 | 0.775 ± 0.087 | 1.209 ± 0.065 | 1.430 ± 0.069 | 96.00 ± 0.55 |
+| 0.010 | 2.294 ± 0.187 | 0.757 ± 0.104 | 1.176 ± 0.056 | 1.409 ± 0.097 | 96.12 ± 0.58 |
+
+These results describe the specified additive noise model on one fixed test set.
