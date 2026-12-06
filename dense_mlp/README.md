@@ -90,3 +90,29 @@ These runs used the published epoch-100 checkpoint, the same 500 archived test g
 | 0.010 | 2.294 ± 0.187 | 0.757 ± 0.104 | 1.176 ± 0.056 | 1.409 ± 0.097 | 96.12 ± 0.58 |
 
 These results describe the specified additive noise model on one fixed test set.
+
+## Test calibration offsets
+
+```sh
+python -m dense_mlp.evaluate_calibration --data data --device cpu
+```
+
+The default sweep tests wavelength offsets of ±0.5 and ±2 nm and incidence-angle offsets of ±0.1 and ±0.5°, one axis at a time. Each condition applies the same offset to all held-out TE and TM scans while the solver receives nominal coordinates. The training reference maps stay clean. All conditions, including the clean baseline, use the same interior grid of 1,002–1,598 nm and 1–49°. This leaves room for linear interpolation without extrapolating beyond the measured grid.
+
+`runs/calibration_results.json` records per-grating predictions, MAE, signed mean error, and joint tolerance counts. `--limit 5` runs a quick check. Use `--resume` with the same output file to retain completed conditions. Compare shifts against the clean baseline in this report, which uses the same cropped grid.
+
+### Calibration results on CPU
+
+Each condition used the same 500 held-out gratings and the archived epoch-100 checkpoint. The clean row uses the same interior grid as the shifted rows. Positive offsets sample transmission at higher physical wavelengths or angles and keep the nominal coordinates fixed.
+
+| Wavelength offset (nm) | Angle offset (deg) | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Period bias (nm) | All three within 5 nm | All three within 10 nm |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| +0 | +0 | 2.245 | 0.718 | 1.268 | -0.411 | 438/500 | 480/500 |
+| -2 | +0 | 2.444 | 1.004 | 1.755 | +0.708 | 433/500 | 479/500 |
+| -0.5 | +0 | 2.204 | 0.750 | 1.241 | -0.175 | 448/500 | 479/500 |
+| +0.5 | +0 | 2.251 | 0.709 | 1.217 | -0.581 | 447/500 | 481/500 |
+| +2 | +0 | 2.836 | 1.134 | 1.717 | -1.648 | 429/500 | 478/500 |
+| +0 | -0.5 | 3.628 | 1.103 | 1.396 | -2.434 | 417/500 | 474/500 |
+| +0 | -0.1 | 2.230 | 0.704 | 1.178 | -0.688 | 446/500 | 481/500 |
+| +0 | +0.1 | 2.237 | 0.680 | 1.148 | +0.004 | 446/500 | 482/500 |
+| +0 | +0.5 | 3.362 | 0.882 | 1.381 | +1.593 | 425/500 | 480/500 |

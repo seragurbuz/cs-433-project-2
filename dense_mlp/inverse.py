@@ -105,10 +105,10 @@ def _refine(model, dimensions, measured, points):
     return decode_geometry(best)
 
 
-def recover(model, train_geometry, train_maps, query_maps, device):
+def recover(model, train_geometry, train_maps, query_maps, device, *, wavelengths=WAVES, angles=ANGLES):
     """Fit [period, width, height] in nm for each query, using only training references.
 
-    Each mapping has TE and TM arrays of shape [gratings, 301 wavelengths, 51 angles],
+    Each mapping has TE and TM arrays of shape [gratings, wavelengths, angles],
     in fractions of incident power. Supply queries in the archived order to reproduce
     its exact random coordinate batches. The network weights are frozen during fitting.
     """
@@ -117,8 +117,8 @@ def recover(model, train_geometry, train_maps, query_maps, device):
     if train_geometry.shape != (ntrain, 3) or ntrain < 4 or nquery == 0:
         raise ValueError("Expected at least four training geometries with three dimensions and one query")
     for mapping, n in ((train_maps, ntrain), (query_maps, nquery)):
-        if any(np.shape(mapping[p]) != (n, len(WAVES), len(ANGLES)) for p in ("TE", "TM")):
-            raise ValueError("TE and TM must both have shape [gratings, 301, 51]")
+        if any(np.shape(mapping[p]) != (n, len(wavelengths), len(angles)) for p in ("TE", "TM")):
+            raise ValueError("TE and TM maps must match the supplied wavelength and angle axes")
     distances = sum(_distances(train_maps[p], query_maps[p]) for p in ("TE", "TM"))
     near = np.argsort(distances, axis=1, kind="stable")[:, :4].copy()
     reference = encode_geometry(torch.as_tensor(train_geometry, dtype=torch.float32, device=device))
@@ -126,8 +126,8 @@ def recover(model, train_geometry, train_maps, query_maps, device):
     observed = np.stack([query_maps[p].reshape(nquery, -1) for p in ("TE", "TM")], axis=-1)
     observed = torch.as_tensor(observed, dtype=torch.float32, device=device)
     model.to(device).eval().requires_grad_(False)
-    coords = optical_grid(SimpleNamespace(wavelengths=WAVES, angles=ANGLES), device)
-    grid = torch.arange(len(coords), device=device).reshape(len(WAVES), len(ANGLES))
+    coords = optical_grid(SimpleNamespace(wavelengths=wavelengths, angles=angles), device)
+    grid = torch.arange(len(coords), device=device).reshape(len(wavelengths), len(angles))
     starts = torch.cat((starts, _library_starts(model, observed, coords, grid)), dim=1)
     ranking = grid[::5, ::2].flatten()
     generator = torch.Generator(device=device).manual_seed(43)
