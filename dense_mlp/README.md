@@ -91,6 +91,24 @@ These runs used the published epoch-100 checkpoint, the same 500 archived test g
 
 These results describe the specified additive noise model on one fixed test set.
 
+### Scan-wide gain variation
+
+```sh
+python -m dense_mlp.evaluate_noise --data data --device cpu --noise-mode gain --sigmas 0.01 --seeds 0 1 2 3 4 --output runs/noise_gain_sigma01_five_seeds.json
+python -m dense_mlp.evaluate_noise --data data --device cpu --noise-mode gain --sigmas 0.02 --seeds 0 1 2 3 4 --output runs/noise_gain_sigma02_five_seeds.json
+```
+
+The gain experiment uses the same 500 gratings and clean CPU reference. Each grating receives a common relative gain across its TE and TM scans. The 1% and 2% conditions use the same five noise seeds and scale each draw by the indicated standard deviation. Clipping is disabled for all conditions. The additive standard deviation is one percentage point of transmission. The gain standard deviation is relative to each transmission value.
+
+| Condition | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Overall MAE (nm) | All three within 5 nm (%) | All three within 10 nm (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Clean | 2.231 | 0.751 | 1.246 | 1.409 | 88.60 | 95.60 |
+| Additive pixel noise, σ = 0.01 | 2.294 ± 0.187 | 0.757 ± 0.104 | 1.176 ± 0.056 | 1.409 ± 0.097 | 88.24 ± 0.86 | 96.12 ± 0.58 |
+| Relative gain, σ = 1% | 3.070 ± 0.087 | 1.124 ± 0.080 | 1.916 ± 0.112 | 2.036 ± 0.083 | 81.32 ± 1.20 | 91.48 ± 1.01 |
+| Relative gain, σ = 2% | 4.207 ± 0.137 | 1.735 ± 0.088 | 2.962 ± 0.166 | 2.968 ± 0.066 | 77.96 ± 0.38 | 86.72 ± 1.10 |
+
+At 2% gain variation, overall MAE was about 46% higher than at 1% and about twice the clean value. Joint success within 10 nm fell by 4.76 percentage points from 1% to 2% gain.
+
 ## Test calibration offsets
 
 ```sh
