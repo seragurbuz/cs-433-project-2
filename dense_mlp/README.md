@@ -178,3 +178,31 @@ All three conditions used the same 500 test gratings, four CPU threads, PyTorch 
 | 5 | 11 | 2.583 | 0.792 | 1.360 | 1.578 | 436/500 | 475/500 |
 
 At 5°, the scans contained about 78% fewer angle samples than the 1° scans. Joint success within 10 nm fell by one case, and height MAE rose by 0.096 nm.
+
+## Test spectral blur
+
+```sh
+python -m dense_mlp.evaluate_blur --source raw_gratings --data data --device cpu
+```
+
+Pass the downloaded dataset folder that contains `aSiH/TE` and `aSiH/TM` to `--source`. The sweep applies a Gaussian with a full width at half maximum (FWHM) of 0, 2, 4, 8, or 16 nm to each held-out TE and TM scan. The Gaussian averages linear zeroth-order transmission along wavelength at each angle. The 2 nm wavelength grid, all 51 angles, the sharp training reference maps, and the epoch-100 checkpoint are fixed. No extra measurement noise is added.
+
+The filter uses 14 extra native samples at each end of the 1,000–1,600 nm window and discards those samples afterwards. This keeps the same 301 wavelengths for every condition and avoids padding at the evaluated wavelengths. The script checks that every unfiltered test scan matches the corresponding prepared array exactly. The 2 nm FWHM kernel is narrow relative to the native sample spacing, so it is evaluated as a discrete filter on that grid.
+
+The default output is `runs/wavelength_blur_results.json`. It records predictions, MAE, signed bias, 90th-percentile absolute error, and tolerance counts. It also reports the change in each geometry's absolute error relative to the 0 nm run, grouped into thirds by true period, width, and height. Use `--limit 5` for a quick check or `--resume` to continue a saved run.
+
+### Spectral blur results on CPU
+
+All conditions used the same 500 held-out geometries as the noise, calibration, and sampling sweeps. The 0 nm predictions matched the clean noise run exactly. These runs used PyTorch `2.15.0+cpu`, two CPU threads, and NumPy `2.5.5`.
+
+| Gaussian FWHM (nm) | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Overall MAE (nm) | All three within 5 nm | All three within 10 nm |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 2.231 | 0.751 | 1.246 | 1.409 | 443/500 | 478/500 |
+| 2 | 2.126 | 0.658 | 1.117 | 1.300 | 445/500 | 483/500 |
+| 4 | 2.355 | 0.848 | 1.170 | 1.458 | 449/500 | 481/500 |
+| 8 | 2.036 | 0.667 | 1.120 | 1.274 | 451/500 | 484/500 |
+| 16 | 2.280 | 0.704 | 1.204 | 1.396 | 444/500 | 479/500 |
+
+Overall MAE varied between 1.274 and 1.458 nm across the blurred conditions. At 16 nm, height p90 rose from 2.622 to 2.933 nm. Height MAE increased by 0.14 nm in the tallest third (860–1,199 nm) and fell by 0.29 nm in the middle third (488–858 nm). Five gratings passed the joint 10 nm threshold only in the clean run, and six passed only at 16 nm FWHM.
+
+In an exploratory spectral check, the frozen MLP's blurred spectrum at the true geometry had lower mean TE/TM spectral RMSE than its blurred spectrum at the fitted geometry for nine of the ten most degraded cases checked at 8 and 16 nm. The comparison uses the same surrogate as the inverse fit. Independent re-simulation requires the dataset generator's modal solver and aSi-H material file.

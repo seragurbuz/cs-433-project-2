@@ -53,8 +53,8 @@ def manifest(folder):
     return paths
 
 
-def load_scan(path, pol, geometry=None):
-    """Return zeroth-order transmission at 1,000–1,600 nm and 0–50° in wavelength-major order."""
+def load_scan(path, pol, geometry=None, *, wavelength_slice=slice(250, 551)):
+    """Return zeroth-order transmission at 0–50° and the selected native wavelengths."""
     with np.load(path, allow_pickle=False) as data:
         if data["polarization"].item() != pol or data["material"].item() != "aSiH":
             raise ValueError(f"Incorrect material or polarization in {path}")
@@ -67,7 +67,7 @@ def load_scan(path, pol, geometry=None):
         if transmission.shape != (len(WAVELENGTHS), len(ANGLES), len(ORDERS)):
             raise ValueError(f"Unexpected transmission dimensions in {path}")
         zero = int(np.flatnonzero(ORDERS == 0)[0])
-        cropped = np.ascontiguousarray(transmission[250:551, :51, zero], dtype="<f4")
+        cropped = np.ascontiguousarray(transmission[wavelength_slice, :51, zero], dtype="<f4")
     if not np.isfinite(cropped).all():
         raise ValueError(f"Nonfinite transmission in {path}")
     return cropped
