@@ -134,3 +134,47 @@ Each condition used the same 500 held-out gratings and the archived epoch-100 ch
 | +0 | -0.1 | 2.230 | 0.704 | 1.178 | -0.688 | 446/500 | 481/500 |
 | +0 | +0.1 | 2.237 | 0.680 | 1.148 | +0.004 | 446/500 | 482/500 |
 | +0 | +0.5 | 3.362 | 0.882 | 1.381 | +1.593 | 425/500 | 480/500 |
+
+## Test wavelength sampling density
+
+```sh
+python -m dense_mlp.evaluate_resolution --data data --device cpu --threads 4
+```
+
+This compares wavelength intervals of 2, 4, and 8 nm over 1,000–1,600 nm. The solver uses all 51 angles, both polarizations, and the same held-out geometries at each interval. It selects the same wavelengths from the training reference maps and test scans. The archived checkpoint stays fixed.
+
+The solver uses common physical wavelength grids for candidate generation, ranking, and refinement at all three intervals. Adam still samples 192 available wavelength-angle points per step. The reported 2 nm baseline uses this same protocol. The JSON output records per-grating predictions, MAE, signed errors, 90th-percentile absolute error, and joint tolerance counts. Use `--limit 5` for a quick check or `--resume` to continue a saved run.
+
+### Wavelength sampling results on CPU
+
+All three conditions used the same 500 test gratings, four PyTorch CPU threads, and the archived epoch-100 checkpoint. The sampling grids start at 1,000 nm and select exact points from the native scans.
+
+| Wavelength interval | Wavelengths per angle | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Overall MAE (nm) | All three within 5 nm | All three within 10 nm |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 nm | 301 | 2.249 | 0.741 | 1.278 | 1.423 | 442/500 | 477/500 |
+| 4 nm | 151 | 2.191 | 0.693 | 1.205 | 1.363 | 447/500 | 478/500 |
+| 8 nm | 76 | 2.230 | 0.675 | 1.154 | 1.353 | 436/500 | 480/500 |
+
+The 8 nm grid retained roughly one quarter of the wavelength samples while maintaining joint success at 10 nm. Its joint success at 5 nm fell by six cases relative to the 2 nm grid. These results measure sampling density on clean simulated spectra at one grid alignment.
+
+## Test angle sampling density
+
+```sh
+python -m dense_mlp.evaluate_resolution --data data --device cpu --threads 4 --angle-steps 1 2 5
+```
+
+This sweep keeps all 301 wavelengths at 2 nm spacing and samples the 0–50° incidence-angle grid every 1, 2, or 5 degrees. Both polarizations use the same angle subset in the training reference maps and held-out scans. The epoch-100 checkpoint stays fixed. Candidate generation, ranking, and refinement use the same 10° grid in each condition. Adam samples from the available wavelength-angle pairs. Use the 1° row from this sweep as the baseline because it shares the same search grids.
+
+The sweep selects exact samples from clean simulated spectra with grids starting at 0°. The default output is `runs/angle_resolution_results.json`. It records the optical grids, per-grating predictions, absolute and signed error summaries, and joint tolerance counts.
+
+### Angle sampling results on CPU
+
+All three conditions used the same 500 test gratings, four CPU threads, PyTorch `2.15.0+cpu`, and NumPy `2.5.5`.
+
+| Angle interval (deg) | Angles per wavelength | Period MAE (nm) | Width MAE (nm) | Height MAE (nm) | Overall MAE (nm) | All three within 5 nm | All three within 10 nm |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 51 | 2.589 | 0.776 | 1.264 | 1.543 | 438/500 | 476/500 |
+| 2 | 26 | 2.643 | 0.771 | 1.283 | 1.566 | 438/500 | 474/500 |
+| 5 | 11 | 2.583 | 0.792 | 1.360 | 1.578 | 436/500 | 475/500 |
+
+At 5°, the scans contained about 78% fewer angle samples than the 1° scans. Joint success within 10 nm fell by one case, and height MAE rose by 0.096 nm.

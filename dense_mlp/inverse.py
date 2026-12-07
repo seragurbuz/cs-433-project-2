@@ -30,11 +30,11 @@ def _distances(training, queries):
 
 
 @torch.no_grad()
-def _library_starts(model, observed, coords, grid):
+def _library_starts(model, observed, coords, grid, wavelength_stride, angle_stride):
     """Keep six separated candidate geometries from a library of 16,384 Sobol samples."""
     shapes = torch.quasirandom.SobolEngine(3, scramble=True, seed=433).draw(16384).to(coords.device)
     bound_geometry(shapes)
-    pixels = grid[::20, ::6].flatten()
+    pixels = grid[::wavelength_stride, ::angle_stride].flatten()
     points = coords[pixels]
     spectra = []
     for group in shapes.split(16384 // len(points)):
@@ -105,12 +105,14 @@ def _refine(model, dimensions, measured, points):
     return decode_geometry(best)
 
 
-def recover(model, train_geometry, train_maps, query_maps, device, *, wavelengths=WAVES, angles=ANGLES):
+def recover(model, train_geometry, train_maps, query_maps, device, *, wavelengths=WAVES, angles=ANGLES,
+            wavelength_strides=(20, 5, 10), angle_strides=(6, 2, 4)):
     """Fit [period, width, height] in nm for each query, using only training references.
 
     Each mapping has TE and TM arrays of shape [gratings, wavelengths, angles],
     in fractions of incident power. Supply queries in the archived order to reproduce
     its exact random coordinate batches. The network weights are frozen during fitting.
+    The wavelength and angle strides control the candidate library, ranking and refinement grids.
     """
     train_geometry = np.asarray(train_geometry)
     ntrain, nquery = len(train_geometry), len(query_maps["TE"])
@@ -128,8 +130,10 @@ def recover(model, train_geometry, train_maps, query_maps, device, *, wavelength
     model.to(device).eval().requires_grad_(False)
     coords = optical_grid(SimpleNamespace(wavelengths=wavelengths, angles=angles), device)
     grid = torch.arange(len(coords), device=device).reshape(len(wavelengths), len(angles))
-    starts = torch.cat((starts, _library_starts(model, observed, coords, grid)), dim=1)
-    ranking = grid[::5, ::2].flatten()
+    library_waves, ranking_waves, refinement_waves = wavelength_strides
+    library_angles, ranking_angles, refinement_angles = angle_strides
+    starts = torch.cat((starts, _library_starts(model, observed, coords, grid, library_waves, library_angles)), dim=1)
+    ranking = grid[::ranking_waves, ::ranking_angles].flatten()
     generator = torch.Generator(device=device).manual_seed(43)
     guesses = []
     for start in range(0, nquery, 5):
@@ -137,7 +141,7 @@ def recover(model, train_geometry, train_maps, query_maps, device, *, wavelength
         batch = slice(start, start + 5)
         guesses.append(_fit_candidates(model, starts[batch], observed[batch], coords, ranking, samples))
     guesses = torch.cat(guesses)
-    pixels = grid[::10, ::4].flatten()
+    pixels = grid[::refinement_waves, ::refinement_angles].flatten()
     result = []
     for start in range(0, nquery, 12):
         batch = slice(start, start + 12)
