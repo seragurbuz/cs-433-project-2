@@ -22,7 +22,11 @@ The example contains two numerical transmission arrays from a fold 1 test gratin
 | Three-CNN average | 95.72% | 3.63 nm |
 | CNN average with limited local correction | 97.14% | 2.79 nm |
 
-The last variant also uses labeled training scans. Its correction was chosen after inspecting failures and needs independent validation. All results are for clean simulations.
+The last variant also uses labeled training scans. Its correction was chosen after inspecting failures and needs independent validation. The table covers clean simulations.
+
+### Measurement robustness
+
+On the same 500 held-out gratings used by the dense MLP, the CNN ensemble recovered all three dimensions within ±10 nm in **79.6%** of clean cases. Independent pixel noise (σ = 0.01) barely changed this rate (78.36%), while 2% shared gain variation reduced it to 65.08%. Doubling wavelength spacing caused a larger drop to 57.0%. See the [five experiment summaries and detailed results](direct_image/robustness/README.md#key-findings).
 
 ## Reproduce and inspect
 
