@@ -1,0 +1,18 @@
+{
+  "0000": "old_arch_short",
+  "0001": "factor_0001",
+  "0010": "factor_0010",
+  "0011": "factor_0011",
+  "0100": "factor_0100",
+  "0101": "factor_0101",
+  "0110": "factor_0110",
+  "0111": "factor_0111",
+  "1000": "factor_1000",
+  "1001": "factor_1001",
+  "1010": "factor_1010",
+  "1011": "short_narrow",
+  "1100": "factor_1100",
+  "1101": "short_relu",
+  "1110": "short_head",
+  "1111": "short"
+}
