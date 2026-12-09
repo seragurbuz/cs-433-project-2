@@ -18,6 +18,7 @@ DIMS = ("period_nm", "width_nm", "height_nm")
 
 
 def load_checkpoint(path, device):
+    """Return the frozen model and the saved state containing its split and epoch."""
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     state = torch.load(path, weights_only=True, map_location="cpu")
@@ -27,6 +28,7 @@ def load_checkpoint(path, device):
 
 
 def reference_data(directory, state):
+    """Return the checkpoint split, geometry rows in nm, and memory-mapped TE/TM arrays."""
     split = split_ids()
     for name, indices in split.items():
         np.testing.assert_array_equal(indices, state[name + "_ids"])
@@ -39,6 +41,7 @@ def reference_data(directory, state):
 
 
 def main():
+    """Predict transmission at one point or recover a geometry from paired scan files."""
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--point", type=float, nargs=5,

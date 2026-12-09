@@ -2,9 +2,20 @@
 
 This folder contains the **final checkpoint from epoch 100**. Its 50,562-parameter network takes period, width as a fraction of period, height, wavelength and angle as inputs. Four dense layers of 128 SiLU units predict the zeroth-order transmitted fractions for TE and TM. To recover an unknown grating, the inverse solver tries candidate geometries, compares the predicted transmission with both scans, and refines the best fit.
 
+## Quick start
+
+Run the commands below from the repository root. The default `data/` and `runs/` paths are relative to that directory. The shipped checkpoint and split are resolved from `dense_mlp/artifacts/` inside the package.
+
+| Goal | Inputs | Device |
+|---|---|---|
+| [Check the installation with one prediction](#run-the-checkpoint) | Shipped checkpoint | CPU or CUDA |
+| [Recover a geometry or evaluate the checkpoint](#infer-dimensions-evaluate-or-retrain) | [Prepared data](#prepare-the-paired-scans) and the shipped checkpoint. A single-geometry fit also takes a native TE/TM scan pair. | CPU or CUDA |
+| [Retrain the model](#infer-dimensions-evaluate-or-retrain) | Prepared data and the shipped split | CUDA |
+| [Run the robustness experiments](#test-robustness-to-measurement-noise) | Prepared data and the shipped checkpoint. The blur experiment also reads native scans. | CPU or CUDA |
+
 ## Run the checkpoint
 
-Run these commands from the repository root. The experiment used Python 3.14.3 and PyTorch 2.11.0 with CUDA 13.0. Inference supports CPU and CUDA. Reproducing training requires a CUDA-enabled PyTorch installation.
+Install the packages from [requirements.txt](requirements.txt) and run the checkpoint-only example. The archived training run used Python 3.14.3, NumPy 2.4.2, and PyTorch `2.11.0+cu130`. The CPU robustness tables were generated separately with NumPy 2.5.5 and PyTorch `2.15.0+cpu`.
 
 ```sh
 python -m pip install -r dense_mlp/requirements.txt
@@ -25,6 +36,8 @@ python -m dense_mlp.prepare --source raw_gratings --output data
 
 Preparation checks grating identities and transmission array fingerprints, extracts wavelengths 1,000–1,600 nm and incidence angles 0–50°, and writes `geometry.npy`, `TE.npy` and `TM.npy`. Each polarization map has 301 wavelengths and 51 angles. [Pinned dataset](https://huggingface.co/datasets/phdmustafayucel/rectangular_ridges/tree/b97d341ca60ad8731686161b962da9525164ec69)
 
+The downloaded TE and TM files take about 9.6 GiB on disk. The prepared arrays take about 586 MiB. The archived split refers to rows in the prepared order, which preserves the original 700 geometry rows first and sorts the remaining rows by period, width, and height.
+
 ## Infer dimensions, evaluate or retrain
 
 Estimate period, width and height in nm from a pair of native TE and TM files for the same grating. The example uses a held-out geometry. The solver uses only training scans in its reference library.
@@ -40,7 +53,11 @@ python -m dense_mlp.evaluate --data data --output runs/test_predictions.csv
 python -m dense_mlp.train --data data --output runs/dense_mlp
 ```
 
-The training run uses 4,000 training gratings, 500 validation gratings and 500 test gratings. Each of the 100 epochs visits every training grating and optical coordinate once. The batch size is 3,072 paired transmission samples. AdamW minimizes the joint mean squared error, with a cosine learning-rate schedule from 0.0017 to 0.000102. The trainer resumes from the latest checkpoint in its output directory. A fresh run writes the requested final weights to `runs/dense_mlp/checkpoints/epoch_100.pt`.
+The split is by geometry, with 4,000 training gratings, 500 validation gratings and 500 test gratings. Each of the 100 epochs visits every training grating and optical coordinate once. The batch size is 3,072 paired transmission samples. AdamW minimizes the joint mean squared transmission error with a cosine learning-rate schedule from 0.0017 to 0.000102. Training uses seed `42` for model initialization and `433` for shuffling. The inverse solver uses seed `433` for the Sobol candidate library and `43` for coordinate sampling.
+
+The trainer resumes from `checkpoints/last.pt` inside its output directory. Use a new `--output` directory for a fresh run. It writes `best.pt` when validation optical MSE improves and `epoch_100.pt` at the end. The published benchmark uses epoch 100. The lowest validation optical MSE in the archived history occurred at epoch 99.
+
+The archived training loop took about 8 min 38 sec on an NVIDIA GeForce RTX 5070 Laptop GPU, excluding data preparation and evaluation. The float32 training and validation target tensors alone account for about 527 MiB of GPU memory. Total use also includes optimizer state, shuffle indices, and CUDA graph buffers. A full inverse evaluation fits 500 geometries and its runtime depends on the device.
 
 ## Held-out performance at epoch 100
 
@@ -52,9 +69,29 @@ The training run uses 4,000 training gratings, 500 validation gratings and 500 t
 | Mean absolute error across all three dimensions | 1.47 nm |
 | Period / width / height mean absolute errors | 2.34 / 0.86 / 1.20 nm |
 
-The inverse search samples optical coordinates in batches. The evaluation command preserves the archived test order. An individual scan fitted separately can give a slightly different estimate.
+This table reports the archived epoch-100 benchmark. The CPU robustness sections below report their own clean baselines on the same test geometries. The inverse search samples optical coordinates in batches, so fitting a single scan can give a slightly different estimate. The evaluation command preserves the archived test order.
 
-[Split IDs](artifacts/split.npz) · [Run settings](artifacts/config.json) · [Training history](artifacts/history.csv) · [Test predictions](artifacts/test_predictions.csv) · [Full epoch-100 metrics and checkpoint SHA-256](artifacts/metrics.json)
+## Shipped artifacts
+
+| File | Origin and use |
+|---|---|
+| [split.npz](artifacts/split.npz) | Exact train, validation, and test row IDs from the original split. Training reuses them, and evaluation checks them against the IDs stored in the checkpoint. |
+| [epoch_100.pt](artifacts/epoch_100.pt) | Final checkpoint from the archived training run. The training command writes a new checkpoint to `runs/dense_mlp/checkpoints/epoch_100.pt`. |
+| [config.json](artifacts/config.json) and [history.csv](artifacts/history.csv) | Original training settings and per-epoch losses, learning rates, and elapsed times. The training command writes both files to its output directory. |
+| [test_predictions.csv](artifacts/test_predictions.csv) | Archived predictions and optical errors for the 500 test geometries. The evaluation command writes geometry IDs, labels, and predictions to `runs/test_predictions.csv` for a new run. |
+| [metrics.json](artifacts/metrics.json) | Published geometry metrics, optical metrics at true and fitted geometries, and the checkpoint SHA-256. The evaluation command recomputes the geometry metrics and prints them as JSON. |
+
+## Code overview
+
+| File | Role |
+|---|---|
+| [prepare.py](prepare.py) | Pairs native TE/TM scans, checks data fingerprints, and writes aligned arrays. |
+| [model.py](model.py) | Defines the forward MLP, the optical grid, and the geometry transforms and bounds. |
+| [train.py](train.py) | Trains the forward MLP, evaluates validation loss, and saves or resumes checkpoints. |
+| [inverse.py](inverse.py) | Finds candidate geometries from training scans and Sobol samples, then refines them against the measured transmission. |
+| [predict.py](predict.py) | Runs a forward prediction at one optical coordinate or an inverse fit from a scan pair. |
+| [evaluate.py](evaluate.py) | Evaluates inverse recovery on the archived test split and exports geometry predictions. |
+| [evaluate_noise.py](evaluate_noise.py), [evaluate_calibration.py](evaluate_calibration.py), [evaluate_resolution.py](evaluate_resolution.py), [evaluate_blur.py](evaluate_blur.py) | Run the noise, calibration, sampling-density, and spectral-blur sweeps. |
 
 ## Test robustness to measurement noise
 
@@ -66,7 +103,7 @@ python -m dense_mlp.evaluate_noise --data data --device cpu --sigmas 0.001 0.005
 
 The standard deviations are in linear transmission units. For example, `0.01` means one percentage point. Noise is independent across pixels and polarizations. The checkpoint and training reference maps stay fixed. Within each seed, the script uses the same noise pattern at every level and scales its amplitude. By default the noisy values can extend outside `[0, 1]`. Use `--clip` to model a measurement pipeline that clips them.
 
-Use `--seeds 0 1 2 3 4` for five independent noise draws on the same test split. The JSON report retains each run and summarizes each noise level with the mean and sample standard deviation of MAE and the joint success percentages. The standard deviation is `null` when there is only one draw.
+Add `--seeds 0 1 2 3 4` to the command above to reproduce the CPU table with five independent noise draws per level on the same test split. The JSON report retains each run and summarizes each noise level with the mean and sample standard deviation of MAE and the joint success percentages. The standard deviation is `null` when there is only one draw.
 
 ```sh
 python -m dense_mlp.evaluate_noise --data data --device cpu --sigmas 0.01 --seeds 0 1 2 3 4 --output runs/noise_iid_sigma01_five_seeds.json
@@ -112,7 +149,7 @@ At 2% gain variation, overall MAE was about 46% higher than at 1% and about twic
 ## Test calibration offsets
 
 ```sh
-python -m dense_mlp.evaluate_calibration --data data --device cpu
+python -m dense_mlp.evaluate_calibration --data data --device cpu --threads 4
 ```
 
 The default sweep tests wavelength offsets of ±0.5 and ±2 nm and incidence-angle offsets of ±0.1 and ±0.5°, one axis at a time. Each condition applies the same offset to all held-out TE and TM scans while the solver receives nominal coordinates. The training reference maps stay clean. All conditions, including the clean baseline, use the same interior grid of 1,002–1,598 nm and 1–49°. This leaves room for linear interpolation without extrapolating beyond the measured grid.

@@ -21,12 +21,14 @@ MAX_LR, MIN_LR = .0017, .000102
 
 
 def write_checkpoint(path, payload):
+    """Replace the checkpoint only after the new file has been written."""
     temp = path.with_suffix(".tmp")
     torch.save(payload, temp)
     os.replace(temp, path)
 
 
 def write_history(path, history):
+    """Write the completed epochs to CSV, then replace the previous file."""
     temp = path.with_suffix(".tmp")
     with temp.open("w", newline="", encoding="utf-8") as output:
         writer = csv.DictWriter(output, fieldnames=history[0].keys())
@@ -36,7 +38,11 @@ def write_history(path, history):
 
 
 def load_partition(data, ids, geometry, device):
-    # Only train and validation IDs ever enter this function.
+    """Load normalized geometries and [gratings * optical points, 2] targets.
+
+    The targets are grouped by grating, then by wavelength and angle.
+    The two columns hold TE and TM transmission fractions.
+    """
     units = encode_geometry(torch.as_tensor(geometry[ids], dtype=torch.float32, device=device))
     maps = []
     for name in ("TE", "TM"):
@@ -49,6 +55,7 @@ def load_partition(data, ids, geometry, device):
 
 @torch.inference_mode()
 def validation(model, units, target, coords):
+    """Score the full validation grid in chunks and return joint MSE and TE/TM RMSEs."""
     error = torch.zeros(2, dtype=torch.float64, device=target.device)
     for start in range(0, len(target), 32768):
         flat = torch.arange(start, min(start + 32768, len(target)), device=target.device)
@@ -59,6 +66,7 @@ def validation(model, units, target, coords):
 
 
 def train(data, output):
+    """Train the model on CUDA using the archived split and resume if saved."""
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for this run")
     torch.set_float32_matmul_precision("high")
@@ -113,6 +121,7 @@ def train(data, output):
         model.load_state_dict(state["weights"])
         optimizer.load_state_dict(state["optimizer"])
         optimizer.param_groups[0]["lr"] = lr
+        # Continue the same sequence of epoch permutations after resume.
         shuffle.set_state(state["shuffling_rng"])
         history = state["history"]
         write_history(output / "history.csv", history)
@@ -121,6 +130,7 @@ def train(data, output):
         print("Training is complete.", flush=True)
         return
 
+    # CUDA graph replay reuses these buffers, updating the counters on the device.
     batch_step = torch.tensor(len(history)*updates, dtype=torch.float64, device=device)
     order = torch.empty(train_size, dtype=torch.int32, device=device)
     offset = torch.zeros((), dtype=torch.int32, device=device)
@@ -130,7 +140,9 @@ def train(data, output):
     graph = None
 
     def optimization_step(indices):
+        """Update the weights for the current batch in the shuffled epoch order."""
         flat = torch.index_select(order, 0, offset + indices)
+        # A flat index selects one grating and one point on its optical grid.
         geom = torch.index_select(units, 0, flat // points)
         optical = torch.index_select(coords, 0, flat % points)
         expected = torch.index_select(target, 0, flat)
@@ -169,6 +181,7 @@ def train(data, output):
                 optimization_step(full_indices)
         for _ in range(warmups, batches):
             graph.replay()
+        # The captured graph expects a full batch. Run the smaller final batch directly.
         if tail:
             optimization_step(tail_indices)
         train_mse = float(epoch_sse.item() / train_size)

@@ -15,11 +15,16 @@ from .predict import CHECKPOINT, DIMS, load_checkpoint, reference_data
 
 
 WAVE_STEP, ANGLE_STEP = int(WAVES[1] - WAVES[0]), int(ANGLES[1] - ANGLES[0])
+# Leave one grid point at each edge for interpolation in either direction.
 INNER_WAVES, INNER_ANGLES = WAVES[1:-1], ANGLES[1:-1]
 
 
 def shifted_scan(scan, wavelength_nm, angle_deg):
-    """Sample T(lambda + delta_lambda, theta + delta_theta) at the nominal interior grid."""
+    """Interpolate [gratings, wavelengths, angles] along one axis on the interior grid.
+
+    A positive offset samples a higher wavelength or angle while keeping the nominal
+    coordinate labels unchanged. Zero offsets return the clean interior slice.
+    """
     center = scan[:, 1:-1, 1:-1]
     if wavelength_nm:
         neighbor = scan[:, 2:, 1:-1] if wavelength_nm > 0 else scan[:, :-2, 1:-1]
@@ -33,6 +38,7 @@ def shifted_scan(scan, wavelength_nm, angle_deg):
 
 
 def main():
+    """Compare geometry recovery across one-axis calibration offsets."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)

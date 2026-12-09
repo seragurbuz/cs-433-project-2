@@ -29,16 +29,19 @@ HASHES = {
 
 
 def split_ids():
+    """Return the archived train, validation, and test row IDs in their saved order."""
     with np.load(ARTIFACTS / "split.npz", allow_pickle=False) as saved:
         split = {key: saved[key] for key in ("train", "val", "test")}
     for key, expected in (("train", 4000), ("val", 500), ("test", 500)):
         if split[key].shape != (expected,) or not np.issubdtype(split[key].dtype, np.integer):
             raise ValueError(f"Unexpected {key} split")
+    # Every prepared row must appear exactly once across the three splits.
     np.testing.assert_array_equal(np.sort(np.concatenate(list(split.values()))), np.arange(N_GEOMETRIES))
     return split
 
 
 def manifest(folder):
+    """Map (period, width, height) tuples in nm to native scan files for one polarization."""
     with (folder / "geometries.csv").open(newline="", encoding="utf-8-sig") as handle:
         rows = sorted(csv.DictReader(handle), key=lambda r: int(r["index"]))
     if [int(r["index"]) for r in rows] != list(range(N_GEOMETRIES)):
@@ -54,7 +57,11 @@ def manifest(folder):
 
 
 def load_scan(path, pol, geometry=None, *, wavelength_slice=slice(250, 551)):
-    """Return zeroth-order transmission at 0–50° and the selected native wavelengths."""
+    """Read a [wavelengths, angles] array of linear zeroth-order transmission.
+
+    The default window is 1,000–1,600 nm and 0–50°. If provided, geometry must
+    match the metadata in the file.
+    """
     with np.load(path, allow_pickle=False) as data:
         if data["polarization"].item() != pol or data["material"].item() != "aSiH":
             raise ValueError(f"Incorrect material or polarization in {path}")
@@ -74,6 +81,7 @@ def load_scan(path, pol, geometry=None, *, wavelength_slice=slice(250, 551)):
 
 
 def verify_array(values, name):
+    """Check an array's shape, layout, and content hash against the pinned release."""
     shape = (N_GEOMETRIES, 3) if name == "geometry" else (N_GEOMETRIES, 301, 51)
     if values.shape != shape or values.dtype != np.dtype("<f4") or not values.flags.c_contiguous:
         raise ValueError(f"Incorrect shape, layout or dtype for {name}.npy")
@@ -82,6 +90,7 @@ def verify_array(values, name):
 
 
 def write_scans(path, keys, lookup, pol):
+    """Write one polarization to disk one grating at a time in checkpoint row order."""
     values = np.lib.format.open_memmap(path, mode="w+", dtype="<f4", shape=(len(keys), 301, 51))
     try:
         for index, geometry in enumerate(keys):
@@ -95,6 +104,7 @@ def write_scans(path, keys, lookup, pol):
 
 
 def prepare(source, output):
+    """Verify existing arrays and build missing ones from the downloaded scans."""
     existing = set()
     for name in HASHES:
         path = output / f"{name}.npy"

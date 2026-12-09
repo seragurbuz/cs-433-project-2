@@ -12,6 +12,10 @@ from .predict import CHECKPOINT, DIMS, load_checkpoint, reference_data
 
 
 def geometry_metrics(predictions, truth):
+    """Score matching [gratings, 3] geometry arrays in nm.
+
+    A grating passes a tolerance when each of its three errors is within that limit.
+    """
     if predictions.shape != truth.shape or not np.isfinite(predictions).all():
         raise ValueError("Invalid inverse predictions")
     errors = np.abs(predictions.astype(np.float64) - truth)
@@ -23,6 +27,7 @@ def geometry_metrics(predictions, truth):
 
 
 def main():
+    """Fit the archived test scans with training references and report geometry errors."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)

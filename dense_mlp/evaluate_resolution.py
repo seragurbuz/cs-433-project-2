@@ -21,6 +21,7 @@ FIXED_ANGLE_STEP = 10  # Degrees. All three angle grids contain these points.
 
 
 def main():
+    """Compare geometry recovery as wavelength or angle sample spacing increases."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
@@ -82,8 +83,10 @@ def main():
         angle_slice = slice(None, None, step // int(ANGLES[1] - ANGLES[0])) if angle_sweep else slice(None)
         wavelengths, angles = WAVES[wave_slice], ANGLES[angle_slice]
         coordinates = angles if angle_sweep else wavelengths
+        # Convert fixed physical search spacings into strides on the current grid.
         wave_strides = tuple(stage_step // wave_step for stage_step in FIXED_WAVELENGTH_STEPS)
         angle_strides = (FIXED_ANGLE_STEP // step,) * 3 if angle_sweep else (6, 2, 4)
+        # The reference library and the query scans must use the same optical points.
         library = {pol: values[train, wave_slice, angle_slice] for pol, values in scans.items()}
         measured = {pol: values[test, wave_slice, angle_slice] for pol, values in scans.items()}
         print(f"Evaluating {step} {unit} spacing ({len(coordinates)} samples) on {len(test)} gratings", flush=True)

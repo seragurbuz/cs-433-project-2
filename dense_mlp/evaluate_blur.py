@@ -19,11 +19,16 @@ DEFAULT_FWHMS = (0, 2, 4, 8, 16)
 WAVE_STEP_NM = int(WAVES[1] - WAVES[0])
 FWHM_TO_SIGMA = 1 / (2 * np.sqrt(2 * np.log(2)))
 TRUNCATE = 4
+# Even the widest Gaussian must use real scan points at the edges of the output window.
 MARGIN = int(TRUNCATE * max(DEFAULT_FWHMS) * FWHM_TO_SIGMA / WAVE_STEP_NM + 0.5)
 
 
 def blur_wavelength(scan, fwhm_nm):
-    """Convolve linear T along wavelength, then discard the native margins."""
+    """Blur linear transmission along wavelength in [gratings, wavelengths, angles].
+
+    The input includes MARGIN samples on both wavelength ends. The output contains
+    only the center window, with angle sampling unchanged.
+    """
     center = scan[:, MARGIN:-MARGIN, :]
     sigma = fwhm_nm * FWHM_TO_SIGMA / WAVE_STEP_NM
     radius = int(TRUNCATE * sigma + 0.5)
@@ -40,6 +45,7 @@ def blur_wavelength(scan, fwhm_nm):
 
 
 def read_test_scans(source, maps, test, truth):
+    """Load native test scans with margins and verify the center against prepared data."""
     first = np.searchsorted(WAVELENGTHS, WAVES[0]) - MARGIN
     wavelength_slice = slice(first, first + len(WAVES) + 2 * MARGIN)
     scans = {}
@@ -67,6 +73,7 @@ def paired_changes(delta, truth):
 
 
 def main():
+    """Compare clean and blurred test scans at the same wavelength and angle samples."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True, help="Downloaded release containing aSiH/TE and aSiH/TM")
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -127,6 +134,7 @@ def main():
         metrics = geometry_metrics(prediction, truth)
         error = prediction.astype(np.float64) - truth
         absolute = np.abs(error)
+        # Positive deltas mean the fit got worse for that geometry and dimension.
         if fwhm == 0:
             delta = np.zeros_like(absolute)
         else:

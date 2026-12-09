@@ -11,13 +11,14 @@ ANGLES = np.arange(51)            # degrees
 
 
 def encode_geometry(dimensions):
-    """Convert (period, width, height) in nm to normalized search coordinates."""
+    """Convert nm dimensions to normalized period, width-to-period ratio, and height."""
     period, width, height = dimensions.unbind(-1)
     return torch.stack(((period - 200) / 800, (width / period - 0.2) / 0.6,
                         (height - 100) / 1100), dim=-1)
 
 
 def decode_geometry(unit):
+    """Convert normalized search coordinates back to period, width, and height in nm."""
     period, fill, height = unit.unbind(-1)
     period = 200 + 800 * period
     return torch.stack((period, period * (0.2 + 0.6 * fill), 100 + 1100 * height), dim=-1)
@@ -53,7 +54,9 @@ class DenseMLP(nn.Module):
         self.network = nn.Sequential(*layers, nn.Linear(128, 2), nn.Sigmoid())
 
     def forward(self, unit, coords):
+        """Return [TE, TM] transmission fractions for a geometry at each optical point."""
         wavelength, theta = coords.unbind(-1)
+        # Scale geometry and optical inputs to roughly [-1, 1] on the training grid.
         optical = torch.stack(((wavelength - 1300) / 300, theta / math.radians(25) - 1), -1)
         return self.network(torch.cat((unit * 2 - 1, optical), -1))
 

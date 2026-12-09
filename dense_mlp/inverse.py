@@ -9,10 +9,11 @@ from .model import ANGLES, WAVES, bound_geometry, decode_geometry, encode_geomet
 
 
 def _distances(training, queries):
-    """Squared distances between maps after pixelwise standardization on training data."""
+    """Compare squared map distances after scaling each pixel using training statistics."""
     train = training.reshape(len(training), -1)
     query = queries.reshape(len(queries), -1)
     distances = np.zeros((len(query), len(train)), dtype=np.float64)
+    # Process pixel blocks so the distance calculation needs less temporary memory.
     with threadpool_limits(limits=2, user_api="blas"):
         for start in range(0, train.shape[1], 512):
             x = train[:, start:start + 512].astype(np.float64)
@@ -45,11 +46,13 @@ def _library_starts(model, observed, coords, grid, wavelength_stride, angle_stri
     for _ in range(6):
         selected = shapes[distances.argmin(1)]
         choices.append(selected)
+        # Spread the starts across different parts of the normalized geometry space.
         distances.masked_fill_(torch.cdist(selected, shapes) < .12, torch.inf)
     return torch.stack(choices, dim=1)
 
 
 def _residuals(model, candidates, points, measured):
+    """Return one MSE per query and candidate, averaged over points and polarizations."""
     n, k, _ = candidates.shape
     units = candidates.reshape(n*k, 3).repeat_interleave(len(points), 0)
     powers = model(units, points.repeat(n*k, 1))[:, [0, 1]].reshape(n, k, len(points), 2)
@@ -57,6 +60,7 @@ def _residuals(model, candidates, points, measured):
 
 
 def _fit_candidates(model, starts, observed, coords, ranking, samples):
+    """Fit every start and keep the best geometry found for each query."""
     candidates = torch.nn.Parameter(starts.clone())
     bound_geometry(candidates)
     optimizer = torch.optim.Adam([candidates], lr=.012)
@@ -72,6 +76,7 @@ def _fit_candidates(model, starts, observed, coords, ranking, samples):
         optimizer.step()
         bound_geometry(candidates)
         schedule.step()
+        # A fixed ranking grid makes scores comparable across random update batches.
         if step % 10 == 0:
             with torch.no_grad():
                 error, idx = _residuals(model, candidates, coords[ranking], observed[:, ranking]).min(1)
@@ -89,6 +94,7 @@ def _refine(model, dimensions, measured, points):
     best = units.detach().clone()
     for step in range(49):
         prediction = model(units.repeat_interleave(len(points), 0), points.repeat(len(units), 1))
+        # Huber loss reduces the influence of points with unusually large residuals.
         errors = torch.nn.functional.huber_loss(prediction.reshape_as(measured), measured,
                                                 delta=.07, reduction="none")
         score = errors.mean(dim=(1, 2))
@@ -107,12 +113,14 @@ def _refine(model, dimensions, measured, points):
 
 def recover(model, train_geometry, train_maps, query_maps, device, *, wavelengths=WAVES, angles=ANGLES,
             wavelength_strides=(20, 5, 10), angle_strides=(6, 2, 4)):
-    """Fit [period, width, height] in nm for each query, using only training references.
+    """Return one [period, width, height] row in nm for each query.
 
-    Each mapping has TE and TM arrays of shape [gratings, wavelengths, angles],
-    in fractions of incident power. Supply queries in the archived order to reproduce
-    its exact random coordinate batches. The network weights are frozen during fitting.
-    The wavelength and angle strides control the candidate library, ranking and refinement grids.
+    Each scan mapping holds TE and TM arrays of shape [gratings, wavelengths, angles]
+    in fractions of incident power. Candidate starts come from nearby training scans
+    and a Sobol library. The optimizer updates the geometries with the model weights fixed.
+
+    The strides select points for the candidate library, ranking, and refinement grids.
+    Keep the archived query order to reproduce the same random coordinate batches.
     """
     train_geometry = np.asarray(train_geometry)
     ntrain, nquery = len(train_geometry), len(query_maps["TE"])
@@ -125,6 +133,7 @@ def recover(model, train_geometry, train_maps, query_maps, device, *, wavelength
     near = np.argsort(distances, axis=1, kind="stable")[:, :4].copy()
     reference = encode_geometry(torch.as_tensor(train_geometry, dtype=torch.float32, device=device))
     starts = reference[torch.as_tensor(near, device=device)]
+    # Match optical_grid's point order and put TE/TM in the last dimension.
     observed = np.stack([query_maps[p].reshape(nquery, -1) for p in ("TE", "TM")], axis=-1)
     observed = torch.as_tensor(observed, dtype=torch.float32, device=device)
     model.to(device).eval().requires_grad_(False)

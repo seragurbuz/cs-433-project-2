@@ -20,9 +20,10 @@ NOISE_MODELS = {
 
 
 def noise_pattern(scans, seed, mode):
-    """Draw a unit-scale perturbation in the selected measurement model."""
+    """Return a perturbation to multiply by sigma before adding it to each scan."""
     rng = np.random.default_rng(seed)
     if mode == "gain":
+        # One draw per grating broadcasts across wavelength, angle, and both maps.
         gain = rng.standard_normal((len(scans["TE"]), 1, 1), dtype=np.float32)
         return {pol: values * gain for pol, values in scans.items()}
     return {pol: rng.standard_normal(scans[pol].shape, dtype=np.float32) for pol in ("TE", "TM")}
@@ -50,6 +51,7 @@ def summarize_conditions(conditions, test_count):
 
 
 def main():
+    """Fit clean and noisy test scans while keeping the training references fixed."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
@@ -99,12 +101,14 @@ def main():
     completed = {(row["sigma"], row["seed"]) for row in report["conditions"]}
 
     def save_report():
+        """Update the seed summaries and replace the saved report after a complete write."""
         report["summary_by_sigma"] = summarize_conditions(report["conditions"], len(test))
         temp = args.output.with_suffix(args.output.suffix + ".tmp")
         temp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         temp.replace(args.output)
 
     def evaluate(scans, sigma, seed):
+        """Fit and save one noise level and seed on the shared test split."""
         print(f"Evaluating sigma={sigma:g} seed={seed} on {len(test)} gratings", flush=True)
         prediction = recover(model, geometry[train], library, scans, args.device)
         scores = geometry_metrics(prediction, truth)
