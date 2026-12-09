@@ -1,0 +1,6 @@
+/data/
+/raw_gratings/
+/runs/
+__pycache__/
+*.py[cod]
+.venv/
