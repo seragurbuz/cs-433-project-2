@@ -1,0 +1,28 @@
+{
+  "selection_seed": 71,
+  "confirmation_seed": 137,
+  "grids": [
+    [
+      31,
+      6
+    ],
+    [
+      31,
+      7
+    ],
+    [
+      61,
+      4
+    ],
+    [
+      31,
+      9
+    ],
+    [
+      61,
+      9
+    ]
+  ],
+  "margin_control": "Includes the cheapest primary grid with at least 91% pooled and at least 90% in every fold, if one exists.",
+  "interpretation": "Repeat training on the same held-out geometries with a different initialization."
+}

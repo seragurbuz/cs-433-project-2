@@ -1,5 +1,7 @@
 # Direct CNN prediction of grating dimensions
 
+This branch contains the [wavelength and angle resolution experiments](cnn_sampling/README.md). A single CNN using 31 wavelengths and six angles recovered all three dimensions within 20 nm on **90.42% and 91.24%** of 5,000 held-out simulated gratings with the two training seeds. The experiment folder includes the sampling coordinates, predictions, figures, and comparisons at 5, 10, and 20 nm.
+
 The CNN takes paired TE and TM transmission maps and predicts **period, ridge width and height in nanometers**. The three-network average recovered all three dimensions within ±20 nm for **4,786 of 5,000 held-out simulated gratings (95.72%)**. Each geometry was tested in one of five folds.
 
 ## Run a prediction

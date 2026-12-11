@@ -78,6 +78,9 @@ def stats(pred,y):
 
 
 def train(xs,y,fold,train_ids,val_ids,test_ids,args):
+    target_nm = getattr(args, "target_tolerance_nm", None)
+    if target_nm is not None and (target_nm not in (5, 10) or args.joint_weight <= 0):
+        raise ValueError("Target-specific training requires 5 or 10 nm and a positive joint weight")
     out=ROOT / f"{args.mode}_{args.seed}" / f"fold{fold}"
     out.mkdir(parents=True,exist_ok=True)
     checkpoint=out / "best.pt"
@@ -106,12 +109,15 @@ def train(xs,y,fold,train_ids,val_ids,test_ids,args):
                 batch.append(a)
             z=model(*batch)
             loss=F.smooth_l1_loss(z,targets[ids],beta=.08)
+            if target_nm is not None:
+                worst_squared = (decode(z) - y[ids]).abs().amax(dim=1).square()
+                loss = loss + args.joint_weight * (worst_squared / (worst_squared + target_nm**2)).mean()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.,foreach=True)
             opt.step()
             return loss
 
-        best=float("inf")
+        best_key = None
         log=[]
         graph=torch.cuda.CUDAGraph()
         side=torch.cuda.Stream()
@@ -141,11 +147,15 @@ def train(xs,y,fold,train_ids,val_ids,test_ids,args):
                 log.append([epoch,rate,loss.item(),*values,elapsed])
                 if epoch%50==0 or epoch in (10,args.epochs):
                     print(f"fold {fold} epoch {epoch} val MAE {values[0]:.3f} nm, ±20 {values[3]}/100, {elapsed:.1f}s",flush=True)
-                if values[0]<best:
-                    best=values[0]
+                key = (values[0],)
+                if target_nm is not None:
+                    pass_count = values[1 if target_nm == 5 else 2]
+                    key = (-pass_count, values[0])
+                if best_key is None or key < best_key:
+                    best_key = key
                     torch.save(dict(weights=model.state_dict(),epoch=epoch,settings=vars(args),
                         train_ids=train_idx,val_ids=valid,test_ids=test,centers=centers,scales=scales,
-                        channels=chans,val_mae=best),out/"writing.pt")
+                        channels=chans,val_mae=values[0]),out/"writing.pt")
                     (out/"writing.pt").replace(checkpoint)
                 with (out/"history.csv").open("w",newline="") as f:
                     w=csv.writer(f)
@@ -154,6 +164,9 @@ def train(xs,y,fold,train_ids,val_ids,test_ids,args):
     state=torch.load(checkpoint,weights_only=True,map_location="cuda")
     for key in ("epochs","noise","width","lr","seed","mode"):
         if state["settings"][key]!=vars(args)[key]: raise ValueError(f"Saved settings differ for {key}")
+    for key in ("target_tolerance_nm", "joint_weight"):
+        if state["settings"].get(key) != vars(args).get(key):
+            raise ValueError(f"Saved settings differ for {key}")
     assert torch.equal(state["test_ids"],test)
     model.load_state_dict(state["weights"])
     model.eval()

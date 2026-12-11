@@ -1,0 +1,4928 @@
+{
+  "criterion": "All three absolute errors on the same held-out grating must be <= the tolerance in nm.",
+  "sampling": "Five disjoint geometry folds, clean simulated TE/TM, vanilla CNN. Each row scores one layout and seed.",
+  "layouts": 128,
+  "checked_layout_seed_pairs": 164,
+  "runs": [
+    {
+      "layout": "uniform_31x1",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 1,
+      "n": 5000,
+      "joint_pass": {
+        "5": 202,
+        "10": 849,
+        "20": 2227
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1068,
+          "width": 2165,
+          "height": 1036
+        },
+        "10": {
+          "period": 2006,
+          "width": 3325,
+          "height": 1967
+        },
+        "20": {
+          "period": 3259,
+          "width": 4298,
+          "height": 3185
+        }
+      },
+      "tolerance_for_90pct_nm": 59.74950000000001
+    },
+    {
+      "layout": "uniform_61x1",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 1,
+      "n": 5000,
+      "joint_pass": {
+        "5": 264,
+        "10": 1040,
+        "20": 2642
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1298,
+          "width": 2445,
+          "height": 1146
+        },
+        "10": {
+          "period": 2376,
+          "width": 3630,
+          "height": 2099
+        },
+        "20": {
+          "period": 3711,
+          "width": 4544,
+          "height": 3358
+        }
+      },
+      "tolerance_for_90pct_nm": 51.66510000000005
+    },
+    {
+      "layout": "uniform_31x2",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 2,
+      "n": 5000,
+      "joint_pass": {
+        "5": 976,
+        "10": 2496,
+        "20": 4043
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2180,
+          "width": 3482,
+          "height": 2146
+        },
+        "10": {
+          "period": 3511,
+          "width": 4417,
+          "height": 3350
+        },
+        "20": {
+          "period": 4543,
+          "width": 4864,
+          "height": 4371
+        }
+      },
+      "tolerance_for_90pct_nm": 27.80970000000002
+    },
+    {
+      "layout": "uniform_45x2",
+      "seed": 71,
+      "wavelength_count": 45,
+      "angle_count": 2,
+      "n": 5000,
+      "joint_pass": {
+        "5": 969,
+        "10": 2466,
+        "20": 4050
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2227,
+          "width": 3525,
+          "height": 2037
+        },
+        "10": {
+          "period": 3541,
+          "width": 4455,
+          "height": 3285
+        },
+        "20": {
+          "period": 4584,
+          "width": 4873,
+          "height": 4343
+        }
+      },
+      "tolerance_for_90pct_nm": 27.587040000000002
+    },
+    {
+      "layout": "uniform_31x3",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1082,
+        "10": 2824,
+        "20": 4300
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2391,
+          "width": 3652,
+          "height": 2313
+        },
+        "10": {
+          "period": 3789,
+          "width": 4536,
+          "height": 3601
+        },
+        "20": {
+          "period": 4711,
+          "width": 4898,
+          "height": 4520
+        }
+      },
+      "tolerance_for_90pct_nm": 23.07056
+    },
+    {
+      "layout": "uniform_25x4",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 798,
+        "10": 2246,
+        "20": 4005
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2060,
+          "width": 3372,
+          "height": 1949
+        },
+        "10": {
+          "period": 3427,
+          "width": 4358,
+          "height": 3181
+        },
+        "20": {
+          "period": 4582,
+          "width": 4841,
+          "height": 4320
+        }
+      },
+      "tolerance_for_90pct_nm": 27.779999999999973
+    },
+    {
+      "layout": "uniform_21x5",
+      "seed": 71,
+      "wavelength_count": 21,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 881,
+        "10": 2422,
+        "20": 4028
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2132,
+          "width": 3429,
+          "height": 2117
+        },
+        "10": {
+          "period": 3488,
+          "width": 4387,
+          "height": 3330
+        },
+        "20": {
+          "period": 4584,
+          "width": 4849,
+          "height": 4335
+        }
+      },
+      "tolerance_for_90pct_nm": 27.75070000000005
+    },
+    {
+      "layout": "uniform_53x2",
+      "seed": 71,
+      "wavelength_count": 53,
+      "angle_count": 2,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1021,
+        "10": 2621,
+        "20": 4168
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2348,
+          "width": 3562,
+          "height": 2133
+        },
+        "10": {
+          "period": 3654,
+          "width": 4502,
+          "height": 3364
+        },
+        "20": {
+          "period": 4669,
+          "width": 4904,
+          "height": 4394
+        }
+      },
+      "tolerance_for_90pct_nm": 25.664999999999964
+    },
+    {
+      "layout": "uniform_37x3",
+      "seed": 71,
+      "wavelength_count": 37,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 953,
+        "10": 2510,
+        "20": 4163
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2270,
+          "width": 3556,
+          "height": 2128
+        },
+        "10": {
+          "period": 3640,
+          "width": 4510,
+          "height": 3358
+        },
+        "20": {
+          "period": 4703,
+          "width": 4900,
+          "height": 4381
+        }
+      },
+      "tolerance_for_90pct_nm": 25.326999999999998
+    },
+    {
+      "layout": "uniform_19x6",
+      "seed": 71,
+      "wavelength_count": 19,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 865,
+        "10": 2398,
+        "20": 4013
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2104,
+          "width": 3403,
+          "height": 2174
+        },
+        "10": {
+          "period": 3449,
+          "width": 4379,
+          "height": 3407
+        },
+        "20": {
+          "period": 4541,
+          "width": 4845,
+          "height": 4368
+        }
+      },
+      "tolerance_for_90pct_nm": 28.162260000000003
+    },
+    {
+      "layout": "uniform_29x4",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1123,
+        "10": 2731,
+        "20": 4257
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2424,
+          "width": 3754,
+          "height": 2225
+        },
+        "10": {
+          "period": 3793,
+          "width": 4564,
+          "height": 3461
+        },
+        "20": {
+          "period": 4722,
+          "width": 4926,
+          "height": 4458
+        }
+      },
+      "tolerance_for_90pct_nm": 24.06573000000003
+    },
+    {
+      "layout": "uniform_13x9",
+      "seed": 71,
+      "wavelength_count": 13,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 556,
+        "10": 1776,
+        "20": 3472
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1726,
+          "width": 3018,
+          "height": 1708
+        },
+        "10": {
+          "period": 3005,
+          "width": 4095,
+          "height": 2871
+        },
+        "20": {
+          "period": 4274,
+          "width": 4707,
+          "height": 3985
+        }
+      },
+      "tolerance_for_90pct_nm": 36.671100000000024
+    },
+    {
+      "layout": "uniform_17x7",
+      "seed": 71,
+      "wavelength_count": 17,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 701,
+        "10": 2129,
+        "20": 3823
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1909,
+          "width": 3288,
+          "height": 1917
+        },
+        "10": {
+          "period": 3225,
+          "width": 4310,
+          "height": 3167
+        },
+        "20": {
+          "period": 4466,
+          "width": 4825,
+          "height": 4221
+        }
+      },
+      "tolerance_for_90pct_nm": 30.29449999999997
+    },
+    {
+      "layout": "uniform_61x2",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 2,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1276,
+        "10": 3020,
+        "20": 4327
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2665,
+          "width": 3911,
+          "height": 2260
+        },
+        "10": {
+          "period": 3998,
+          "width": 4675,
+          "height": 3568
+        },
+        "20": {
+          "period": 4773,
+          "width": 4929,
+          "height": 4488
+        }
+      },
+      "tolerance_for_90pct_nm": 23.048340000000053
+    },
+    {
+      "layout": "uniform_41x3",
+      "seed": 71,
+      "wavelength_count": 41,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 960,
+        "10": 2614,
+        "20": 4201
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2272,
+          "width": 3607,
+          "height": 2121
+        },
+        "10": {
+          "period": 3697,
+          "width": 4538,
+          "height": 3423
+        },
+        "20": {
+          "period": 4689,
+          "width": 4912,
+          "height": 4429
+        }
+      },
+      "tolerance_for_90pct_nm": 24.96163999999999
+    },
+    {
+      "layout": "uniform_31x4",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1245,
+        "10": 2936,
+        "20": 4342
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2570,
+          "width": 3870,
+          "height": 2362
+        },
+        "10": {
+          "period": 3969,
+          "width": 4617,
+          "height": 3617
+        },
+        "20": {
+          "period": 4760,
+          "width": 4923,
+          "height": 4531
+        }
+      },
+      "tolerance_for_90pct_nm": 22.615229999999997
+    },
+    {
+      "layout": "uniform_25x5",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 905,
+        "10": 2549,
+        "20": 4125
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2178,
+          "width": 3489,
+          "height": 2055
+        },
+        "10": {
+          "period": 3584,
+          "width": 4445,
+          "height": 3390
+        },
+        "20": {
+          "period": 4631,
+          "width": 4866,
+          "height": 4389
+        }
+      },
+      "tolerance_for_90pct_nm": 26.369500000000016
+    },
+    {
+      "layout": "uniform_33x4",
+      "seed": 71,
+      "wavelength_count": 33,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1178,
+        "10": 2875,
+        "20": 4310
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2514,
+          "width": 3819,
+          "height": 2310
+        },
+        "10": {
+          "period": 3917,
+          "width": 4623,
+          "height": 3540
+        },
+        "20": {
+          "period": 4771,
+          "width": 4926,
+          "height": 4496
+        }
+      },
+      "tolerance_for_90pct_nm": 22.831300000000056
+    },
+    {
+      "layout": "uniform_45x3",
+      "seed": 71,
+      "wavelength_count": 45,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1086,
+        "10": 2739,
+        "20": 4301
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2418,
+          "width": 3715,
+          "height": 2244
+        },
+        "10": {
+          "period": 3811,
+          "width": 4570,
+          "height": 3501
+        },
+        "20": {
+          "period": 4765,
+          "width": 4923,
+          "height": 4483
+        }
+      },
+      "tolerance_for_90pct_nm": 23.08069999999998
+    },
+    {
+      "layout": "uniform_27x5",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1014,
+        "10": 2696,
+        "20": 4208
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2337,
+          "width": 3646,
+          "height": 2173
+        },
+        "10": {
+          "period": 3744,
+          "width": 4540,
+          "height": 3457
+        },
+        "20": {
+          "period": 4691,
+          "width": 4878,
+          "height": 4447
+        }
+      },
+      "tolerance_for_90pct_nm": 24.421500000000037
+    },
+    {
+      "layout": "uniform_17x8",
+      "seed": 71,
+      "wavelength_count": 17,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 836,
+        "10": 2365,
+        "20": 4006
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2040,
+          "width": 3371,
+          "height": 2120
+        },
+        "10": {
+          "period": 3388,
+          "width": 4387,
+          "height": 3356
+        },
+        "20": {
+          "period": 4523,
+          "width": 4853,
+          "height": 4352
+        }
+      },
+      "tolerance_for_90pct_nm": 28.223569999999995
+    },
+    {
+      "layout": "uniform_23x6",
+      "seed": 71,
+      "wavelength_count": 23,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1093,
+        "10": 2755,
+        "20": 4256
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2403,
+          "width": 3638,
+          "height": 2268
+        },
+        "10": {
+          "period": 3743,
+          "width": 4544,
+          "height": 3548
+        },
+        "20": {
+          "period": 4668,
+          "width": 4893,
+          "height": 4524
+        }
+      },
+      "tolerance_for_90pct_nm": 23.67813000000001
+    },
+    {
+      "layout": "uniform_35x4",
+      "seed": 71,
+      "wavelength_count": 35,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1115,
+        "10": 2827,
+        "20": 4312
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2543,
+          "width": 3795,
+          "height": 2225
+        },
+        "10": {
+          "period": 3901,
+          "width": 4630,
+          "height": 3539
+        },
+        "20": {
+          "period": 4756,
+          "width": 4926,
+          "height": 4494
+        }
+      },
+      "tolerance_for_90pct_nm": 23.352899999999977
+    },
+    {
+      "layout": "uniform_29x5",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1089,
+        "10": 2865,
+        "20": 4320
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2433,
+          "width": 3717,
+          "height": 2266
+        },
+        "10": {
+          "period": 3860,
+          "width": 4569,
+          "height": 3592
+        },
+        "20": {
+          "period": 4734,
+          "width": 4912,
+          "height": 4516
+        }
+      },
+      "tolerance_for_90pct_nm": 23.260599999999954
+    },
+    {
+      "layout": "uniform_49x3",
+      "seed": 71,
+      "wavelength_count": 49,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1075,
+        "10": 2765,
+        "20": 4252
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2410,
+          "width": 3693,
+          "height": 2223
+        },
+        "10": {
+          "period": 3808,
+          "width": 4579,
+          "height": 3514
+        },
+        "20": {
+          "period": 4734,
+          "width": 4924,
+          "height": 4477
+        }
+      },
+      "tolerance_for_90pct_nm": 23.84069999999997
+    },
+    {
+      "layout": "uniform_21x7",
+      "seed": 71,
+      "wavelength_count": 21,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 949,
+        "10": 2471,
+        "20": 4136
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2296,
+          "width": 3542,
+          "height": 2073
+        },
+        "10": {
+          "period": 3621,
+          "width": 4496,
+          "height": 3320
+        },
+        "20": {
+          "period": 4651,
+          "width": 4880,
+          "height": 4391
+        }
+      },
+      "tolerance_for_90pct_nm": 25.881200000000035
+    },
+    {
+      "layout": "uniform_37x4",
+      "seed": 71,
+      "wavelength_count": 37,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1068,
+        "10": 2758,
+        "20": 4308
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2474,
+          "width": 3785,
+          "height": 2201
+        },
+        "10": {
+          "period": 3847,
+          "width": 4600,
+          "height": 3472
+        },
+        "20": {
+          "period": 4750,
+          "width": 4907,
+          "height": 4492
+        }
+      },
+      "tolerance_for_90pct_nm": 23.287840000000017
+    },
+    {
+      "layout": "uniform_30x5",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1234,
+        "10": 2996,
+        "20": 4431
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2561,
+          "width": 3817,
+          "height": 2349
+        },
+        "10": {
+          "period": 3966,
+          "width": 4604,
+          "height": 3656
+        },
+        "20": {
+          "period": 4808,
+          "width": 4917,
+          "height": 4586
+        }
+      },
+      "tolerance_for_90pct_nm": 21.243299999999977
+    },
+    {
+      "layout": "uniform_25x6",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1091,
+        "10": 2735,
+        "20": 4226
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2392,
+          "width": 3589,
+          "height": 2247
+        },
+        "10": {
+          "period": 3717,
+          "width": 4503,
+          "height": 3504
+        },
+        "20": {
+          "period": 4672,
+          "width": 4880,
+          "height": 4475
+        }
+      },
+      "tolerance_for_90pct_nm": 25.58112
+    },
+    {
+      "layout": "uniform_19x8",
+      "seed": 71,
+      "wavelength_count": 19,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 887,
+        "10": 2512,
+        "20": 4072
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2117,
+          "width": 3496,
+          "height": 2121
+        },
+        "10": {
+          "period": 3550,
+          "width": 4422,
+          "height": 3389
+        },
+        "20": {
+          "period": 4589,
+          "width": 4860,
+          "height": 4372
+        }
+      },
+      "tolerance_for_90pct_nm": 27.106570000000033
+    },
+    {
+      "layout": "uniform_17x9",
+      "seed": 71,
+      "wavelength_count": 17,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 872,
+        "10": 2397,
+        "20": 4021
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2052,
+          "width": 3441,
+          "height": 2141
+        },
+        "10": {
+          "period": 3459,
+          "width": 4388,
+          "height": 3357
+        },
+        "20": {
+          "period": 4541,
+          "width": 4841,
+          "height": 4367
+        }
+      },
+      "tolerance_for_90pct_nm": 27.59683000000001
+    },
+    {
+      "layout": "uniform_31x5",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1216,
+        "10": 3018,
+        "20": 4470
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2569,
+          "width": 3847,
+          "height": 2357
+        },
+        "10": {
+          "period": 3959,
+          "width": 4646,
+          "height": 3716
+        },
+        "20": {
+          "period": 4807,
+          "width": 4930,
+          "height": 4614
+        }
+      },
+      "tolerance_for_90pct_nm": 20.470640000000003
+    },
+    {
+      "layout": "uniform_53x3",
+      "seed": 71,
+      "wavelength_count": 53,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1038,
+        "10": 2809,
+        "20": 4288
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2415,
+          "width": 3723,
+          "height": 2188
+        },
+        "10": {
+          "period": 3895,
+          "width": 4627,
+          "height": 3507
+        },
+        "20": {
+          "period": 4772,
+          "width": 4927,
+          "height": 4465
+        }
+      },
+      "tolerance_for_90pct_nm": 23.220299999999952
+    },
+    {
+      "layout": "uniform_32x5",
+      "seed": 71,
+      "wavelength_count": 32,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1209,
+        "10": 2956,
+        "20": 4426
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2563,
+          "width": 3832,
+          "height": 2326
+        },
+        "10": {
+          "period": 3982,
+          "width": 4629,
+          "height": 3613
+        },
+        "20": {
+          "period": 4806,
+          "width": 4922,
+          "height": 4587
+        }
+      },
+      "tolerance_for_90pct_nm": 20.988000000000056
+    },
+    {
+      "layout": "uniform_23x7",
+      "seed": 71,
+      "wavelength_count": 23,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 971,
+        "10": 2611,
+        "20": 4186
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2275,
+          "width": 3587,
+          "height": 2143
+        },
+        "10": {
+          "period": 3701,
+          "width": 4500,
+          "height": 3417
+        },
+        "20": {
+          "period": 4702,
+          "width": 4878,
+          "height": 4415
+        }
+      },
+      "tolerance_for_90pct_nm": 25.60419999999999
+    },
+    {
+      "layout": "uniform_27x6",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1096,
+        "10": 2791,
+        "20": 4291
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2384,
+          "width": 3683,
+          "height": 2307
+        },
+        "10": {
+          "period": 3799,
+          "width": 4533,
+          "height": 3581
+        },
+        "20": {
+          "period": 4736,
+          "width": 4900,
+          "height": 4492
+        }
+      },
+      "tolerance_for_90pct_nm": 23.78480000000002
+    },
+    {
+      "layout": "uniform_41x4",
+      "seed": 71,
+      "wavelength_count": 41,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1096,
+        "10": 2727,
+        "20": 4319
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2461,
+          "width": 3767,
+          "height": 2207
+        },
+        "10": {
+          "period": 3830,
+          "width": 4606,
+          "height": 3464
+        },
+        "20": {
+          "period": 4775,
+          "width": 4905,
+          "height": 4500
+        }
+      },
+      "tolerance_for_90pct_nm": 22.87665000000004
+    },
+    {
+      "layout": "uniform_33x5",
+      "seed": 71,
+      "wavelength_count": 33,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1193,
+        "10": 2933,
+        "20": 4404
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2509,
+          "width": 3754,
+          "height": 2334
+        },
+        "10": {
+          "period": 3975,
+          "width": 4615,
+          "height": 3622
+        },
+        "20": {
+          "period": 4805,
+          "width": 4931,
+          "height": 4547
+        }
+      },
+      "tolerance_for_90pct_nm": 21.476100000000088
+    },
+    {
+      "layout": "uniform_21x8",
+      "seed": 71,
+      "wavelength_count": 21,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1023,
+        "10": 2700,
+        "20": 4218
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2222,
+          "width": 3591,
+          "height": 2343
+        },
+        "10": {
+          "period": 3649,
+          "width": 4486,
+          "height": 3574
+        },
+        "20": {
+          "period": 4637,
+          "width": 4873,
+          "height": 4502
+        }
+      },
+      "tolerance_for_90pct_nm": 24.372559999999993
+    },
+    {
+      "layout": "uniform_57x3",
+      "seed": 71,
+      "wavelength_count": 57,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1269,
+        "10": 3073,
+        "20": 4417
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2704,
+          "width": 3887,
+          "height": 2333
+        },
+        "10": {
+          "period": 4079,
+          "width": 4698,
+          "height": 3641
+        },
+        "20": {
+          "period": 4836,
+          "width": 4944,
+          "height": 4545
+        }
+      },
+      "tolerance_for_90pct_nm": 21.36519999999996
+    },
+    {
+      "layout": "uniform_19x9",
+      "seed": 71,
+      "wavelength_count": 19,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 896,
+        "10": 2462,
+        "20": 4050
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2174,
+          "width": 3468,
+          "height": 2096
+        },
+        "10": {
+          "period": 3569,
+          "width": 4436,
+          "height": 3347
+        },
+        "20": {
+          "period": 4585,
+          "width": 4865,
+          "height": 4365
+        }
+      },
+      "tolerance_for_90pct_nm": 27.39760000000001
+    },
+    {
+      "layout": "uniform_58x3",
+      "seed": 71,
+      "wavelength_count": 58,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1333,
+        "10": 3086,
+        "20": 4472
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2713,
+          "width": 3931,
+          "height": 2405
+        },
+        "10": {
+          "period": 4114,
+          "width": 4715,
+          "height": 3657
+        },
+        "20": {
+          "period": 4856,
+          "width": 4955,
+          "height": 4587
+        }
+      },
+      "tolerance_for_90pct_nm": 20.612100000000055
+    },
+    {
+      "layout": "uniform_29x6",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1292,
+        "10": 3011,
+        "20": 4386
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2583,
+          "width": 3836,
+          "height": 2480
+        },
+        "10": {
+          "period": 3989,
+          "width": 4637,
+          "height": 3703
+        },
+        "20": {
+          "period": 4793,
+          "width": 4920,
+          "height": 4542
+        }
+      },
+      "tolerance_for_90pct_nm": 22.217039999999997
+    },
+    {
+      "layout": "uniform_35x5",
+      "seed": 71,
+      "wavelength_count": 35,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1212,
+        "10": 2953,
+        "20": 4414
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2519,
+          "width": 3840,
+          "height": 2326
+        },
+        "10": {
+          "period": 3941,
+          "width": 4618,
+          "height": 3632
+        },
+        "20": {
+          "period": 4797,
+          "width": 4922,
+          "height": 4576
+        }
+      },
+      "tolerance_for_90pct_nm": 21.333099999999945
+    },
+    {
+      "layout": "uniform_25x7",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 972,
+        "10": 2603,
+        "20": 4184
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2305,
+          "width": 3573,
+          "height": 2124
+        },
+        "10": {
+          "period": 3738,
+          "width": 4482,
+          "height": 3406
+        },
+        "20": {
+          "period": 4722,
+          "width": 4905,
+          "height": 4397
+        }
+      },
+      "tolerance_for_90pct_nm": 24.858150000000023
+    },
+    {
+      "layout": "uniform_59x3",
+      "seed": 71,
+      "wavelength_count": 59,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1378,
+        "10": 3163,
+        "20": 4471
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2802,
+          "width": 3979,
+          "height": 2425
+        },
+        "10": {
+          "period": 4149,
+          "width": 4725,
+          "height": 3693
+        },
+        "20": {
+          "period": 4858,
+          "width": 4947,
+          "height": 4575
+        }
+      },
+      "tolerance_for_90pct_nm": 20.58325000000002
+    },
+    {
+      "layout": "uniform_60x3",
+      "seed": 71,
+      "wavelength_count": 60,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1379,
+        "10": 3146,
+        "20": 4449
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2794,
+          "width": 3970,
+          "height": 2371
+        },
+        "10": {
+          "period": 4170,
+          "width": 4729,
+          "height": 3670
+        },
+        "20": {
+          "period": 4864,
+          "width": 4958,
+          "height": 4554
+        }
+      },
+      "tolerance_for_90pct_nm": 20.88033999999999
+    },
+    {
+      "layout": "uniform_45x4",
+      "seed": 71,
+      "wavelength_count": 45,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1211,
+        "10": 2933,
+        "20": 4365
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2585,
+          "width": 3907,
+          "height": 2274
+        },
+        "10": {
+          "period": 3975,
+          "width": 4681,
+          "height": 3520
+        },
+        "20": {
+          "period": 4804,
+          "width": 4931,
+          "height": 4509
+        }
+      },
+      "tolerance_for_90pct_nm": 22.34960000000001
+    },
+    {
+      "layout": "uniform_30x6",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1336,
+        "10": 3069,
+        "20": 4429
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2624,
+          "width": 3893,
+          "height": 2523
+        },
+        "10": {
+          "period": 3993,
+          "width": 4628,
+          "height": 3747
+        },
+        "20": {
+          "period": 4789,
+          "width": 4917,
+          "height": 4592
+        }
+      },
+      "tolerance_for_90pct_nm": 21.143860000000018
+    },
+    {
+      "layout": "uniform_61x3",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 3,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1527,
+        "10": 3276,
+        "20": 4494
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2944,
+          "width": 4081,
+          "height": 2542
+        },
+        "10": {
+          "period": 4278,
+          "width": 4757,
+          "height": 3772
+        },
+        "20": {
+          "period": 4890,
+          "width": 4958,
+          "height": 4581
+        }
+      },
+      "tolerance_for_90pct_nm": 20.23689999999999
+    },
+    {
+      "layout": "uniform_23x8",
+      "seed": 71,
+      "wavelength_count": 23,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1091,
+        "10": 2791,
+        "20": 4277
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2355,
+          "width": 3738,
+          "height": 2329
+        },
+        "10": {
+          "period": 3787,
+          "width": 4591,
+          "height": 3550
+        },
+        "20": {
+          "period": 4730,
+          "width": 4897,
+          "height": 4471
+        }
+      },
+      "tolerance_for_90pct_nm": 24.01279999999997
+    },
+    {
+      "layout": "uniform_37x5",
+      "seed": 71,
+      "wavelength_count": 37,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1094,
+        "10": 2800,
+        "20": 4335
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2517,
+          "width": 3743,
+          "height": 2167
+        },
+        "10": {
+          "period": 3882,
+          "width": 4597,
+          "height": 3508
+        },
+        "20": {
+          "period": 4771,
+          "width": 4922,
+          "height": 4514
+        }
+      },
+      "tolerance_for_90pct_nm": 22.534999999999968
+    },
+    {
+      "layout": "uniform_31x6",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1409,
+        "10": 3202,
+        "20": 4495
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2716,
+          "width": 3937,
+          "height": 2580
+        },
+        "10": {
+          "period": 4101,
+          "width": 4686,
+          "height": 3804
+        },
+        "20": {
+          "period": 4817,
+          "width": 4936,
+          "height": 4633
+        }
+      },
+      "tolerance_for_90pct_nm": 20.03528
+    },
+    {
+      "layout": "uniform_27x7",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1113,
+        "10": 2715,
+        "20": 4253
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2420,
+          "width": 3679,
+          "height": 2229
+        },
+        "10": {
+          "period": 3820,
+          "width": 4587,
+          "height": 3414
+        },
+        "20": {
+          "period": 4746,
+          "width": 4911,
+          "height": 4451
+        }
+      },
+      "tolerance_for_90pct_nm": 23.776700000000005
+    },
+    {
+      "layout": "uniform_21x9",
+      "seed": 71,
+      "wavelength_count": 21,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1076,
+        "10": 2717,
+        "20": 4304
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2396,
+          "width": 3622,
+          "height": 2278
+        },
+        "10": {
+          "period": 3723,
+          "width": 4490,
+          "height": 3550
+        },
+        "20": {
+          "period": 4695,
+          "width": 4877,
+          "height": 4541
+        }
+      },
+      "tolerance_for_90pct_nm": 23.36703
+    },
+    {
+      "layout": "uniform_32x6",
+      "seed": 71,
+      "wavelength_count": 32,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1281,
+        "10": 3067,
+        "20": 4440
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2683,
+          "width": 3919,
+          "height": 2357
+        },
+        "10": {
+          "period": 4060,
+          "width": 4657,
+          "height": 3690
+        },
+        "20": {
+          "period": 4810,
+          "width": 4913,
+          "height": 4582
+        }
+      },
+      "tolerance_for_90pct_nm": 21.262199999999893
+    },
+    {
+      "layout": "uniform_25x8",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1148,
+        "10": 2754,
+        "20": 4255
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2406,
+          "width": 3666,
+          "height": 2338
+        },
+        "10": {
+          "period": 3744,
+          "width": 4502,
+          "height": 3565
+        },
+        "20": {
+          "period": 4704,
+          "width": 4897,
+          "height": 4499
+        }
+      },
+      "tolerance_for_90pct_nm": 23.87080000000003
+    },
+    {
+      "layout": "uniform_29x7",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1098,
+        "10": 2830,
+        "20": 4342
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2500,
+          "width": 3796,
+          "height": 2215
+        },
+        "10": {
+          "period": 3926,
+          "width": 4618,
+          "height": 3514
+        },
+        "20": {
+          "period": 4780,
+          "width": 4927,
+          "height": 4511
+        }
+      },
+      "tolerance_for_90pct_nm": 22.523130000000037
+    },
+    {
+      "layout": "uniform_41x5",
+      "seed": 71,
+      "wavelength_count": 41,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1111,
+        "10": 2887,
+        "20": 4374
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2561,
+          "width": 3767,
+          "height": 2262
+        },
+        "10": {
+          "period": 3977,
+          "width": 4644,
+          "height": 3547
+        },
+        "20": {
+          "period": 4809,
+          "width": 4928,
+          "height": 4519
+        }
+      },
+      "tolerance_for_90pct_nm": 21.835879999999975
+    },
+    {
+      "layout": "uniform_23x9",
+      "seed": 71,
+      "wavelength_count": 23,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1138,
+        "10": 2885,
+        "20": 4342
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2459,
+          "width": 3801,
+          "height": 2307
+        },
+        "10": {
+          "period": 3860,
+          "width": 4616,
+          "height": 3588
+        },
+        "20": {
+          "period": 4754,
+          "width": 4897,
+          "height": 4525
+        }
+      },
+      "tolerance_for_90pct_nm": 22.732060000000047
+    },
+    {
+      "layout": "uniform_42x5",
+      "seed": 71,
+      "wavelength_count": 42,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1238,
+        "10": 3003,
+        "20": 4454
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2640,
+          "width": 3911,
+          "height": 2363
+        },
+        "10": {
+          "period": 4053,
+          "width": 4663,
+          "height": 3625
+        },
+        "20": {
+          "period": 4828,
+          "width": 4946,
+          "height": 4594
+        }
+      },
+      "tolerance_for_90pct_nm": 20.66809999999998
+    },
+    {
+      "layout": "uniform_35x6",
+      "seed": 71,
+      "wavelength_count": 35,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1230,
+        "10": 3010,
+        "20": 4437
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2602,
+          "width": 3862,
+          "height": 2356
+        },
+        "10": {
+          "period": 4028,
+          "width": 4673,
+          "height": 3646
+        },
+        "20": {
+          "period": 4802,
+          "width": 4918,
+          "height": 4598
+        }
+      },
+      "tolerance_for_90pct_nm": 21.058040000000005
+    },
+    {
+      "layout": "uniform_53x4",
+      "seed": 71,
+      "wavelength_count": 53,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1254,
+        "10": 2991,
+        "20": 4390
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2702,
+          "width": 3913,
+          "height": 2341
+        },
+        "10": {
+          "period": 4118,
+          "width": 4693,
+          "height": 3543
+        },
+        "20": {
+          "period": 4841,
+          "width": 4943,
+          "height": 4515
+        }
+      },
+      "tolerance_for_90pct_nm": 21.70799999999997
+    },
+    {
+      "layout": "uniform_43x5",
+      "seed": 71,
+      "wavelength_count": 43,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1166,
+        "10": 2964,
+        "20": 4440
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2557,
+          "width": 3816,
+          "height": 2306
+        },
+        "10": {
+          "period": 3982,
+          "width": 4610,
+          "height": 3611
+        },
+        "20": {
+          "period": 4813,
+          "width": 4930,
+          "height": 4589
+        }
+      },
+      "tolerance_for_90pct_nm": 21.180200000000013
+    },
+    {
+      "layout": "uniform_54x4",
+      "seed": 71,
+      "wavelength_count": 54,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1333,
+        "10": 3095,
+        "20": 4455
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2844,
+          "width": 4009,
+          "height": 2324
+        },
+        "10": {
+          "period": 4164,
+          "width": 4733,
+          "height": 3645
+        },
+        "20": {
+          "period": 4861,
+          "width": 4952,
+          "height": 4564
+        }
+      },
+      "tolerance_for_90pct_nm": 20.657799999999952
+    },
+    {
+      "layout": "uniform_36x6",
+      "seed": 71,
+      "wavelength_count": 36,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1257,
+        "10": 3010,
+        "20": 4441
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2619,
+          "width": 3857,
+          "height": 2417
+        },
+        "10": {
+          "period": 4006,
+          "width": 4640,
+          "height": 3695
+        },
+        "20": {
+          "period": 4801,
+          "width": 4926,
+          "height": 4602
+        }
+      },
+      "tolerance_for_90pct_nm": 20.842899999999986
+    },
+    {
+      "layout": "uniform_27x8",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1215,
+        "10": 2935,
+        "20": 4378
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2444,
+          "width": 3792,
+          "height": 2511
+        },
+        "10": {
+          "period": 3851,
+          "width": 4599,
+          "height": 3687
+        },
+        "20": {
+          "period": 4756,
+          "width": 4916,
+          "height": 4568
+        }
+      },
+      "tolerance_for_90pct_nm": 22.002200000000016
+    },
+    {
+      "layout": "uniform_31x7",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1384,
+        "10": 3149,
+        "20": 4511
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2760,
+          "width": 4017,
+          "height": 2441
+        },
+        "10": {
+          "period": 4133,
+          "width": 4709,
+          "height": 3719
+        },
+        "20": {
+          "period": 4853,
+          "width": 4941,
+          "height": 4628
+        }
+      },
+      "tolerance_for_90pct_nm": 19.940699999999993
+    },
+    {
+      "layout": "uniform_55x4",
+      "seed": 71,
+      "wavelength_count": 55,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1310,
+        "10": 3083,
+        "20": 4463
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2840,
+          "width": 3991,
+          "height": 2282
+        },
+        "10": {
+          "period": 4173,
+          "width": 4729,
+          "height": 3599
+        },
+        "20": {
+          "period": 4864,
+          "width": 4943,
+          "height": 4555
+        }
+      },
+      "tolerance_for_90pct_nm": 20.692800000000034
+    },
+    {
+      "layout": "uniform_44x5",
+      "seed": 71,
+      "wavelength_count": 44,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1279,
+        "10": 3051,
+        "20": 4455
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2710,
+          "width": 3868,
+          "height": 2370
+        },
+        "10": {
+          "period": 4093,
+          "width": 4662,
+          "height": 3676
+        },
+        "20": {
+          "period": 4820,
+          "width": 4944,
+          "height": 4600
+        }
+      },
+      "tolerance_for_90pct_nm": 20.724900000000048
+    },
+    {
+      "layout": "uniform_37x6",
+      "seed": 71,
+      "wavelength_count": 37,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1222,
+        "10": 2960,
+        "20": 4363
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2615,
+          "width": 3854,
+          "height": 2337
+        },
+        "10": {
+          "period": 3990,
+          "width": 4663,
+          "height": 3623
+        },
+        "20": {
+          "period": 4786,
+          "width": 4929,
+          "height": 4540
+        }
+      },
+      "tolerance_for_90pct_nm": 22.152950000000033
+    },
+    {
+      "layout": "uniform_56x4",
+      "seed": 71,
+      "wavelength_count": 56,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1356,
+        "10": 3163,
+        "20": 4458
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2781,
+          "width": 4050,
+          "height": 2322
+        },
+        "10": {
+          "period": 4190,
+          "width": 4751,
+          "height": 3661
+        },
+        "20": {
+          "period": 4872,
+          "width": 4956,
+          "height": 4553
+        }
+      },
+      "tolerance_for_90pct_nm": 20.693899999999985
+    },
+    {
+      "layout": "uniform_28x8",
+      "seed": 71,
+      "wavelength_count": 28,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1346,
+        "10": 3030,
+        "20": 4372
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2651,
+          "width": 3834,
+          "height": 2469
+        },
+        "10": {
+          "period": 4030,
+          "width": 4622,
+          "height": 3641
+        },
+        "20": {
+          "period": 4787,
+          "width": 4911,
+          "height": 4535
+        }
+      },
+      "tolerance_for_90pct_nm": 21.95240000000001
+    },
+    {
+      "layout": "uniform_45x5",
+      "seed": 71,
+      "wavelength_count": 45,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1262,
+        "10": 3040,
+        "20": 4470
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2618,
+          "width": 3907,
+          "height": 2358
+        },
+        "10": {
+          "period": 4025,
+          "width": 4677,
+          "height": 3673
+        },
+        "20": {
+          "period": 4827,
+          "width": 4941,
+          "height": 4605
+        }
+      },
+      "tolerance_for_90pct_nm": 20.566499999999905
+    },
+    {
+      "layout": "uniform_25x9",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1183,
+        "10": 2867,
+        "20": 4322
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2457,
+          "width": 3765,
+          "height": 2371
+        },
+        "10": {
+          "period": 3853,
+          "width": 4569,
+          "height": 3615
+        },
+        "20": {
+          "period": 4728,
+          "width": 4904,
+          "height": 4524
+        }
+      },
+      "tolerance_for_90pct_nm": 23.195799999999963
+    },
+    {
+      "layout": "uniform_57x4",
+      "seed": 71,
+      "wavelength_count": 57,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1412,
+        "10": 3153,
+        "20": 4475
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2895,
+          "width": 4076,
+          "height": 2384
+        },
+        "10": {
+          "period": 4209,
+          "width": 4757,
+          "height": 3663
+        },
+        "20": {
+          "period": 4864,
+          "width": 4956,
+          "height": 4566
+        }
+      },
+      "tolerance_for_90pct_nm": 20.456850000000003
+    },
+    {
+      "layout": "uniform_38x6",
+      "seed": 71,
+      "wavelength_count": 38,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1319,
+        "10": 3065,
+        "20": 4446
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2718,
+          "width": 3896,
+          "height": 2449
+        },
+        "10": {
+          "period": 4072,
+          "width": 4638,
+          "height": 3709
+        },
+        "20": {
+          "period": 4817,
+          "width": 4933,
+          "height": 4588
+        }
+      },
+      "tolerance_for_90pct_nm": 20.834500000000048
+    },
+    {
+      "layout": "uniform_46x5",
+      "seed": 71,
+      "wavelength_count": 46,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1329,
+        "10": 3065,
+        "20": 4459
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2690,
+          "width": 3926,
+          "height": 2409
+        },
+        "10": {
+          "period": 4085,
+          "width": 4684,
+          "height": 3676
+        },
+        "20": {
+          "period": 4825,
+          "width": 4946,
+          "height": 4586
+        }
+      },
+      "tolerance_for_90pct_nm": 20.811000000000035
+    },
+    {
+      "layout": "uniform_33x7",
+      "seed": 71,
+      "wavelength_count": 33,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1228,
+        "10": 2947,
+        "20": 4372
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2581,
+          "width": 3892,
+          "height": 2331
+        },
+        "10": {
+          "period": 4009,
+          "width": 4674,
+          "height": 3580
+        },
+        "20": {
+          "period": 4825,
+          "width": 4937,
+          "height": 4497
+        }
+      },
+      "tolerance_for_90pct_nm": 22.19500000000005
+    },
+    {
+      "layout": "uniform_58x4",
+      "seed": 71,
+      "wavelength_count": 58,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1435,
+        "10": 3201,
+        "20": 4520
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2916,
+          "width": 4114,
+          "height": 2413
+        },
+        "10": {
+          "period": 4259,
+          "width": 4793,
+          "height": 3646
+        },
+        "20": {
+          "period": 4877,
+          "width": 4961,
+          "height": 4612
+        }
+      },
+      "tolerance_for_90pct_nm": 19.58910000000003
+    },
+    {
+      "layout": "uniform_29x8",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1385,
+        "10": 3119,
+        "20": 4464
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2758,
+          "width": 3857,
+          "height": 2474
+        },
+        "10": {
+          "period": 4109,
+          "width": 4644,
+          "height": 3723
+        },
+        "20": {
+          "period": 4820,
+          "width": 4927,
+          "height": 4607
+        }
+      },
+      "tolerance_for_90pct_nm": 20.63160000000005
+    },
+    {
+      "layout": "uniform_39x6",
+      "seed": 71,
+      "wavelength_count": 39,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1239,
+        "10": 3073,
+        "20": 4458
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2627,
+          "width": 3908,
+          "height": 2396
+        },
+        "10": {
+          "period": 4055,
+          "width": 4670,
+          "height": 3701
+        },
+        "20": {
+          "period": 4838,
+          "width": 4922,
+          "height": 4590
+        }
+      },
+      "tolerance_for_90pct_nm": 20.79849999999999
+    },
+    {
+      "layout": "uniform_47x5",
+      "seed": 71,
+      "wavelength_count": 47,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1262,
+        "10": 3055,
+        "20": 4489
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2668,
+          "width": 3936,
+          "height": 2348
+        },
+        "10": {
+          "period": 4055,
+          "width": 4692,
+          "height": 3671
+        },
+        "20": {
+          "period": 4834,
+          "width": 4946,
+          "height": 4629
+        }
+      },
+      "tolerance_for_90pct_nm": 20.202199999999948
+    },
+    {
+      "layout": "uniform_59x4",
+      "seed": 71,
+      "wavelength_count": 59,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1478,
+        "10": 3280,
+        "20": 4505
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2970,
+          "width": 4149,
+          "height": 2445
+        },
+        "10": {
+          "period": 4272,
+          "width": 4799,
+          "height": 3718
+        },
+        "20": {
+          "period": 4880,
+          "width": 4962,
+          "height": 4584
+        }
+      },
+      "tolerance_for_90pct_nm": 19.948699999999917
+    },
+    {
+      "layout": "uniform_34x7",
+      "seed": 71,
+      "wavelength_count": 34,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1257,
+        "10": 3021,
+        "20": 4450
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2670,
+          "width": 3944,
+          "height": 2361
+        },
+        "10": {
+          "period": 4067,
+          "width": 4658,
+          "height": 3627
+        },
+        "20": {
+          "period": 4831,
+          "width": 4934,
+          "height": 4590
+        }
+      },
+      "tolerance_for_90pct_nm": 20.945500000000038
+    },
+    {
+      "layout": "uniform_60x4",
+      "seed": 71,
+      "wavelength_count": 60,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1501,
+        "10": 3267,
+        "20": 4487
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2973,
+          "width": 4137,
+          "height": 2390
+        },
+        "10": {
+          "period": 4289,
+          "width": 4788,
+          "height": 3697
+        },
+        "20": {
+          "period": 4871,
+          "width": 4960,
+          "height": 4582
+        }
+      },
+      "tolerance_for_90pct_nm": 20.136230000000012
+    },
+    {
+      "layout": "uniform_48x5",
+      "seed": 71,
+      "wavelength_count": 48,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1247,
+        "10": 3045,
+        "20": 4440
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2626,
+          "width": 3876,
+          "height": 2306
+        },
+        "10": {
+          "period": 4057,
+          "width": 4662,
+          "height": 3651
+        },
+        "20": {
+          "period": 4828,
+          "width": 4952,
+          "height": 4575
+        }
+      },
+      "tolerance_for_90pct_nm": 20.864199999999983
+    },
+    {
+      "layout": "uniform_40x6",
+      "seed": 71,
+      "wavelength_count": 40,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1273,
+        "10": 3073,
+        "20": 4460
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2717,
+          "width": 3942,
+          "height": 2416
+        },
+        "10": {
+          "period": 4089,
+          "width": 4675,
+          "height": 3692
+        },
+        "20": {
+          "period": 4842,
+          "width": 4942,
+          "height": 4582
+        }
+      },
+      "tolerance_for_90pct_nm": 20.608460000000036
+    },
+    {
+      "layout": "uniform_30x8",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1411,
+        "10": 3210,
+        "20": 4516
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2763,
+          "width": 3944,
+          "height": 2524
+        },
+        "10": {
+          "period": 4108,
+          "width": 4661,
+          "height": 3805
+        },
+        "20": {
+          "period": 4823,
+          "width": 4935,
+          "height": 4643
+        }
+      },
+      "tolerance_for_90pct_nm": 19.65233999999998
+    },
+    {
+      "layout": "uniform_27x9",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1202,
+        "10": 2940,
+        "20": 4434
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2512,
+          "width": 3814,
+          "height": 2409
+        },
+        "10": {
+          "period": 3939,
+          "width": 4599,
+          "height": 3665
+        },
+        "20": {
+          "period": 4816,
+          "width": 4921,
+          "height": 4603
+        }
+      },
+      "tolerance_for_90pct_nm": 21.370100000000093
+    },
+    {
+      "layout": "uniform_61x4",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1597,
+        "10": 3401,
+        "20": 4544
+      },
+      "individual_pass": {
+        "5": {
+          "period": 3095,
+          "width": 4202,
+          "height": 2480
+        },
+        "10": {
+          "period": 4387,
+          "width": 4812,
+          "height": 3756
+        },
+        "20": {
+          "period": 4900,
+          "width": 4969,
+          "height": 4615
+        }
+      },
+      "tolerance_for_90pct_nm": 19.013199999999983
+    },
+    {
+      "layout": "uniform_31x8",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 8,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1513,
+        "10": 3273,
+        "20": 4507
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2802,
+          "width": 3965,
+          "height": 2607
+        },
+        "10": {
+          "period": 4113,
+          "width": 4684,
+          "height": 3857
+        },
+        "20": {
+          "period": 4813,
+          "width": 4922,
+          "height": 4657
+        }
+      },
+      "tolerance_for_90pct_nm": 19.818499999999972
+    },
+    {
+      "layout": "uniform_29x9",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1384,
+        "10": 3119,
+        "20": 4472
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2720,
+          "width": 3913,
+          "height": 2462
+        },
+        "10": {
+          "period": 4099,
+          "width": 4640,
+          "height": 3726
+        },
+        "20": {
+          "period": 4823,
+          "width": 4927,
+          "height": 4607
+        }
+      },
+      "tolerance_for_90pct_nm": 20.565900000000056
+    },
+    {
+      "layout": "uniform_30x9",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1461,
+        "10": 3235,
+        "20": 4540
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2775,
+          "width": 4012,
+          "height": 2586
+        },
+        "10": {
+          "period": 4100,
+          "width": 4702,
+          "height": 3857
+        },
+        "20": {
+          "period": 4822,
+          "width": 4939,
+          "height": 4683
+        }
+      },
+      "tolerance_for_90pct_nm": 19.448849999999993
+    },
+    {
+      "layout": "uniform_31x9",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1531,
+        "10": 3307,
+        "20": 4589
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2861,
+          "width": 4082,
+          "height": 2578
+        },
+        "10": {
+          "period": 4205,
+          "width": 4725,
+          "height": 3859
+        },
+        "20": {
+          "period": 4879,
+          "width": 4949,
+          "height": 4692
+        }
+      },
+      "tolerance_for_90pct_nm": 18.464399999999955
+    },
+    {
+      "layout": "uniform_61x5",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1684,
+        "10": 3524,
+        "20": 4662
+      },
+      "individual_pass": {
+        "5": {
+          "period": 3159,
+          "width": 4237,
+          "height": 2663
+        },
+        "10": {
+          "period": 4421,
+          "width": 4838,
+          "height": 3923
+        },
+        "20": {
+          "period": 4922,
+          "width": 4971,
+          "height": 4732
+        }
+      },
+      "tolerance_for_90pct_nm": 17.12700000000001
+    },
+    {
+      "layout": "uniform_61x9",
+      "seed": 71,
+      "wavelength_count": 61,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1861,
+        "10": 3668,
+        "20": 4666
+      },
+      "individual_pass": {
+        "5": {
+          "period": 3356,
+          "width": 4324,
+          "height": 2735
+        },
+        "10": {
+          "period": 4539,
+          "width": 4845,
+          "height": 3979
+        },
+        "20": {
+          "period": 4933,
+          "width": 4973,
+          "height": 4715
+        }
+      },
+      "tolerance_for_90pct_nm": 16.81320000000005
+    },
+    {
+      "layout": "uniform_31x6",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1445,
+        "10": 3201,
+        "20": 4530
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2726,
+          "width": 3961,
+          "height": 2568
+        },
+        "10": {
+          "period": 4153,
+          "width": 4701,
+          "height": 3779
+        },
+        "20": {
+          "period": 4857,
+          "width": 4944,
+          "height": 4645
+        }
+      },
+      "tolerance_for_90pct_nm": 19.473629999999957
+    },
+    {
+      "layout": "uniform_31x7",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 7,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1494,
+        "10": 3255,
+        "20": 4548
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2737,
+          "width": 4051,
+          "height": 2666
+        },
+        "10": {
+          "period": 4115,
+          "width": 4709,
+          "height": 3882
+        },
+        "20": {
+          "period": 4843,
+          "width": 4951,
+          "height": 4663
+        }
+      },
+      "tolerance_for_90pct_nm": 19.2192
+    },
+    {
+      "layout": "uniform_61x4",
+      "seed": 137,
+      "wavelength_count": 61,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1662,
+        "10": 3496,
+        "20": 4615
+      },
+      "individual_pass": {
+        "5": {
+          "period": 3095,
+          "width": 4164,
+          "height": 2649
+        },
+        "10": {
+          "period": 4395,
+          "width": 4802,
+          "height": 3891
+        },
+        "20": {
+          "period": 4904,
+          "width": 4973,
+          "height": 4695
+        }
+      },
+      "tolerance_for_90pct_nm": 18.030100000000004
+    },
+    {
+      "layout": "uniform_31x9",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1494,
+        "10": 3261,
+        "20": 4549
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2819,
+          "width": 3999,
+          "height": 2636
+        },
+        "10": {
+          "period": 4175,
+          "width": 4725,
+          "height": 3837
+        },
+        "20": {
+          "period": 4867,
+          "width": 4957,
+          "height": 4664
+        }
+      },
+      "tolerance_for_90pct_nm": 19.186500000000024
+    },
+    {
+      "layout": "uniform_61x9",
+      "seed": 137,
+      "wavelength_count": 61,
+      "angle_count": 9,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1898,
+        "10": 3676,
+        "20": 4680
+      },
+      "individual_pass": {
+        "5": {
+          "period": 3344,
+          "width": 4319,
+          "height": 2760
+        },
+        "10": {
+          "period": 4544,
+          "width": 4859,
+          "height": 3997
+        },
+        "20": {
+          "period": 4933,
+          "width": 4972,
+          "height": 4731
+        }
+      },
+      "tolerance_for_90pct_nm": 16.371200000000044
+    },
+    {
+      "layout": "w31_a6_outer",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1424,
+        "10": 3183,
+        "20": 4471
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2737,
+          "width": 3942,
+          "height": 2539
+        },
+        "10": {
+          "period": 4070,
+          "width": 4692,
+          "height": 3792
+        },
+        "20": {
+          "period": 4833,
+          "width": 4939,
+          "height": 4600
+        }
+      },
+      "tolerance_for_90pct_nm": 20.63354000000004
+    },
+    {
+      "layout": "w31_a6_outer",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1416,
+        "10": 3239,
+        "20": 4543
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2757,
+          "width": 3992,
+          "height": 2591
+        },
+        "10": {
+          "period": 4123,
+          "width": 4702,
+          "height": 3837
+        },
+        "20": {
+          "period": 4850,
+          "width": 4938,
+          "height": 4665
+        }
+      },
+      "tolerance_for_90pct_nm": 19.265499999999975
+    },
+    {
+      "layout": "w29_a6_red",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1118,
+        "10": 2820,
+        "20": 4304
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2325,
+          "width": 3662,
+          "height": 2434
+        },
+        "10": {
+          "period": 3735,
+          "width": 4526,
+          "height": 3677
+        },
+        "20": {
+          "period": 4708,
+          "width": 4900,
+          "height": 4548
+        }
+      },
+      "tolerance_for_90pct_nm": 23.17190000000005
+    },
+    {
+      "layout": "w29_a6_red",
+      "seed": 137,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1207,
+        "10": 2924,
+        "20": 4349
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2479,
+          "width": 3786,
+          "height": 2447
+        },
+        "10": {
+          "period": 3835,
+          "width": 4607,
+          "height": 3683
+        },
+        "20": {
+          "period": 4746,
+          "width": 4921,
+          "height": 4546
+        }
+      },
+      "tolerance_for_90pct_nm": 22.74036000000001
+    },
+    {
+      "layout": "w31_a5_outer",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1208,
+        "10": 2997,
+        "20": 4429
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2585,
+          "width": 3892,
+          "height": 2319
+        },
+        "10": {
+          "period": 3996,
+          "width": 4667,
+          "height": 3674
+        },
+        "20": {
+          "period": 4785,
+          "width": 4940,
+          "height": 4597
+        }
+      },
+      "tolerance_for_90pct_nm": 21.234559999999988
+    },
+    {
+      "layout": "w31_a5_outer",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1260,
+        "10": 3024,
+        "20": 4377
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2591,
+          "width": 3814,
+          "height": 2442
+        },
+        "10": {
+          "period": 3990,
+          "width": 4622,
+          "height": 3706
+        },
+        "20": {
+          "period": 4768,
+          "width": 4921,
+          "height": 4553
+        }
+      },
+      "tolerance_for_90pct_nm": 22.052249999999958
+    },
+    {
+      "layout": "w31_a6_mid",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1362,
+        "10": 3229,
+        "20": 4521
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2713,
+          "width": 3931,
+          "height": 2508
+        },
+        "10": {
+          "period": 4114,
+          "width": 4680,
+          "height": 3825
+        },
+        "20": {
+          "period": 4854,
+          "width": 4939,
+          "height": 4640
+        }
+      },
+      "tolerance_for_90pct_nm": 19.670299999999997
+    },
+    {
+      "layout": "w31_a6_mid",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1462,
+        "10": 3244,
+        "20": 4562
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2753,
+          "width": 3936,
+          "height": 2591
+        },
+        "10": {
+          "period": 4119,
+          "width": 4660,
+          "height": 3852
+        },
+        "20": {
+          "period": 4848,
+          "width": 4944,
+          "height": 4670
+        }
+      },
+      "tolerance_for_90pct_nm": 18.916999999999916
+    },
+    {
+      "layout": "w31_a6_high",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1309,
+        "10": 3111,
+        "20": 4455
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2666,
+          "width": 3903,
+          "height": 2457
+        },
+        "10": {
+          "period": 4064,
+          "width": 4678,
+          "height": 3728
+        },
+        "20": {
+          "period": 4812,
+          "width": 4942,
+          "height": 4593
+        }
+      },
+      "tolerance_for_90pct_nm": 20.837649999999996
+    },
+    {
+      "layout": "w31_a6_high",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1351,
+        "10": 3144,
+        "20": 4492
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2692,
+          "width": 3932,
+          "height": 2475
+        },
+        "10": {
+          "period": 4099,
+          "width": 4682,
+          "height": 3717
+        },
+        "20": {
+          "period": 4824,
+          "width": 4940,
+          "height": 4624
+        }
+      },
+      "tolerance_for_90pct_nm": 20.13160000000005
+    },
+    {
+      "layout": "w31_a6_dense_short",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1019,
+        "10": 2711,
+        "20": 4253
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2363,
+          "width": 3715,
+          "height": 2182
+        },
+        "10": {
+          "period": 3809,
+          "width": 4556,
+          "height": 3485
+        },
+        "20": {
+          "period": 4718,
+          "width": 4892,
+          "height": 4474
+        }
+      },
+      "tolerance_for_90pct_nm": 24.26649999999995
+    },
+    {
+      "layout": "w31_a6_dense_short",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1085,
+        "10": 2845,
+        "20": 4278
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2459,
+          "width": 3717,
+          "height": 2302
+        },
+        "10": {
+          "period": 3892,
+          "width": 4558,
+          "height": 3557
+        },
+        "20": {
+          "period": 4752,
+          "width": 4893,
+          "height": 4489
+        }
+      },
+      "tolerance_for_90pct_nm": 23.327800000000025
+    },
+    {
+      "layout": "w31_a6_dense_long",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1076,
+        "10": 2819,
+        "20": 4310
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2369,
+          "width": 3708,
+          "height": 2345
+        },
+        "10": {
+          "period": 3813,
+          "width": 4594,
+          "height": 3610
+        },
+        "20": {
+          "period": 4744,
+          "width": 4934,
+          "height": 4509
+        }
+      },
+      "tolerance_for_90pct_nm": 23.118199999999888
+    },
+    {
+      "layout": "w31_a6_dense_long",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1157,
+        "10": 2911,
+        "20": 4366
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2519,
+          "width": 3799,
+          "height": 2315
+        },
+        "10": {
+          "period": 3897,
+          "width": 4622,
+          "height": 3608
+        },
+        "20": {
+          "period": 4769,
+          "width": 4923,
+          "height": 4546
+        }
+      },
+      "tolerance_for_90pct_nm": 22.08571999999998
+    },
+    {
+      "layout": "w29_a6_blue",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1159,
+        "10": 2817,
+        "20": 4325
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2583,
+          "width": 3753,
+          "height": 2273
+        },
+        "10": {
+          "period": 3913,
+          "width": 4606,
+          "height": 3488
+        },
+        "20": {
+          "period": 4778,
+          "width": 4921,
+          "height": 4501
+        }
+      },
+      "tolerance_for_90pct_nm": 22.788599999999974
+    },
+    {
+      "layout": "w29_a6_blue",
+      "seed": 137,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1218,
+        "10": 2971,
+        "20": 4385
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2578,
+          "width": 3815,
+          "height": 2384
+        },
+        "10": {
+          "period": 3973,
+          "width": 4616,
+          "height": 3639
+        },
+        "20": {
+          "period": 4783,
+          "width": 4925,
+          "height": 4537
+        }
+      },
+      "tolerance_for_90pct_nm": 22.037959999999998
+    },
+    {
+      "layout": "w27_a6_red",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1181,
+        "10": 2785,
+        "20": 4247
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2360,
+          "width": 3714,
+          "height": 2319
+        },
+        "10": {
+          "period": 3745,
+          "width": 4543,
+          "height": 3566
+        },
+        "20": {
+          "period": 4701,
+          "width": 4894,
+          "height": 4478
+        }
+      },
+      "tolerance_for_90pct_nm": 24.197479999999985
+    },
+    {
+      "layout": "w27_a6_red",
+      "seed": 137,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1188,
+        "10": 2899,
+        "20": 4314
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2408,
+          "width": 3770,
+          "height": 2409
+        },
+        "10": {
+          "period": 3825,
+          "width": 4547,
+          "height": 3656
+        },
+        "20": {
+          "period": 4741,
+          "width": 4899,
+          "height": 4496
+        }
+      },
+      "tolerance_for_90pct_nm": 23.602700000000027
+    },
+    {
+      "layout": "w27_a6_blue",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1064,
+        "10": 2662,
+        "20": 4246
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2386,
+          "width": 3698,
+          "height": 2153
+        },
+        "10": {
+          "period": 3811,
+          "width": 4553,
+          "height": 3409
+        },
+        "20": {
+          "period": 4722,
+          "width": 4893,
+          "height": 4457
+        }
+      },
+      "tolerance_for_90pct_nm": 24.384580000000028
+    },
+    {
+      "layout": "w27_a6_blue",
+      "seed": 137,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1046,
+        "10": 2686,
+        "20": 4256
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2338,
+          "width": 3644,
+          "height": 2265
+        },
+        "10": {
+          "period": 3754,
+          "width": 4508,
+          "height": 3502
+        },
+        "20": {
+          "period": 4702,
+          "width": 4883,
+          "height": 4502
+        }
+      },
+      "tolerance_for_90pct_nm": 24.137399999999957
+    },
+    {
+      "layout": "w25_a6_red",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1101,
+        "10": 2678,
+        "20": 4147
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2315,
+          "width": 3651,
+          "height": 2302
+        },
+        "10": {
+          "period": 3675,
+          "width": 4460,
+          "height": 3497
+        },
+        "20": {
+          "period": 4639,
+          "width": 4857,
+          "height": 4422
+        }
+      },
+      "tolerance_for_90pct_nm": 25.860000000000014
+    },
+    {
+      "layout": "w25_a6_red",
+      "seed": 137,
+      "wavelength_count": 25,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1192,
+        "10": 2811,
+        "20": 4234
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2429,
+          "width": 3695,
+          "height": 2309
+        },
+        "10": {
+          "period": 3709,
+          "width": 4551,
+          "height": 3590
+        },
+        "20": {
+          "period": 4668,
+          "width": 4892,
+          "height": 4485
+        }
+      },
+      "tolerance_for_90pct_nm": 24.24120000000005
+    },
+    {
+      "layout": "w23_a6_red",
+      "seed": 71,
+      "wavelength_count": 23,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1239,
+        "10": 2866,
+        "20": 4236
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2466,
+          "width": 3590,
+          "height": 2430
+        },
+        "10": {
+          "period": 3755,
+          "width": 4473,
+          "height": 3679
+        },
+        "20": {
+          "period": 4671,
+          "width": 4874,
+          "height": 4495
+        }
+      },
+      "tolerance_for_90pct_nm": 24.69399999999996
+    },
+    {
+      "layout": "w23_a6_red",
+      "seed": 137,
+      "wavelength_count": 23,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1308,
+        "10": 2917,
+        "20": 4268
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2519,
+          "width": 3748,
+          "height": 2429
+        },
+        "10": {
+          "period": 3836,
+          "width": 4547,
+          "height": 3676
+        },
+        "20": {
+          "period": 4687,
+          "width": 4883,
+          "height": 4507
+        }
+      },
+      "tolerance_for_90pct_nm": 23.67834000000005
+    },
+    {
+      "layout": "w29_a5_red",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1003,
+        "10": 2650,
+        "20": 4179
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2234,
+          "width": 3635,
+          "height": 2234
+        },
+        "10": {
+          "period": 3631,
+          "width": 4536,
+          "height": 3532
+        },
+        "20": {
+          "period": 4618,
+          "width": 4880,
+          "height": 4469
+        }
+      },
+      "tolerance_for_90pct_nm": 25.255250000000046
+    },
+    {
+      "layout": "w29_a5_red",
+      "seed": 137,
+      "wavelength_count": 29,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1076,
+        "10": 2696,
+        "20": 4225
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2331,
+          "width": 3669,
+          "height": 2290
+        },
+        "10": {
+          "period": 3714,
+          "width": 4551,
+          "height": 3500
+        },
+        "20": {
+          "period": 4669,
+          "width": 4907,
+          "height": 4487
+        }
+      },
+      "tolerance_for_90pct_nm": 24.90820000000008
+    },
+    {
+      "layout": "w27_a5_blue",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 911,
+        "10": 2429,
+        "20": 4137
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2307,
+          "width": 3595,
+          "height": 2008
+        },
+        "10": {
+          "period": 3634,
+          "width": 4492,
+          "height": 3260
+        },
+        "20": {
+          "period": 4692,
+          "width": 4892,
+          "height": 4370
+        }
+      },
+      "tolerance_for_90pct_nm": 26.026730000000043
+    },
+    {
+      "layout": "w27_a5_blue",
+      "seed": 137,
+      "wavelength_count": 27,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1019,
+        "10": 2650,
+        "20": 4237
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2324,
+          "width": 3661,
+          "height": 2166
+        },
+        "10": {
+          "period": 3753,
+          "width": 4502,
+          "height": 3432
+        },
+        "20": {
+          "period": 4705,
+          "width": 4883,
+          "height": 4467
+        }
+      },
+      "tolerance_for_90pct_nm": 24.608299999999986
+    },
+    {
+      "layout": "w25_a5_red",
+      "seed": 71,
+      "wavelength_count": 25,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1058,
+        "10": 2570,
+        "20": 4100
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2261,
+          "width": 3616,
+          "height": 2150
+        },
+        "10": {
+          "period": 3609,
+          "width": 4485,
+          "height": 3414
+        },
+        "20": {
+          "period": 4609,
+          "width": 4865,
+          "height": 4395
+        }
+      },
+      "tolerance_for_90pct_nm": 27.033300000000054
+    },
+    {
+      "layout": "w25_a5_red",
+      "seed": 137,
+      "wavelength_count": 25,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1094,
+        "10": 2674,
+        "20": 4126
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2312,
+          "width": 3522,
+          "height": 2292
+        },
+        "10": {
+          "period": 3668,
+          "width": 4472,
+          "height": 3485
+        },
+        "20": {
+          "period": 4618,
+          "width": 4854,
+          "height": 4413
+        }
+      },
+      "tolerance_for_90pct_nm": 26.668699999999944
+    },
+    {
+      "layout": "w31_a5_dense_short",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1015,
+        "10": 2677,
+        "20": 4256
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2366,
+          "width": 3688,
+          "height": 2171
+        },
+        "10": {
+          "period": 3813,
+          "width": 4540,
+          "height": 3456
+        },
+        "20": {
+          "period": 4740,
+          "width": 4886,
+          "height": 4464
+        }
+      },
+      "tolerance_for_90pct_nm": 24.243600000000015
+    },
+    {
+      "layout": "w31_a5_dense_short",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 984,
+        "10": 2633,
+        "20": 4128
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2355,
+          "width": 3666,
+          "height": 2177
+        },
+        "10": {
+          "period": 3804,
+          "width": 4527,
+          "height": 3400
+        },
+        "20": {
+          "period": 4716,
+          "width": 4903,
+          "height": 4335
+        }
+      },
+      "tolerance_for_90pct_nm": 25.857899999999972
+    },
+    {
+      "layout": "w31_a5_dense_long",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1019,
+        "10": 2636,
+        "20": 4295
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2296,
+          "width": 3640,
+          "height": 2236
+        },
+        "10": {
+          "period": 3702,
+          "width": 4544,
+          "height": 3478
+        },
+        "20": {
+          "period": 4711,
+          "width": 4911,
+          "height": 4505
+        }
+      },
+      "tolerance_for_90pct_nm": 23.692499999999995
+    },
+    {
+      "layout": "w31_a5_dense_long",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1046,
+        "10": 2699,
+        "20": 4248
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2407,
+          "width": 3626,
+          "height": 2264
+        },
+        "10": {
+          "period": 3812,
+          "width": 4534,
+          "height": 3483
+        },
+        "20": {
+          "period": 4754,
+          "width": 4909,
+          "height": 4431
+        }
+      },
+      "tolerance_for_90pct_nm": 24.51049999999998
+    },
+    {
+      "layout": "w31_a4_full",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1235,
+        "10": 2975,
+        "20": 4403
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2568,
+          "width": 3851,
+          "height": 2327
+        },
+        "10": {
+          "period": 3937,
+          "width": 4630,
+          "height": 3664
+        },
+        "20": {
+          "period": 4781,
+          "width": 4934,
+          "height": 4567
+        }
+      },
+      "tolerance_for_90pct_nm": 21.58834999999999
+    },
+    {
+      "layout": "w31_a4_full",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 4,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1212,
+        "10": 2925,
+        "20": 4401
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2503,
+          "width": 3752,
+          "height": 2416
+        },
+        "10": {
+          "period": 3910,
+          "width": 4586,
+          "height": 3629
+        },
+        "20": {
+          "period": 4772,
+          "width": 4912,
+          "height": 4576
+        }
+      },
+      "tolerance_for_90pct_nm": 21.61760000000004
+    },
+    {
+      "layout": "w27_a6_full",
+      "seed": 71,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1013,
+        "10": 2723,
+        "20": 4288
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2372,
+          "width": 3667,
+          "height": 2199
+        },
+        "10": {
+          "period": 3781,
+          "width": 4528,
+          "height": 3556
+        },
+        "20": {
+          "period": 4707,
+          "width": 4894,
+          "height": 4534
+        }
+      },
+      "tolerance_for_90pct_nm": 23.437869999999975
+    },
+    {
+      "layout": "w27_a6_full",
+      "seed": 137,
+      "wavelength_count": 27,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1084,
+        "10": 2840,
+        "20": 4297
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2367,
+          "width": 3710,
+          "height": 2348
+        },
+        "10": {
+          "period": 3842,
+          "width": 4547,
+          "height": 3629
+        },
+        "20": {
+          "period": 4724,
+          "width": 4898,
+          "height": 4524
+        }
+      },
+      "tolerance_for_90pct_nm": 23.23350000000005
+    },
+    {
+      "layout": "w29_a6_full",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1198,
+        "10": 2948,
+        "20": 4368
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2561,
+          "width": 3811,
+          "height": 2395
+        },
+        "10": {
+          "period": 3964,
+          "width": 4605,
+          "height": 3623
+        },
+        "20": {
+          "period": 4788,
+          "width": 4928,
+          "height": 4525
+        }
+      },
+      "tolerance_for_90pct_nm": 22.470399999999984
+    },
+    {
+      "layout": "w29_a6_full",
+      "seed": 137,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1320,
+        "10": 3060,
+        "20": 4396
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2599,
+          "width": 3804,
+          "height": 2434
+        },
+        "10": {
+          "period": 3993,
+          "width": 4578,
+          "height": 3733
+        },
+        "20": {
+          "period": 4782,
+          "width": 4908,
+          "height": 4569
+        }
+      },
+      "tolerance_for_90pct_nm": 22.104400000000055
+    },
+    {
+      "layout": "w31_a6_band620",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 361,
+        "10": 1310,
+        "20": 2969
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1569,
+          "width": 2786,
+          "height": 1284
+        },
+        "10": {
+          "period": 2815,
+          "width": 3937,
+          "height": 2304
+        },
+        "20": {
+          "period": 4065,
+          "width": 4717,
+          "height": 3555
+        }
+      },
+      "tolerance_for_90pct_nm": 43.034239999999954
+    },
+    {
+      "layout": "w31_a6_band620",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 390,
+        "10": 1318,
+        "20": 3004
+      },
+      "individual_pass": {
+        "5": {
+          "period": 1612,
+          "width": 2778,
+          "height": 1255
+        },
+        "10": {
+          "period": 2815,
+          "width": 3957,
+          "height": 2282
+        },
+        "20": {
+          "period": 4123,
+          "width": 4734,
+          "height": 3537
+        }
+      },
+      "tolerance_for_90pct_nm": 43.367200000000025
+    },
+    {
+      "layout": "w31_a6_band900",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 901,
+        "10": 2230,
+        "20": 3861
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2179,
+          "width": 3251,
+          "height": 1919
+        },
+        "10": {
+          "period": 3448,
+          "width": 4248,
+          "height": 3091
+        },
+        "20": {
+          "period": 4546,
+          "width": 4793,
+          "height": 4181
+        }
+      },
+      "tolerance_for_90pct_nm": 31.493199999999888
+    },
+    {
+      "layout": "w31_a6_band900",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 919,
+        "10": 2312,
+        "20": 3846
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2210,
+          "width": 3254,
+          "height": 1935
+        },
+        "10": {
+          "period": 3476,
+          "width": 4235,
+          "height": 3145
+        },
+        "20": {
+          "period": 4487,
+          "width": 4804,
+          "height": 4185
+        }
+      },
+      "tolerance_for_90pct_nm": 30.97479999999996
+    },
+    {
+      "layout": "w31_a5_mid_drop_0",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 964,
+        "10": 2605,
+        "20": 4237
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2303,
+          "width": 3654,
+          "height": 2139
+        },
+        "10": {
+          "period": 3697,
+          "width": 4545,
+          "height": 3422
+        },
+        "20": {
+          "period": 4719,
+          "width": 4908,
+          "height": 4462
+        }
+      },
+      "tolerance_for_90pct_nm": 24.227600000000052
+    },
+    {
+      "layout": "w31_a5_mid_drop_0",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1100,
+        "10": 2728,
+        "20": 4249
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2480,
+          "width": 3708,
+          "height": 2208
+        },
+        "10": {
+          "period": 3806,
+          "width": 4548,
+          "height": 3485
+        },
+        "20": {
+          "period": 4741,
+          "width": 4906,
+          "height": 4454
+        }
+      },
+      "tolerance_for_90pct_nm": 23.991700000000037
+    },
+    {
+      "layout": "w31_a5_mid_drop_10",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1161,
+        "10": 2925,
+        "20": 4396
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2591,
+          "width": 3871,
+          "height": 2279
+        },
+        "10": {
+          "period": 4001,
+          "width": 4662,
+          "height": 3571
+        },
+        "20": {
+          "period": 4816,
+          "width": 4935,
+          "height": 4527
+        }
+      },
+      "tolerance_for_90pct_nm": 21.626499999999965
+    },
+    {
+      "layout": "w31_a5_mid_drop_10",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1229,
+        "10": 3010,
+        "20": 4432
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2599,
+          "width": 3795,
+          "height": 2428
+        },
+        "10": {
+          "period": 3980,
+          "width": 4609,
+          "height": 3695
+        },
+        "20": {
+          "period": 4805,
+          "width": 4927,
+          "height": 4589
+        }
+      },
+      "tolerance_for_90pct_nm": 21.00243999999998
+    },
+    {
+      "layout": "w31_a5_mid_drop_30",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1218,
+        "10": 2983,
+        "20": 4420
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2566,
+          "width": 3857,
+          "height": 2327
+        },
+        "10": {
+          "period": 3993,
+          "width": 4653,
+          "height": 3634
+        },
+        "20": {
+          "period": 4807,
+          "width": 4936,
+          "height": 4559
+        }
+      },
+      "tolerance_for_90pct_nm": 21.489000000000033
+    },
+    {
+      "layout": "w31_a5_mid_drop_30",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1297,
+        "10": 3080,
+        "20": 4475
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2582,
+          "width": 3875,
+          "height": 2512
+        },
+        "10": {
+          "period": 4003,
+          "width": 4679,
+          "height": 3720
+        },
+        "20": {
+          "period": 4837,
+          "width": 4945,
+          "height": 4611
+        }
+      },
+      "tolerance_for_90pct_nm": 20.364400000000046
+    },
+    {
+      "layout": "w31_a5_mid_drop_40",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1283,
+        "10": 3022,
+        "20": 4448
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2618,
+          "width": 3870,
+          "height": 2410
+        },
+        "10": {
+          "period": 4004,
+          "width": 4637,
+          "height": 3672
+        },
+        "20": {
+          "period": 4816,
+          "width": 4931,
+          "height": 4587
+        }
+      },
+      "tolerance_for_90pct_nm": 20.808700000000044
+    },
+    {
+      "layout": "w31_a5_mid_drop_40",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1314,
+        "10": 3114,
+        "20": 4510
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2636,
+          "width": 3959,
+          "height": 2479
+        },
+        "10": {
+          "period": 4070,
+          "width": 4703,
+          "height": 3745
+        },
+        "20": {
+          "period": 4832,
+          "width": 4936,
+          "height": 4637
+        }
+      },
+      "tolerance_for_90pct_nm": 19.876700000000028
+    },
+    {
+      "layout": "w31_a5_mid_drop_50",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1210,
+        "10": 2993,
+        "20": 4447
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2551,
+          "width": 3854,
+          "height": 2339
+        },
+        "10": {
+          "period": 3944,
+          "width": 4620,
+          "height": 3679
+        },
+        "20": {
+          "period": 4815,
+          "width": 4925,
+          "height": 4597
+        }
+      },
+      "tolerance_for_90pct_nm": 21.01490000000001
+    },
+    {
+      "layout": "w31_a5_mid_drop_50",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1264,
+        "10": 3073,
+        "20": 4502
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2604,
+          "width": 3902,
+          "height": 2459
+        },
+        "10": {
+          "period": 4021,
+          "width": 4644,
+          "height": 3750
+        },
+        "20": {
+          "period": 4817,
+          "width": 4946,
+          "height": 4657
+        }
+      },
+      "tolerance_for_90pct_nm": 19.987799999999993
+    },
+    {
+      "layout": "w31_a5_mid_drop_70",
+      "seed": 71,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1147,
+        "10": 2919,
+        "20": 4426
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2443,
+          "width": 3747,
+          "height": 2352
+        },
+        "10": {
+          "period": 3912,
+          "width": 4610,
+          "height": 3638
+        },
+        "20": {
+          "period": 4794,
+          "width": 4935,
+          "height": 4579
+        }
+      },
+      "tolerance_for_90pct_nm": 21.14650000000006
+    },
+    {
+      "layout": "w31_a5_mid_drop_70",
+      "seed": 137,
+      "wavelength_count": 31,
+      "angle_count": 5,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1256,
+        "10": 3008,
+        "20": 4468
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2539,
+          "width": 3859,
+          "height": 2484
+        },
+        "10": {
+          "period": 3936,
+          "width": 4624,
+          "height": 3748
+        },
+        "20": {
+          "period": 4795,
+          "width": 4941,
+          "height": 4626
+        }
+      },
+      "tolerance_for_90pct_nm": 20.449299999999994
+    },
+    {
+      "layout": "w30_a6_mid_drop_500",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1282,
+        "10": 3020,
+        "20": 4477
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2577,
+          "width": 3869,
+          "height": 2503
+        },
+        "10": {
+          "period": 3941,
+          "width": 4632,
+          "height": 3800
+        },
+        "20": {
+          "period": 4811,
+          "width": 4942,
+          "height": 4625
+        }
+      },
+      "tolerance_for_90pct_nm": 20.35015999999996
+    },
+    {
+      "layout": "w30_a6_mid_drop_500",
+      "seed": 137,
+      "wavelength_count": 30,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1224,
+        "10": 3040,
+        "20": 4484
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2555,
+          "width": 3881,
+          "height": 2506
+        },
+        "10": {
+          "period": 3963,
+          "width": 4657,
+          "height": 3783
+        },
+        "20": {
+          "period": 4806,
+          "width": 4931,
+          "height": 4644
+        }
+      },
+      "tolerance_for_90pct_nm": 20.313959999999952
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "seed": 71,
+      "wavelength_count": 30,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1346,
+        "10": 3148,
+        "20": 4487
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2702,
+          "width": 3900,
+          "height": 2467
+        },
+        "10": {
+          "period": 4110,
+          "width": 4660,
+          "height": 3747
+        },
+        "20": {
+          "period": 4837,
+          "width": 4938,
+          "height": 4620
+        }
+      },
+      "tolerance_for_90pct_nm": 20.175500000000056
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "seed": 137,
+      "wavelength_count": 30,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1378,
+        "10": 3154,
+        "20": 4509
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2638,
+          "width": 3937,
+          "height": 2540
+        },
+        "10": {
+          "period": 4069,
+          "width": 4641,
+          "height": 3782
+        },
+        "20": {
+          "period": 4833,
+          "width": 4934,
+          "height": 4634
+        }
+      },
+      "tolerance_for_90pct_nm": 19.94870000000003
+    },
+    {
+      "layout": "w29_a6_mid_drop_1660_1700",
+      "seed": 71,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1237,
+        "10": 3030,
+        "20": 4410
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2582,
+          "width": 3824,
+          "height": 2375
+        },
+        "10": {
+          "period": 4017,
+          "width": 4616,
+          "height": 3686
+        },
+        "20": {
+          "period": 4812,
+          "width": 4922,
+          "height": 4563
+        }
+      },
+      "tolerance_for_90pct_nm": 21.25720000000001
+    },
+    {
+      "layout": "w29_a6_mid_drop_1660_1700",
+      "seed": 137,
+      "wavelength_count": 29,
+      "angle_count": 6,
+      "n": 5000,
+      "joint_pass": {
+        "5": 1256,
+        "10": 3028,
+        "20": 4423
+      },
+      "individual_pass": {
+        "5": {
+          "period": 2582,
+          "width": 3848,
+          "height": 2391
+        },
+        "10": {
+          "period": 3992,
+          "width": 4613,
+          "height": 3688
+        },
+        "20": {
+          "period": 4809,
+          "width": 4916,
+          "height": 4577
+        }
+      },
+      "tolerance_for_90pct_nm": 21.394800000000032
+    }
+  ]
+}

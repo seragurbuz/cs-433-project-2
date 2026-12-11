@@ -1,0 +1,5118 @@
+{
+  "criterion": "All three absolute errors on the same held-out grating are at or below the cutoff in nm.",
+  "design": "Five disjoint test folds on 5000 simulated gratings. Each seed trained independently. Within each layout and seed, gains and losses pair the same geometry IDs.",
+  "runs": [
+    {
+      "layout": "w31_a6_mid",
+      "readings": 372,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1362,
+          "targeted_pass": 1621,
+          "gained": 530,
+          "lost": 271,
+          "change_pp": 5.18
+        },
+        "10": {
+          "vanilla_pass": 3229,
+          "targeted_pass": 3406,
+          "gained": 390,
+          "lost": 213,
+          "change_pp": 3.54
+        },
+        "20": {
+          "vanilla_pass": 4521,
+          "targeted_pass": 4572,
+          "gained": 131,
+          "lost": 80,
+          "change_pp": 1.02
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 292,
+              "targeted_pass": 331,
+              "gained": 93,
+              "lost": 54,
+              "change_pp": 3.9
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 668,
+              "gained": 66,
+              "lost": 33,
+              "change_pp": 3.3
+            },
+            "20": {
+              "vanilla_pass": 917,
+              "targeted_pass": 922,
+              "gained": 20,
+              "lost": 15,
+              "change_pp": 0.5
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 272,
+              "targeted_pass": 332,
+              "gained": 120,
+              "lost": 60,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 648,
+              "targeted_pass": 690,
+              "gained": 89,
+              "lost": 47,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 897,
+              "targeted_pass": 917,
+              "gained": 34,
+              "lost": 14,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 260,
+              "targeted_pass": 334,
+              "gained": 116,
+              "lost": 42,
+              "change_pp": 7.4
+            },
+            "10": {
+              "vanilla_pass": 655,
+              "targeted_pass": 705,
+              "gained": 86,
+              "lost": 36,
+              "change_pp": 5.0
+            },
+            "20": {
+              "vanilla_pass": 898,
+              "targeted_pass": 915,
+              "gained": 29,
+              "lost": 12,
+              "change_pp": 1.7
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 281,
+              "targeted_pass": 310,
+              "gained": 105,
+              "lost": 76,
+              "change_pp": 2.9
+            },
+            "10": {
+              "vanilla_pass": 643,
+              "targeted_pass": 678,
+              "gained": 89,
+              "lost": 54,
+              "change_pp": 3.5
+            },
+            "20": {
+              "vanilla_pass": 911,
+              "targeted_pass": 909,
+              "gained": 25,
+              "lost": 27,
+              "change_pp": -0.2
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 257,
+              "targeted_pass": 314,
+              "gained": 96,
+              "lost": 39,
+              "change_pp": 5.7
+            },
+            "10": {
+              "vanilla_pass": 648,
+              "targeted_pass": 665,
+              "gained": 60,
+              "lost": 43,
+              "change_pp": 1.7
+            },
+            "20": {
+              "vanilla_pass": 898,
+              "targeted_pass": 909,
+              "gained": 23,
+              "lost": 12,
+              "change_pp": 1.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.701404332199999,
+      "targeted_mae_nm": 5.3578502195999995,
+      "targeted_dimension_mae_nm": {
+        "period": 5.862712022000012,
+        "width": 3.481593128800014,
+        "height": 6.72924550799998
+      },
+      "tolerance_for_90pct_nm": 18.777199999999993
+    },
+    {
+      "layout": "w31_a6_mid",
+      "readings": 372,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1362,
+          "targeted_pass": 1644,
+          "gained": 534,
+          "lost": 252,
+          "change_pp": 5.64
+        },
+        "10": {
+          "vanilla_pass": 3229,
+          "targeted_pass": 3406,
+          "gained": 394,
+          "lost": 217,
+          "change_pp": 3.54
+        },
+        "20": {
+          "vanilla_pass": 4521,
+          "targeted_pass": 4578,
+          "gained": 122,
+          "lost": 65,
+          "change_pp": 1.14
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 292,
+              "targeted_pass": 340,
+              "gained": 96,
+              "lost": 48,
+              "change_pp": 4.8
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 661,
+              "gained": 69,
+              "lost": 43,
+              "change_pp": 2.6
+            },
+            "20": {
+              "vanilla_pass": 917,
+              "targeted_pass": 927,
+              "gained": 20,
+              "lost": 10,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 272,
+              "targeted_pass": 344,
+              "gained": 126,
+              "lost": 54,
+              "change_pp": 7.2
+            },
+            "10": {
+              "vanilla_pass": 648,
+              "targeted_pass": 704,
+              "gained": 89,
+              "lost": 33,
+              "change_pp": 5.6
+            },
+            "20": {
+              "vanilla_pass": 897,
+              "targeted_pass": 909,
+              "gained": 28,
+              "lost": 16,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 260,
+              "targeted_pass": 335,
+              "gained": 118,
+              "lost": 43,
+              "change_pp": 7.5
+            },
+            "10": {
+              "vanilla_pass": 655,
+              "targeted_pass": 702,
+              "gained": 85,
+              "lost": 38,
+              "change_pp": 4.7
+            },
+            "20": {
+              "vanilla_pass": 898,
+              "targeted_pass": 917,
+              "gained": 26,
+              "lost": 7,
+              "change_pp": 1.9
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 281,
+              "targeted_pass": 331,
+              "gained": 97,
+              "lost": 47,
+              "change_pp": 5.0
+            },
+            "10": {
+              "vanilla_pass": 643,
+              "targeted_pass": 695,
+              "gained": 88,
+              "lost": 36,
+              "change_pp": 5.2
+            },
+            "20": {
+              "vanilla_pass": 911,
+              "targeted_pass": 915,
+              "gained": 22,
+              "lost": 18,
+              "change_pp": 0.4
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 257,
+              "targeted_pass": 294,
+              "gained": 97,
+              "lost": 60,
+              "change_pp": 3.7
+            },
+            "10": {
+              "vanilla_pass": 648,
+              "targeted_pass": 644,
+              "gained": 63,
+              "lost": 67,
+              "change_pp": -0.4
+            },
+            "20": {
+              "vanilla_pass": 898,
+              "targeted_pass": 910,
+              "gained": 26,
+              "lost": 14,
+              "change_pp": 1.2
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.701404332199999,
+      "targeted_mae_nm": 5.353575537933334,
+      "targeted_dimension_mae_nm": {
+        "period": 5.840977302,
+        "width": 3.4962027271999885,
+        "height": 6.723546584600027
+      },
+      "tolerance_for_90pct_nm": 18.445299999999975
+    },
+    {
+      "layout": "w31_a6_mid",
+      "readings": 372,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1462,
+          "targeted_pass": 1696,
+          "gained": 488,
+          "lost": 254,
+          "change_pp": 4.68
+        },
+        "10": {
+          "vanilla_pass": 3244,
+          "targeted_pass": 3468,
+          "gained": 385,
+          "lost": 161,
+          "change_pp": 4.48
+        },
+        "20": {
+          "vanilla_pass": 4562,
+          "targeted_pass": 4622,
+          "gained": 117,
+          "lost": 57,
+          "change_pp": 1.2
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 287,
+              "targeted_pass": 334,
+              "gained": 110,
+              "lost": 63,
+              "change_pp": 4.7
+            },
+            "10": {
+              "vanilla_pass": 653,
+              "targeted_pass": 700,
+              "gained": 79,
+              "lost": 32,
+              "change_pp": 4.7
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 927,
+              "gained": 21,
+              "lost": 13,
+              "change_pp": 0.8
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 328,
+              "gained": 81,
+              "lost": 41,
+              "change_pp": 4.0
+            },
+            "10": {
+              "vanilla_pass": 636,
+              "targeted_pass": 680,
+              "gained": 80,
+              "lost": 36,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 919,
+              "gained": 27,
+              "lost": 14,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 348,
+              "gained": 110,
+              "lost": 47,
+              "change_pp": 6.3
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 707,
+              "gained": 70,
+              "lost": 35,
+              "change_pp": 3.5
+            },
+            "20": {
+              "vanilla_pass": 920,
+              "targeted_pass": 925,
+              "gained": 15,
+              "lost": 10,
+              "change_pp": 0.5
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 298,
+              "targeted_pass": 342,
+              "gained": 89,
+              "lost": 45,
+              "change_pp": 4.4
+            },
+            "10": {
+              "vanilla_pass": 647,
+              "targeted_pass": 689,
+              "gained": 67,
+              "lost": 25,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 921,
+              "gained": 27,
+              "lost": 7,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 304,
+              "targeted_pass": 344,
+              "gained": 98,
+              "lost": 58,
+              "change_pp": 4.0
+            },
+            "10": {
+              "vanilla_pass": 636,
+              "targeted_pass": 692,
+              "gained": 89,
+              "lost": 33,
+              "change_pp": 5.6
+            },
+            "20": {
+              "vanilla_pass": 916,
+              "targeted_pass": 930,
+              "gained": 27,
+              "lost": 13,
+              "change_pp": 1.4
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.6230111920666666,
+      "targeted_mae_nm": 5.2520201349999995,
+      "targeted_dimension_mae_nm": {
+        "period": 5.805288592000003,
+        "width": 3.4175039585999962,
+        "height": 6.533267854400003
+      },
+      "tolerance_for_90pct_nm": 17.85012999999998
+    },
+    {
+      "layout": "w31_a6_mid",
+      "readings": 372,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1462,
+          "targeted_pass": 1633,
+          "gained": 433,
+          "lost": 262,
+          "change_pp": 3.42
+        },
+        "10": {
+          "vanilla_pass": 3244,
+          "targeted_pass": 3465,
+          "gained": 364,
+          "lost": 143,
+          "change_pp": 4.42
+        },
+        "20": {
+          "vanilla_pass": 4562,
+          "targeted_pass": 4635,
+          "gained": 116,
+          "lost": 43,
+          "change_pp": 1.46
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 287,
+              "targeted_pass": 337,
+              "gained": 104,
+              "lost": 54,
+              "change_pp": 5.0
+            },
+            "10": {
+              "vanilla_pass": 653,
+              "targeted_pass": 702,
+              "gained": 73,
+              "lost": 24,
+              "change_pp": 4.9
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 934,
+              "gained": 22,
+              "lost": 7,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 330,
+              "gained": 76,
+              "lost": 34,
+              "change_pp": 4.2
+            },
+            "10": {
+              "vanilla_pass": 636,
+              "targeted_pass": 684,
+              "gained": 76,
+              "lost": 28,
+              "change_pp": 4.8
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 925,
+              "gained": 29,
+              "lost": 10,
+              "change_pp": 1.9
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 338,
+              "gained": 91,
+              "lost": 38,
+              "change_pp": 5.3
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 713,
+              "gained": 63,
+              "lost": 22,
+              "change_pp": 4.1
+            },
+            "20": {
+              "vanilla_pass": 920,
+              "targeted_pass": 927,
+              "gained": 12,
+              "lost": 5,
+              "change_pp": 0.7
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 298,
+              "targeted_pass": 329,
+              "gained": 84,
+              "lost": 53,
+              "change_pp": 3.1
+            },
+            "10": {
+              "vanilla_pass": 647,
+              "targeted_pass": 685,
+              "gained": 63,
+              "lost": 25,
+              "change_pp": 3.8
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 920,
+              "gained": 25,
+              "lost": 6,
+              "change_pp": 1.9
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 304,
+              "targeted_pass": 299,
+              "gained": 78,
+              "lost": 83,
+              "change_pp": -0.5
+            },
+            "10": {
+              "vanilla_pass": 636,
+              "targeted_pass": 681,
+              "gained": 89,
+              "lost": 44,
+              "change_pp": 4.5
+            },
+            "20": {
+              "vanilla_pass": 916,
+              "targeted_pass": 929,
+              "gained": 28,
+              "lost": 15,
+              "change_pp": 1.3
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.6230111920666666,
+      "targeted_mae_nm": 5.262722767866666,
+      "targeted_dimension_mae_nm": {
+        "period": 5.817668224000014,
+        "width": 3.420270541400001,
+        "height": 6.550229538200018
+      },
+      "tolerance_for_90pct_nm": 17.436770000000024
+    },
+    {
+      "layout": "uniform_61x9",
+      "readings": 1098,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1861,
+          "targeted_pass": 2173,
+          "gained": 652,
+          "lost": 340,
+          "change_pp": 6.24
+        },
+        "10": {
+          "vanilla_pass": 3668,
+          "targeted_pass": 3807,
+          "gained": 347,
+          "lost": 208,
+          "change_pp": 2.78
+        },
+        "20": {
+          "vanilla_pass": 4666,
+          "targeted_pass": 4715,
+          "gained": 104,
+          "lost": 55,
+          "change_pp": 0.98
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 363,
+              "targeted_pass": 421,
+              "gained": 111,
+              "lost": 53,
+              "change_pp": 5.8
+            },
+            "10": {
+              "vanilla_pass": 733,
+              "targeted_pass": 756,
+              "gained": 63,
+              "lost": 40,
+              "change_pp": 2.3
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 946,
+              "gained": 22,
+              "lost": 15,
+              "change_pp": 0.7
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 358,
+              "targeted_pass": 448,
+              "gained": 145,
+              "lost": 55,
+              "change_pp": 9.0
+            },
+            "10": {
+              "vanilla_pass": 737,
+              "targeted_pass": 776,
+              "gained": 73,
+              "lost": 34,
+              "change_pp": 3.9
+            },
+            "20": {
+              "vanilla_pass": 930,
+              "targeted_pass": 948,
+              "gained": 25,
+              "lost": 7,
+              "change_pp": 1.8
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 380,
+              "targeted_pass": 432,
+              "gained": 129,
+              "lost": 77,
+              "change_pp": 5.2
+            },
+            "10": {
+              "vanilla_pass": 740,
+              "targeted_pass": 755,
+              "gained": 67,
+              "lost": 52,
+              "change_pp": 1.5
+            },
+            "20": {
+              "vanilla_pass": 941,
+              "targeted_pass": 942,
+              "gained": 13,
+              "lost": 12,
+              "change_pp": 0.1
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 395,
+              "targeted_pass": 457,
+              "gained": 120,
+              "lost": 58,
+              "change_pp": 6.2
+            },
+            "10": {
+              "vanilla_pass": 748,
+              "targeted_pass": 779,
+              "gained": 66,
+              "lost": 35,
+              "change_pp": 3.1
+            },
+            "20": {
+              "vanilla_pass": 937,
+              "targeted_pass": 949,
+              "gained": 21,
+              "lost": 9,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 365,
+              "targeted_pass": 415,
+              "gained": 147,
+              "lost": 97,
+              "change_pp": 5.0
+            },
+            "10": {
+              "vanilla_pass": 710,
+              "targeted_pass": 741,
+              "gained": 78,
+              "lost": 47,
+              "change_pp": 3.1
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 930,
+              "gained": 23,
+              "lost": 12,
+              "change_pp": 1.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 4.635637488133333,
+      "targeted_mae_nm": 4.363535331333334,
+      "targeted_dimension_mae_nm": {
+        "period": 4.439555119999996,
+        "width": 2.6115389703999963,
+        "height": 6.039511903599989
+      },
+      "tolerance_for_90pct_nm": 15.650629999999978
+    },
+    {
+      "layout": "uniform_61x9",
+      "readings": 1098,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1861,
+          "targeted_pass": 2171,
+          "gained": 564,
+          "lost": 254,
+          "change_pp": 6.2
+        },
+        "10": {
+          "vanilla_pass": 3668,
+          "targeted_pass": 3882,
+          "gained": 344,
+          "lost": 130,
+          "change_pp": 4.28
+        },
+        "20": {
+          "vanilla_pass": 4666,
+          "targeted_pass": 4725,
+          "gained": 101,
+          "lost": 42,
+          "change_pp": 1.18
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 363,
+              "targeted_pass": 428,
+              "gained": 110,
+              "lost": 45,
+              "change_pp": 6.5
+            },
+            "10": {
+              "vanilla_pass": 733,
+              "targeted_pass": 762,
+              "gained": 64,
+              "lost": 35,
+              "change_pp": 2.9
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 945,
+              "gained": 19,
+              "lost": 13,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 358,
+              "targeted_pass": 416,
+              "gained": 109,
+              "lost": 51,
+              "change_pp": 5.8
+            },
+            "10": {
+              "vanilla_pass": 737,
+              "targeted_pass": 789,
+              "gained": 69,
+              "lost": 17,
+              "change_pp": 5.2
+            },
+            "20": {
+              "vanilla_pass": 930,
+              "targeted_pass": 943,
+              "gained": 21,
+              "lost": 8,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 380,
+              "targeted_pass": 460,
+              "gained": 126,
+              "lost": 46,
+              "change_pp": 8.0
+            },
+            "10": {
+              "vanilla_pass": 740,
+              "targeted_pass": 775,
+              "gained": 66,
+              "lost": 31,
+              "change_pp": 3.5
+            },
+            "20": {
+              "vanilla_pass": 941,
+              "targeted_pass": 949,
+              "gained": 18,
+              "lost": 10,
+              "change_pp": 0.8
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 395,
+              "targeted_pass": 440,
+              "gained": 101,
+              "lost": 56,
+              "change_pp": 4.5
+            },
+            "10": {
+              "vanilla_pass": 748,
+              "targeted_pass": 782,
+              "gained": 61,
+              "lost": 27,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 937,
+              "targeted_pass": 956,
+              "gained": 21,
+              "lost": 2,
+              "change_pp": 1.9
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 365,
+              "targeted_pass": 427,
+              "gained": 118,
+              "lost": 56,
+              "change_pp": 6.2
+            },
+            "10": {
+              "vanilla_pass": 710,
+              "targeted_pass": 774,
+              "gained": 84,
+              "lost": 20,
+              "change_pp": 6.4
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 932,
+              "gained": 22,
+              "lost": 9,
+              "change_pp": 1.3
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 4.635637488133333,
+      "targeted_mae_nm": 4.278116101466667,
+      "targeted_dimension_mae_nm": {
+        "period": 4.367595703999993,
+        "width": 2.5778237622000026,
+        "height": 5.888928838200008
+      },
+      "tolerance_for_90pct_nm": 15.311799999999948
+    },
+    {
+      "layout": "uniform_61x9",
+      "readings": 1098,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1898,
+          "targeted_pass": 2132,
+          "gained": 520,
+          "lost": 286,
+          "change_pp": 4.68
+        },
+        "10": {
+          "vanilla_pass": 3676,
+          "targeted_pass": 3860,
+          "gained": 353,
+          "lost": 169,
+          "change_pp": 3.68
+        },
+        "20": {
+          "vanilla_pass": 4680,
+          "targeted_pass": 4739,
+          "gained": 93,
+          "lost": 34,
+          "change_pp": 1.18
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 357,
+              "targeted_pass": 402,
+              "gained": 96,
+              "lost": 51,
+              "change_pp": 4.5
+            },
+            "10": {
+              "vanilla_pass": 724,
+              "targeted_pass": 764,
+              "gained": 76,
+              "lost": 36,
+              "change_pp": 4.0
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 954,
+              "gained": 23,
+              "lost": 8,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 369,
+              "targeted_pass": 408,
+              "gained": 108,
+              "lost": 69,
+              "change_pp": 3.9
+            },
+            "10": {
+              "vanilla_pass": 737,
+              "targeted_pass": 770,
+              "gained": 70,
+              "lost": 37,
+              "change_pp": 3.3
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 945,
+              "gained": 12,
+              "lost": 6,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 390,
+              "targeted_pass": 455,
+              "gained": 124,
+              "lost": 59,
+              "change_pp": 6.5
+            },
+            "10": {
+              "vanilla_pass": 743,
+              "targeted_pass": 770,
+              "gained": 67,
+              "lost": 40,
+              "change_pp": 2.7
+            },
+            "20": {
+              "vanilla_pass": 937,
+              "targeted_pass": 947,
+              "gained": 17,
+              "lost": 7,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 402,
+              "targeted_pass": 437,
+              "gained": 89,
+              "lost": 54,
+              "change_pp": 3.5
+            },
+            "10": {
+              "vanilla_pass": 730,
+              "targeted_pass": 769,
+              "gained": 64,
+              "lost": 25,
+              "change_pp": 3.9
+            },
+            "20": {
+              "vanilla_pass": 938,
+              "targeted_pass": 945,
+              "gained": 15,
+              "lost": 8,
+              "change_pp": 0.7
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 380,
+              "targeted_pass": 430,
+              "gained": 103,
+              "lost": 53,
+              "change_pp": 5.0
+            },
+            "10": {
+              "vanilla_pass": 742,
+              "targeted_pass": 787,
+              "gained": 76,
+              "lost": 31,
+              "change_pp": 4.5
+            },
+            "20": {
+              "vanilla_pass": 927,
+              "targeted_pass": 948,
+              "gained": 26,
+              "lost": 5,
+              "change_pp": 2.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 4.6677107542666665,
+      "targeted_mae_nm": 4.360559887133333,
+      "targeted_dimension_mae_nm": {
+        "period": 4.481968653999999,
+        "width": 2.662904197200002,
+        "height": 5.936806810200027
+      },
+      "tolerance_for_90pct_nm": 15.24980000000005
+    },
+    {
+      "layout": "uniform_61x9",
+      "readings": 1098,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1898,
+          "targeted_pass": 2103,
+          "gained": 508,
+          "lost": 303,
+          "change_pp": 4.1
+        },
+        "10": {
+          "vanilla_pass": 3676,
+          "targeted_pass": 3863,
+          "gained": 347,
+          "lost": 160,
+          "change_pp": 3.74
+        },
+        "20": {
+          "vanilla_pass": 4680,
+          "targeted_pass": 4741,
+          "gained": 92,
+          "lost": 31,
+          "change_pp": 1.22
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 357,
+              "targeted_pass": 402,
+              "gained": 97,
+              "lost": 52,
+              "change_pp": 4.5
+            },
+            "10": {
+              "vanilla_pass": 724,
+              "targeted_pass": 767,
+              "gained": 79,
+              "lost": 36,
+              "change_pp": 4.3
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 953,
+              "gained": 21,
+              "lost": 7,
+              "change_pp": 1.4
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 369,
+              "targeted_pass": 429,
+              "gained": 111,
+              "lost": 51,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 737,
+              "targeted_pass": 766,
+              "gained": 66,
+              "lost": 37,
+              "change_pp": 2.9
+            },
+            "20": {
+              "vanilla_pass": 939,
+              "targeted_pass": 949,
+              "gained": 13,
+              "lost": 3,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 390,
+              "targeted_pass": 436,
+              "gained": 103,
+              "lost": 57,
+              "change_pp": 4.6
+            },
+            "10": {
+              "vanilla_pass": 743,
+              "targeted_pass": 787,
+              "gained": 72,
+              "lost": 28,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 937,
+              "targeted_pass": 952,
+              "gained": 22,
+              "lost": 7,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 402,
+              "targeted_pass": 399,
+              "gained": 80,
+              "lost": 83,
+              "change_pp": -0.3
+            },
+            "10": {
+              "vanilla_pass": 730,
+              "targeted_pass": 763,
+              "gained": 61,
+              "lost": 28,
+              "change_pp": 3.3
+            },
+            "20": {
+              "vanilla_pass": 938,
+              "targeted_pass": 941,
+              "gained": 13,
+              "lost": 10,
+              "change_pp": 0.3
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 380,
+              "targeted_pass": 437,
+              "gained": 117,
+              "lost": 60,
+              "change_pp": 5.7
+            },
+            "10": {
+              "vanilla_pass": 742,
+              "targeted_pass": 780,
+              "gained": 69,
+              "lost": 31,
+              "change_pp": 3.8
+            },
+            "20": {
+              "vanilla_pass": 927,
+              "targeted_pass": 946,
+              "gained": 23,
+              "lost": 4,
+              "change_pp": 1.9
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 4.6677107542666665,
+      "targeted_mae_nm": 4.4020394046,
+      "targeted_dimension_mae_nm": {
+        "period": 4.535403609999999,
+        "width": 2.6752685817999984,
+        "height": 5.99544602199999
+      },
+      "tolerance_for_90pct_nm": 15.110959999999977
+    },
+    {
+      "layout": "uniform_31x7",
+      "readings": 434,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1384,
+          "targeted_pass": 1484,
+          "gained": 467,
+          "lost": 367,
+          "change_pp": 2.0
+        },
+        "10": {
+          "vanilla_pass": 3149,
+          "targeted_pass": 3329,
+          "gained": 413,
+          "lost": 233,
+          "change_pp": 3.6
+        },
+        "20": {
+          "vanilla_pass": 4511,
+          "targeted_pass": 4577,
+          "gained": 132,
+          "lost": 66,
+          "change_pp": 1.32
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 293,
+              "gained": 100,
+              "lost": 73,
+              "change_pp": 2.7
+            },
+            "10": {
+              "vanilla_pass": 613,
+              "targeted_pass": 670,
+              "gained": 95,
+              "lost": 38,
+              "change_pp": 5.7
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 916,
+              "gained": 30,
+              "lost": 14,
+              "change_pp": 1.6
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 294,
+              "targeted_pass": 324,
+              "gained": 86,
+              "lost": 56,
+              "change_pp": 3.0
+            },
+            "10": {
+              "vanilla_pass": 618,
+              "targeted_pass": 671,
+              "gained": 83,
+              "lost": 30,
+              "change_pp": 5.3
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 920,
+              "gained": 26,
+              "lost": 6,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 170,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 268,
+              "gained": 101,
+              "lost": 121,
+              "change_pp": -2.0
+            },
+            "10": {
+              "vanilla_pass": 641,
+              "targeted_pass": 646,
+              "gained": 91,
+              "lost": 86,
+              "change_pp": 0.5
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 901,
+              "gained": 27,
+              "lost": 25,
+              "change_pp": 0.2
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 292,
+              "gained": 89,
+              "lost": 63,
+              "change_pp": 2.6
+            },
+            "10": {
+              "vanilla_pass": 642,
+              "targeted_pass": 665,
+              "gained": 70,
+              "lost": 47,
+              "change_pp": 2.3
+            },
+            "20": {
+              "vanilla_pass": 912,
+              "targeted_pass": 926,
+              "gained": 25,
+              "lost": 11,
+              "change_pp": 1.4
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 270,
+              "targeted_pass": 307,
+              "gained": 91,
+              "lost": 54,
+              "change_pp": 3.7
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 677,
+              "gained": 74,
+              "lost": 32,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 914,
+              "gained": 24,
+              "lost": 10,
+              "change_pp": 1.4
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.7589469854666655,
+      "targeted_mae_nm": 5.490662349133333,
+      "targeted_dimension_mae_nm": {
+        "period": 5.956958768000006,
+        "width": 3.3935211753999903,
+        "height": 7.121507104000007
+      },
+      "tolerance_for_90pct_nm": 18.58947999999998
+    },
+    {
+      "layout": "uniform_31x7",
+      "readings": 434,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1384,
+          "targeted_pass": 1452,
+          "gained": 459,
+          "lost": 391,
+          "change_pp": 1.36
+        },
+        "10": {
+          "vanilla_pass": 3149,
+          "targeted_pass": 3302,
+          "gained": 384,
+          "lost": 231,
+          "change_pp": 3.06
+        },
+        "20": {
+          "vanilla_pass": 4511,
+          "targeted_pass": 4564,
+          "gained": 124,
+          "lost": 71,
+          "change_pp": 1.06
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 293,
+              "gained": 102,
+              "lost": 75,
+              "change_pp": 2.7
+            },
+            "10": {
+              "vanilla_pass": 613,
+              "targeted_pass": 663,
+              "gained": 87,
+              "lost": 37,
+              "change_pp": 5.0
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 920,
+              "gained": 32,
+              "lost": 12,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 294,
+              "targeted_pass": 300,
+              "gained": 76,
+              "lost": 70,
+              "change_pp": 0.6
+            },
+            "10": {
+              "vanilla_pass": 618,
+              "targeted_pass": 631,
+              "gained": 62,
+              "lost": 49,
+              "change_pp": 1.3
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 913,
+              "gained": 25,
+              "lost": 12,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 286,
+              "gained": 91,
+              "lost": 93,
+              "change_pp": -0.2
+            },
+            "10": {
+              "vanilla_pass": 641,
+              "targeted_pass": 672,
+              "gained": 85,
+              "lost": 54,
+              "change_pp": 3.1
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 901,
+              "gained": 20,
+              "lost": 18,
+              "change_pp": 0.2
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 307,
+              "gained": 104,
+              "lost": 63,
+              "change_pp": 4.1
+            },
+            "10": {
+              "vanilla_pass": 642,
+              "targeted_pass": 686,
+              "gained": 73,
+              "lost": 29,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 912,
+              "targeted_pass": 925,
+              "gained": 19,
+              "lost": 6,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 160,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 270,
+              "targeted_pass": 266,
+              "gained": 86,
+              "lost": 90,
+              "change_pp": -0.4
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 650,
+              "gained": 77,
+              "lost": 62,
+              "change_pp": 1.5
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 905,
+              "gained": 28,
+              "lost": 23,
+              "change_pp": 0.5
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.7589469854666655,
+      "targeted_mae_nm": 5.529717195133333,
+      "targeted_dimension_mae_nm": {
+        "period": 5.955551556000003,
+        "width": 3.4711979746000035,
+        "height": 7.16240205480001
+      },
+      "tolerance_for_90pct_nm": 18.871700000000033
+    },
+    {
+      "layout": "uniform_31x7",
+      "readings": 434,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1494,
+          "targeted_pass": 1608,
+          "gained": 428,
+          "lost": 314,
+          "change_pp": 2.28
+        },
+        "10": {
+          "vanilla_pass": 3255,
+          "targeted_pass": 3340,
+          "gained": 322,
+          "lost": 237,
+          "change_pp": 1.7
+        },
+        "20": {
+          "vanilla_pass": 4548,
+          "targeted_pass": 4581,
+          "gained": 97,
+          "lost": 64,
+          "change_pp": 0.66
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 150,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 289,
+              "targeted_pass": 263,
+              "gained": 78,
+              "lost": 104,
+              "change_pp": -2.6
+            },
+            "10": {
+              "vanilla_pass": 659,
+              "targeted_pass": 597,
+              "gained": 54,
+              "lost": 116,
+              "change_pp": -6.2
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 901,
+              "gained": 19,
+              "lost": 19,
+              "change_pp": 0.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 304,
+              "targeted_pass": 336,
+              "gained": 86,
+              "lost": 54,
+              "change_pp": 3.2
+            },
+            "10": {
+              "vanilla_pass": 634,
+              "targeted_pass": 688,
+              "gained": 80,
+              "lost": 26,
+              "change_pp": 5.4
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 913,
+              "gained": 25,
+              "lost": 13,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 289,
+              "targeted_pass": 335,
+              "gained": 87,
+              "lost": 41,
+              "change_pp": 4.6
+            },
+            "10": {
+              "vanilla_pass": 669,
+              "targeted_pass": 690,
+              "gained": 60,
+              "lost": 39,
+              "change_pp": 2.1
+            },
+            "20": {
+              "vanilla_pass": 920,
+              "targeted_pass": 924,
+              "gained": 12,
+              "lost": 8,
+              "change_pp": 0.4
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 303,
+              "targeted_pass": 345,
+              "gained": 81,
+              "lost": 39,
+              "change_pp": 4.2
+            },
+            "10": {
+              "vanilla_pass": 660,
+              "targeted_pass": 687,
+              "gained": 58,
+              "lost": 31,
+              "change_pp": 2.7
+            },
+            "20": {
+              "vanilla_pass": 918,
+              "targeted_pass": 927,
+              "gained": 19,
+              "lost": 10,
+              "change_pp": 0.9
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 309,
+              "targeted_pass": 329,
+              "gained": 96,
+              "lost": 76,
+              "change_pp": 2.0
+            },
+            "10": {
+              "vanilla_pass": 633,
+              "targeted_pass": 678,
+              "gained": 70,
+              "lost": 25,
+              "change_pp": 4.5
+            },
+            "20": {
+              "vanilla_pass": 908,
+              "targeted_pass": 916,
+              "gained": 22,
+              "lost": 14,
+              "change_pp": 0.8
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.566409117733332,
+      "targeted_mae_nm": 5.3972907062,
+      "targeted_dimension_mae_nm": {
+        "period": 6.045941114000006,
+        "width": 3.3970855380000065,
+        "height": 6.748845466599996
+      },
+      "tolerance_for_90pct_nm": 18.58630000000005
+    },
+    {
+      "layout": "uniform_31x7",
+      "readings": 434,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1494,
+          "targeted_pass": 1590,
+          "gained": 420,
+          "lost": 324,
+          "change_pp": 1.92
+        },
+        "10": {
+          "vanilla_pass": 3255,
+          "targeted_pass": 3387,
+          "gained": 314,
+          "lost": 182,
+          "change_pp": 2.64
+        },
+        "20": {
+          "vanilla_pass": 4548,
+          "targeted_pass": 4574,
+          "gained": 90,
+          "lost": 64,
+          "change_pp": 0.52
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 170,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 289,
+              "targeted_pass": 309,
+              "gained": 99,
+              "lost": 79,
+              "change_pp": 2.0
+            },
+            "10": {
+              "vanilla_pass": 659,
+              "targeted_pass": 656,
+              "gained": 62,
+              "lost": 65,
+              "change_pp": -0.3
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 902,
+              "gained": 17,
+              "lost": 16,
+              "change_pp": 0.1
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 304,
+              "targeted_pass": 325,
+              "gained": 76,
+              "lost": 55,
+              "change_pp": 2.1
+            },
+            "10": {
+              "vanilla_pass": 634,
+              "targeted_pass": 690,
+              "gained": 76,
+              "lost": 20,
+              "change_pp": 5.6
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 911,
+              "gained": 24,
+              "lost": 14,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 289,
+              "targeted_pass": 315,
+              "gained": 94,
+              "lost": 68,
+              "change_pp": 2.6
+            },
+            "10": {
+              "vanilla_pass": 669,
+              "targeted_pass": 681,
+              "gained": 53,
+              "lost": 41,
+              "change_pp": 1.2
+            },
+            "20": {
+              "vanilla_pass": 920,
+              "targeted_pass": 924,
+              "gained": 12,
+              "lost": 8,
+              "change_pp": 0.4
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 303,
+              "targeted_pass": 331,
+              "gained": 70,
+              "lost": 42,
+              "change_pp": 2.8
+            },
+            "10": {
+              "vanilla_pass": 660,
+              "targeted_pass": 695,
+              "gained": 59,
+              "lost": 24,
+              "change_pp": 3.5
+            },
+            "20": {
+              "vanilla_pass": 918,
+              "targeted_pass": 924,
+              "gained": 17,
+              "lost": 11,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 309,
+              "targeted_pass": 310,
+              "gained": 81,
+              "lost": 80,
+              "change_pp": 0.1
+            },
+            "10": {
+              "vanilla_pass": 633,
+              "targeted_pass": 665,
+              "gained": 64,
+              "lost": 32,
+              "change_pp": 3.2
+            },
+            "20": {
+              "vanilla_pass": 908,
+              "targeted_pass": 913,
+              "gained": 20,
+              "lost": 15,
+              "change_pp": 0.5
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.566409117733332,
+      "targeted_mae_nm": 5.3407230618,
+      "targeted_dimension_mae_nm": {
+        "period": 6.02482817799999,
+        "width": 3.358738302599997,
+        "height": 6.638602704800007
+      },
+      "tolerance_for_90pct_nm": 18.583099999999945
+    },
+    {
+      "layout": "uniform_61x4",
+      "readings": 488,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1597,
+          "targeted_pass": 1822,
+          "gained": 505,
+          "lost": 280,
+          "change_pp": 4.5
+        },
+        "10": {
+          "vanilla_pass": 3401,
+          "targeted_pass": 3525,
+          "gained": 341,
+          "lost": 217,
+          "change_pp": 2.48
+        },
+        "20": {
+          "vanilla_pass": 4544,
+          "targeted_pass": 4577,
+          "gained": 108,
+          "lost": 75,
+          "change_pp": 0.66
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 320,
+              "targeted_pass": 350,
+              "gained": 111,
+              "lost": 81,
+              "change_pp": 3.0
+            },
+            "10": {
+              "vanilla_pass": 687,
+              "targeted_pass": 675,
+              "gained": 51,
+              "lost": 63,
+              "change_pp": -1.2
+            },
+            "20": {
+              "vanilla_pass": 908,
+              "targeted_pass": 905,
+              "gained": 20,
+              "lost": 23,
+              "change_pp": -0.3
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 313,
+              "targeted_pass": 366,
+              "gained": 95,
+              "lost": 42,
+              "change_pp": 5.3
+            },
+            "10": {
+              "vanilla_pass": 665,
+              "targeted_pass": 702,
+              "gained": 76,
+              "lost": 39,
+              "change_pp": 3.7
+            },
+            "20": {
+              "vanilla_pass": 909,
+              "targeted_pass": 918,
+              "gained": 21,
+              "lost": 12,
+              "change_pp": 0.9
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 332,
+              "targeted_pass": 392,
+              "gained": 105,
+              "lost": 45,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 688,
+              "targeted_pass": 715,
+              "gained": 62,
+              "lost": 35,
+              "change_pp": 2.7
+            },
+            "20": {
+              "vanilla_pass": 902,
+              "targeted_pass": 916,
+              "gained": 25,
+              "lost": 11,
+              "change_pp": 1.4
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 307,
+              "targeted_pass": 373,
+              "gained": 119,
+              "lost": 53,
+              "change_pp": 6.6
+            },
+            "10": {
+              "vanilla_pass": 693,
+              "targeted_pass": 731,
+              "gained": 78,
+              "lost": 40,
+              "change_pp": 3.8
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 927,
+              "gained": 22,
+              "lost": 14,
+              "change_pp": 0.8
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 325,
+              "targeted_pass": 341,
+              "gained": 75,
+              "lost": 59,
+              "change_pp": 1.6
+            },
+            "10": {
+              "vanilla_pass": 668,
+              "targeted_pass": 702,
+              "gained": 74,
+              "lost": 40,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 911,
+              "gained": 20,
+              "lost": 15,
+              "change_pp": 0.5
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.268198963200001,
+      "targeted_mae_nm": 5.017633909800001,
+      "targeted_dimension_mae_nm": {
+        "period": 5.0034435440000005,
+        "width": 2.8352495303999987,
+        "height": 7.214208654999986
+      },
+      "tolerance_for_90pct_nm": 18.520260000000007
+    },
+    {
+      "layout": "uniform_61x4",
+      "readings": 488,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1597,
+          "targeted_pass": 1825,
+          "gained": 514,
+          "lost": 286,
+          "change_pp": 4.56
+        },
+        "10": {
+          "vanilla_pass": 3401,
+          "targeted_pass": 3538,
+          "gained": 320,
+          "lost": 183,
+          "change_pp": 2.74
+        },
+        "20": {
+          "vanilla_pass": 4544,
+          "targeted_pass": 4604,
+          "gained": 112,
+          "lost": 52,
+          "change_pp": 1.2
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 320,
+              "targeted_pass": 365,
+              "gained": 120,
+              "lost": 75,
+              "change_pp": 4.5
+            },
+            "10": {
+              "vanilla_pass": 687,
+              "targeted_pass": 711,
+              "gained": 69,
+              "lost": 45,
+              "change_pp": 2.4
+            },
+            "20": {
+              "vanilla_pass": 908,
+              "targeted_pass": 926,
+              "gained": 26,
+              "lost": 8,
+              "change_pp": 1.8
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 313,
+              "targeted_pass": 366,
+              "gained": 104,
+              "lost": 51,
+              "change_pp": 5.3
+            },
+            "10": {
+              "vanilla_pass": 665,
+              "targeted_pass": 687,
+              "gained": 64,
+              "lost": 42,
+              "change_pp": 2.2
+            },
+            "20": {
+              "vanilla_pass": 909,
+              "targeted_pass": 922,
+              "gained": 26,
+              "lost": 13,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 332,
+              "targeted_pass": 374,
+              "gained": 92,
+              "lost": 50,
+              "change_pp": 4.2
+            },
+            "10": {
+              "vanilla_pass": 688,
+              "targeted_pass": 707,
+              "gained": 52,
+              "lost": 33,
+              "change_pp": 1.9
+            },
+            "20": {
+              "vanilla_pass": 902,
+              "targeted_pass": 908,
+              "gained": 16,
+              "lost": 10,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 307,
+              "targeted_pass": 370,
+              "gained": 112,
+              "lost": 49,
+              "change_pp": 6.3
+            },
+            "10": {
+              "vanilla_pass": 693,
+              "targeted_pass": 740,
+              "gained": 77,
+              "lost": 30,
+              "change_pp": 4.7
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 932,
+              "gained": 21,
+              "lost": 8,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 325,
+              "targeted_pass": 350,
+              "gained": 86,
+              "lost": 61,
+              "change_pp": 2.5
+            },
+            "10": {
+              "vanilla_pass": 668,
+              "targeted_pass": 693,
+              "gained": 58,
+              "lost": 33,
+              "change_pp": 2.5
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 916,
+              "gained": 23,
+              "lost": 13,
+              "change_pp": 1.0
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.268198963200001,
+      "targeted_mae_nm": 4.9771205080000005,
+      "targeted_dimension_mae_nm": {
+        "period": 5.0187946040000035,
+        "width": 2.864066432000005,
+        "height": 7.0485004880000215
+      },
+      "tolerance_for_90pct_nm": 17.88429999999994
+    },
+    {
+      "layout": "uniform_61x4",
+      "readings": 488,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1662,
+          "targeted_pass": 1982,
+          "gained": 556,
+          "lost": 236,
+          "change_pp": 6.4
+        },
+        "10": {
+          "vanilla_pass": 3496,
+          "targeted_pass": 3697,
+          "gained": 338,
+          "lost": 137,
+          "change_pp": 4.02
+        },
+        "20": {
+          "vanilla_pass": 4615,
+          "targeted_pass": 4668,
+          "gained": 104,
+          "lost": 51,
+          "change_pp": 1.06
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 346,
+              "targeted_pass": 417,
+              "gained": 111,
+              "lost": 40,
+              "change_pp": 7.1
+            },
+            "10": {
+              "vanilla_pass": 719,
+              "targeted_pass": 729,
+              "gained": 46,
+              "lost": 36,
+              "change_pp": 1.0
+            },
+            "20": {
+              "vanilla_pass": 918,
+              "targeted_pass": 928,
+              "gained": 19,
+              "lost": 9,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 345,
+              "targeted_pass": 394,
+              "gained": 98,
+              "lost": 49,
+              "change_pp": 4.9
+            },
+            "10": {
+              "vanilla_pass": 691,
+              "targeted_pass": 737,
+              "gained": 68,
+              "lost": 22,
+              "change_pp": 4.6
+            },
+            "20": {
+              "vanilla_pass": 922,
+              "targeted_pass": 926,
+              "gained": 19,
+              "lost": 15,
+              "change_pp": 0.4
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 328,
+              "targeted_pass": 413,
+              "gained": 133,
+              "lost": 48,
+              "change_pp": 8.5
+            },
+            "10": {
+              "vanilla_pass": 717,
+              "targeted_pass": 756,
+              "gained": 64,
+              "lost": 25,
+              "change_pp": 3.9
+            },
+            "20": {
+              "vanilla_pass": 925,
+              "targeted_pass": 938,
+              "gained": 21,
+              "lost": 8,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 334,
+              "targeted_pass": 392,
+              "gained": 116,
+              "lost": 58,
+              "change_pp": 5.8
+            },
+            "10": {
+              "vanilla_pass": 683,
+              "targeted_pass": 747,
+              "gained": 95,
+              "lost": 31,
+              "change_pp": 6.4
+            },
+            "20": {
+              "vanilla_pass": 931,
+              "targeted_pass": 941,
+              "gained": 20,
+              "lost": 10,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 309,
+              "targeted_pass": 366,
+              "gained": 98,
+              "lost": 41,
+              "change_pp": 5.7
+            },
+            "10": {
+              "vanilla_pass": 686,
+              "targeted_pass": 728,
+              "gained": 65,
+              "lost": 23,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 935,
+              "gained": 25,
+              "lost": 9,
+              "change_pp": 1.6
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.0861202906,
+      "targeted_mae_nm": 4.715081929999999,
+      "targeted_dimension_mae_nm": {
+        "period": 4.950036005999991,
+        "width": 2.8971269456000006,
+        "height": 6.298082838400006
+      },
+      "tolerance_for_90pct_nm": 16.73517000000004
+    },
+    {
+      "layout": "uniform_61x4",
+      "readings": 488,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1662,
+          "targeted_pass": 1912,
+          "gained": 529,
+          "lost": 279,
+          "change_pp": 5.0
+        },
+        "10": {
+          "vanilla_pass": 3496,
+          "targeted_pass": 3703,
+          "gained": 347,
+          "lost": 140,
+          "change_pp": 4.14
+        },
+        "20": {
+          "vanilla_pass": 4615,
+          "targeted_pass": 4674,
+          "gained": 99,
+          "lost": 40,
+          "change_pp": 1.18
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 346,
+              "targeted_pass": 369,
+              "gained": 102,
+              "lost": 79,
+              "change_pp": 2.3
+            },
+            "10": {
+              "vanilla_pass": 719,
+              "targeted_pass": 728,
+              "gained": 53,
+              "lost": 44,
+              "change_pp": 0.9
+            },
+            "20": {
+              "vanilla_pass": 918,
+              "targeted_pass": 930,
+              "gained": 17,
+              "lost": 5,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 345,
+              "targeted_pass": 395,
+              "gained": 102,
+              "lost": 52,
+              "change_pp": 5.0
+            },
+            "10": {
+              "vanilla_pass": 691,
+              "targeted_pass": 735,
+              "gained": 67,
+              "lost": 23,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 922,
+              "targeted_pass": 936,
+              "gained": 20,
+              "lost": 6,
+              "change_pp": 1.4
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 328,
+              "targeted_pass": 389,
+              "gained": 112,
+              "lost": 51,
+              "change_pp": 6.1
+            },
+            "10": {
+              "vanilla_pass": 717,
+              "targeted_pass": 760,
+              "gained": 63,
+              "lost": 20,
+              "change_pp": 4.3
+            },
+            "20": {
+              "vanilla_pass": 925,
+              "targeted_pass": 937,
+              "gained": 22,
+              "lost": 10,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 334,
+              "targeted_pass": 390,
+              "gained": 114,
+              "lost": 58,
+              "change_pp": 5.6
+            },
+            "10": {
+              "vanilla_pass": 683,
+              "targeted_pass": 757,
+              "gained": 102,
+              "lost": 28,
+              "change_pp": 7.4
+            },
+            "20": {
+              "vanilla_pass": 931,
+              "targeted_pass": 943,
+              "gained": 20,
+              "lost": 8,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 309,
+              "targeted_pass": 369,
+              "gained": 99,
+              "lost": 39,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 686,
+              "targeted_pass": 723,
+              "gained": 62,
+              "lost": 25,
+              "change_pp": 3.7
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 928,
+              "gained": 20,
+              "lost": 11,
+              "change_pp": 0.9
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.0861202906,
+      "targeted_mae_nm": 4.7170743427333335,
+      "targeted_dimension_mae_nm": {
+        "period": 4.948235017999992,
+        "width": 2.916378034800014,
+        "height": 6.286609975400011
+      },
+      "tolerance_for_90pct_nm": 16.475979999999993
+    },
+    {
+      "layout": "uniform_31x9",
+      "readings": 558,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1531,
+          "targeted_pass": 1706,
+          "gained": 530,
+          "lost": 355,
+          "change_pp": 3.5
+        },
+        "10": {
+          "vanilla_pass": 3307,
+          "targeted_pass": 3457,
+          "gained": 385,
+          "lost": 235,
+          "change_pp": 3.0
+        },
+        "20": {
+          "vanilla_pass": 4589,
+          "targeted_pass": 4624,
+          "gained": 107,
+          "lost": 72,
+          "change_pp": 0.7
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 286,
+              "targeted_pass": 327,
+              "gained": 111,
+              "lost": 70,
+              "change_pp": 4.1
+            },
+            "10": {
+              "vanilla_pass": 653,
+              "targeted_pass": 708,
+              "gained": 93,
+              "lost": 38,
+              "change_pp": 5.5
+            },
+            "20": {
+              "vanilla_pass": 925,
+              "targeted_pass": 930,
+              "gained": 21,
+              "lost": 16,
+              "change_pp": 0.5
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 321,
+              "targeted_pass": 358,
+              "gained": 102,
+              "lost": 65,
+              "change_pp": 3.7
+            },
+            "10": {
+              "vanilla_pass": 643,
+              "targeted_pass": 685,
+              "gained": 74,
+              "lost": 32,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 910,
+              "targeted_pass": 924,
+              "gained": 26,
+              "lost": 12,
+              "change_pp": 1.4
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 324,
+              "targeted_pass": 357,
+              "gained": 99,
+              "lost": 66,
+              "change_pp": 3.3
+            },
+            "10": {
+              "vanilla_pass": 677,
+              "targeted_pass": 702,
+              "gained": 71,
+              "lost": 46,
+              "change_pp": 2.5
+            },
+            "20": {
+              "vanilla_pass": 912,
+              "targeted_pass": 921,
+              "gained": 24,
+              "lost": 15,
+              "change_pp": 0.9
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 314,
+              "targeted_pass": 329,
+              "gained": 106,
+              "lost": 91,
+              "change_pp": 1.5
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 676,
+              "gained": 74,
+              "lost": 70,
+              "change_pp": 0.4
+            },
+            "20": {
+              "vanilla_pass": 921,
+              "targeted_pass": 926,
+              "gained": 19,
+              "lost": 14,
+              "change_pp": 0.5
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 286,
+              "targeted_pass": 335,
+              "gained": 112,
+              "lost": 63,
+              "change_pp": 4.9
+            },
+            "10": {
+              "vanilla_pass": 662,
+              "targeted_pass": 686,
+              "gained": 73,
+              "lost": 49,
+              "change_pp": 2.4
+            },
+            "20": {
+              "vanilla_pass": 921,
+              "targeted_pass": 923,
+              "gained": 17,
+              "lost": 15,
+              "change_pp": 0.2
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.443672772133333,
+      "targeted_mae_nm": 5.212433446533333,
+      "targeted_dimension_mae_nm": {
+        "period": 5.761516562000007,
+        "width": 3.268655271399997,
+        "height": 6.607128506199988
+      },
+      "tolerance_for_90pct_nm": 17.812130000000025
+    },
+    {
+      "layout": "uniform_31x9",
+      "readings": 558,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1531,
+          "targeted_pass": 1684,
+          "gained": 458,
+          "lost": 305,
+          "change_pp": 3.06
+        },
+        "10": {
+          "vanilla_pass": 3307,
+          "targeted_pass": 3497,
+          "gained": 361,
+          "lost": 171,
+          "change_pp": 3.8
+        },
+        "20": {
+          "vanilla_pass": 4589,
+          "targeted_pass": 4656,
+          "gained": 116,
+          "lost": 49,
+          "change_pp": 1.34
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 286,
+              "targeted_pass": 346,
+              "gained": 108,
+              "lost": 48,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 653,
+              "targeted_pass": 717,
+              "gained": 92,
+              "lost": 28,
+              "change_pp": 6.4
+            },
+            "20": {
+              "vanilla_pass": 925,
+              "targeted_pass": 938,
+              "gained": 22,
+              "lost": 9,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 321,
+              "targeted_pass": 375,
+              "gained": 97,
+              "lost": 43,
+              "change_pp": 5.4
+            },
+            "10": {
+              "vanilla_pass": 643,
+              "targeted_pass": 693,
+              "gained": 74,
+              "lost": 24,
+              "change_pp": 5.0
+            },
+            "20": {
+              "vanilla_pass": 910,
+              "targeted_pass": 930,
+              "gained": 27,
+              "lost": 7,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 324,
+              "targeted_pass": 339,
+              "gained": 86,
+              "lost": 71,
+              "change_pp": 1.5
+            },
+            "10": {
+              "vanilla_pass": 677,
+              "targeted_pass": 714,
+              "gained": 71,
+              "lost": 34,
+              "change_pp": 3.7
+            },
+            "20": {
+              "vanilla_pass": 912,
+              "targeted_pass": 927,
+              "gained": 25,
+              "lost": 10,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 314,
+              "targeted_pass": 331,
+              "gained": 79,
+              "lost": 62,
+              "change_pp": 1.7
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 698,
+              "gained": 60,
+              "lost": 34,
+              "change_pp": 2.6
+            },
+            "20": {
+              "vanilla_pass": 921,
+              "targeted_pass": 932,
+              "gained": 21,
+              "lost": 10,
+              "change_pp": 1.1
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 286,
+              "targeted_pass": 293,
+              "gained": 88,
+              "lost": 81,
+              "change_pp": 0.7
+            },
+            "10": {
+              "vanilla_pass": 662,
+              "targeted_pass": 675,
+              "gained": 64,
+              "lost": 51,
+              "change_pp": 1.3
+            },
+            "20": {
+              "vanilla_pass": 921,
+              "targeted_pass": 929,
+              "gained": 21,
+              "lost": 13,
+              "change_pp": 0.8
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.443672772133333,
+      "targeted_mae_nm": 5.138330567933334,
+      "targeted_dimension_mae_nm": {
+        "period": 5.652128145999986,
+        "width": 3.269934455599996,
+        "height": 6.492929102200016
+      },
+      "tolerance_for_90pct_nm": 17.429570000000012
+    },
+    {
+      "layout": "uniform_31x9",
+      "readings": 558,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1494,
+          "targeted_pass": 1735,
+          "gained": 496,
+          "lost": 255,
+          "change_pp": 4.82
+        },
+        "10": {
+          "vanilla_pass": 3261,
+          "targeted_pass": 3464,
+          "gained": 374,
+          "lost": 171,
+          "change_pp": 4.06
+        },
+        "20": {
+          "vanilla_pass": 4549,
+          "targeted_pass": 4621,
+          "gained": 124,
+          "lost": 52,
+          "change_pp": 1.44
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 293,
+              "targeted_pass": 342,
+              "gained": 97,
+              "lost": 48,
+              "change_pp": 4.9
+            },
+            "10": {
+              "vanilla_pass": 654,
+              "targeted_pass": 689,
+              "gained": 71,
+              "lost": 36,
+              "change_pp": 3.5
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 930,
+              "gained": 25,
+              "lost": 10,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 299,
+              "targeted_pass": 355,
+              "gained": 97,
+              "lost": 41,
+              "change_pp": 5.6
+            },
+            "10": {
+              "vanilla_pass": 632,
+              "targeted_pass": 687,
+              "gained": 79,
+              "lost": 24,
+              "change_pp": 5.5
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 916,
+              "gained": 28,
+              "lost": 13,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 316,
+              "targeted_pass": 358,
+              "gained": 92,
+              "lost": 50,
+              "change_pp": 4.2
+            },
+            "10": {
+              "vanilla_pass": 662,
+              "targeted_pass": 717,
+              "gained": 90,
+              "lost": 35,
+              "change_pp": 5.5
+            },
+            "20": {
+              "vanilla_pass": 914,
+              "targeted_pass": 930,
+              "gained": 24,
+              "lost": 8,
+              "change_pp": 1.6
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 290,
+              "targeted_pass": 350,
+              "gained": 122,
+              "lost": 62,
+              "change_pp": 6.0
+            },
+            "10": {
+              "vanilla_pass": 678,
+              "targeted_pass": 698,
+              "gained": 64,
+              "lost": 44,
+              "change_pp": 2.0
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 926,
+              "gained": 25,
+              "lost": 14,
+              "change_pp": 1.1
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 296,
+              "targeted_pass": 330,
+              "gained": 88,
+              "lost": 54,
+              "change_pp": 3.4
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 673,
+              "gained": 70,
+              "lost": 32,
+              "change_pp": 3.8
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 919,
+              "gained": 22,
+              "lost": 7,
+              "change_pp": 1.5
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.473921920266666,
+      "targeted_mae_nm": 5.111022041266666,
+      "targeted_dimension_mae_nm": {
+        "period": 5.631058211999995,
+        "width": 3.2643394208000105,
+        "height": 6.43766849099999
+      },
+      "tolerance_for_90pct_nm": 17.724550000000022
+    },
+    {
+      "layout": "uniform_31x9",
+      "readings": 558,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1494,
+          "targeted_pass": 1736,
+          "gained": 448,
+          "lost": 206,
+          "change_pp": 4.84
+        },
+        "10": {
+          "vanilla_pass": 3261,
+          "targeted_pass": 3468,
+          "gained": 373,
+          "lost": 166,
+          "change_pp": 4.14
+        },
+        "20": {
+          "vanilla_pass": 4549,
+          "targeted_pass": 4646,
+          "gained": 130,
+          "lost": 33,
+          "change_pp": 1.94
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 293,
+              "targeted_pass": 356,
+              "gained": 100,
+              "lost": 37,
+              "change_pp": 6.3
+            },
+            "10": {
+              "vanilla_pass": 654,
+              "targeted_pass": 698,
+              "gained": 76,
+              "lost": 32,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 935,
+              "gained": 27,
+              "lost": 7,
+              "change_pp": 2.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 299,
+              "targeted_pass": 341,
+              "gained": 81,
+              "lost": 39,
+              "change_pp": 4.2
+            },
+            "10": {
+              "vanilla_pass": 632,
+              "targeted_pass": 682,
+              "gained": 76,
+              "lost": 26,
+              "change_pp": 5.0
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 925,
+              "gained": 34,
+              "lost": 10,
+              "change_pp": 2.4
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 316,
+              "targeted_pass": 350,
+              "gained": 89,
+              "lost": 55,
+              "change_pp": 3.4
+            },
+            "10": {
+              "vanilla_pass": 662,
+              "targeted_pass": 715,
+              "gained": 86,
+              "lost": 33,
+              "change_pp": 5.3
+            },
+            "20": {
+              "vanilla_pass": 914,
+              "targeted_pass": 930,
+              "gained": 21,
+              "lost": 5,
+              "change_pp": 1.6
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 290,
+              "targeted_pass": 370,
+              "gained": 108,
+              "lost": 28,
+              "change_pp": 8.0
+            },
+            "10": {
+              "vanilla_pass": 678,
+              "targeted_pass": 702,
+              "gained": 58,
+              "lost": 34,
+              "change_pp": 2.4
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 932,
+              "gained": 22,
+              "lost": 5,
+              "change_pp": 1.7
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 296,
+              "targeted_pass": 319,
+              "gained": 70,
+              "lost": 47,
+              "change_pp": 2.3
+            },
+            "10": {
+              "vanilla_pass": 635,
+              "targeted_pass": 671,
+              "gained": 77,
+              "lost": 41,
+              "change_pp": 3.6
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 924,
+              "gained": 26,
+              "lost": 6,
+              "change_pp": 2.0
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.473921920266666,
+      "targeted_mae_nm": 5.099103007133334,
+      "targeted_dimension_mae_nm": {
+        "period": 5.623790247999998,
+        "width": 3.2709478449999954,
+        "height": 6.402570928400006
+      },
+      "tolerance_for_90pct_nm": 17.73363999999998
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "readings": 360,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1346,
+          "targeted_pass": 1531,
+          "gained": 515,
+          "lost": 330,
+          "change_pp": 3.7
+        },
+        "10": {
+          "vanilla_pass": 3148,
+          "targeted_pass": 3305,
+          "gained": 406,
+          "lost": 249,
+          "change_pp": 3.14
+        },
+        "20": {
+          "vanilla_pass": 4487,
+          "targeted_pass": 4544,
+          "gained": 125,
+          "lost": 68,
+          "change_pp": 1.14
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 297,
+              "targeted_pass": 338,
+              "gained": 90,
+              "lost": 49,
+              "change_pp": 4.1
+            },
+            "10": {
+              "vanilla_pass": 658,
+              "targeted_pass": 679,
+              "gained": 58,
+              "lost": 37,
+              "change_pp": 2.1
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 917,
+              "gained": 25,
+              "lost": 8,
+              "change_pp": 1.7
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 273,
+              "targeted_pass": 332,
+              "gained": 110,
+              "lost": 51,
+              "change_pp": 5.9
+            },
+            "10": {
+              "vanilla_pass": 627,
+              "targeted_pass": 680,
+              "gained": 86,
+              "lost": 33,
+              "change_pp": 5.3
+            },
+            "20": {
+              "vanilla_pass": 911,
+              "targeted_pass": 920,
+              "gained": 22,
+              "lost": 13,
+              "change_pp": 0.9
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 282,
+              "targeted_pass": 308,
+              "gained": 98,
+              "lost": 72,
+              "change_pp": 2.6
+            },
+            "10": {
+              "vanilla_pass": 659,
+              "targeted_pass": 684,
+              "gained": 74,
+              "lost": 49,
+              "change_pp": 2.5
+            },
+            "20": {
+              "vanilla_pass": 897,
+              "targeted_pass": 907,
+              "gained": 19,
+              "lost": 9,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 170,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 265,
+              "targeted_pass": 266,
+              "gained": 91,
+              "lost": 90,
+              "change_pp": 0.1
+            },
+            "10": {
+              "vanilla_pass": 619,
+              "targeted_pass": 626,
+              "gained": 82,
+              "lost": 75,
+              "change_pp": 0.7
+            },
+            "20": {
+              "vanilla_pass": 902,
+              "targeted_pass": 902,
+              "gained": 28,
+              "lost": 28,
+              "change_pp": 0.0
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 229,
+              "targeted_pass": 287,
+              "gained": 126,
+              "lost": 68,
+              "change_pp": 5.8
+            },
+            "10": {
+              "vanilla_pass": 585,
+              "targeted_pass": 636,
+              "gained": 106,
+              "lost": 55,
+              "change_pp": 5.1
+            },
+            "20": {
+              "vanilla_pass": 877,
+              "targeted_pass": 898,
+              "gained": 31,
+              "lost": 10,
+              "change_pp": 2.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.8507803454,
+      "targeted_mae_nm": 5.5564192912,
+      "targeted_dimension_mae_nm": {
+        "period": 6.002534212000006,
+        "width": 3.6433954795999948,
+        "height": 7.023328181999999
+      },
+      "tolerance_for_90pct_nm": 19.442570000000046
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "readings": 360,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1346,
+          "targeted_pass": 1577,
+          "gained": 476,
+          "lost": 245,
+          "change_pp": 4.62
+        },
+        "10": {
+          "vanilla_pass": 3148,
+          "targeted_pass": 3366,
+          "gained": 401,
+          "lost": 183,
+          "change_pp": 4.36
+        },
+        "20": {
+          "vanilla_pass": 4487,
+          "targeted_pass": 4546,
+          "gained": 119,
+          "lost": 60,
+          "change_pp": 1.18
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 297,
+              "targeted_pass": 338,
+              "gained": 86,
+              "lost": 45,
+              "change_pp": 4.1
+            },
+            "10": {
+              "vanilla_pass": 658,
+              "targeted_pass": 679,
+              "gained": 60,
+              "lost": 39,
+              "change_pp": 2.1
+            },
+            "20": {
+              "vanilla_pass": 900,
+              "targeted_pass": 918,
+              "gained": 24,
+              "lost": 6,
+              "change_pp": 1.8
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 273,
+              "targeted_pass": 305,
+              "gained": 93,
+              "lost": 61,
+              "change_pp": 3.2
+            },
+            "10": {
+              "vanilla_pass": 627,
+              "targeted_pass": 665,
+              "gained": 74,
+              "lost": 36,
+              "change_pp": 3.8
+            },
+            "20": {
+              "vanilla_pass": 911,
+              "targeted_pass": 917,
+              "gained": 24,
+              "lost": 18,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 282,
+              "targeted_pass": 338,
+              "gained": 106,
+              "lost": 50,
+              "change_pp": 5.6
+            },
+            "10": {
+              "vanilla_pass": 659,
+              "targeted_pass": 702,
+              "gained": 71,
+              "lost": 28,
+              "change_pp": 4.3
+            },
+            "20": {
+              "vanilla_pass": 897,
+              "targeted_pass": 905,
+              "gained": 16,
+              "lost": 8,
+              "change_pp": 0.8
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 265,
+              "targeted_pass": 311,
+              "gained": 85,
+              "lost": 39,
+              "change_pp": 4.6
+            },
+            "10": {
+              "vanilla_pass": 619,
+              "targeted_pass": 670,
+              "gained": 89,
+              "lost": 38,
+              "change_pp": 5.1
+            },
+            "20": {
+              "vanilla_pass": 902,
+              "targeted_pass": 909,
+              "gained": 27,
+              "lost": 20,
+              "change_pp": 0.7
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 229,
+              "targeted_pass": 285,
+              "gained": 106,
+              "lost": 50,
+              "change_pp": 5.6
+            },
+            "10": {
+              "vanilla_pass": 585,
+              "targeted_pass": 650,
+              "gained": 107,
+              "lost": 42,
+              "change_pp": 6.5
+            },
+            "20": {
+              "vanilla_pass": 877,
+              "targeted_pass": 897,
+              "gained": 28,
+              "lost": 8,
+              "change_pp": 2.0
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.8507803454,
+      "targeted_mae_nm": 5.452096832800001,
+      "targeted_dimension_mae_nm": {
+        "period": 5.887429811999989,
+        "width": 3.5449429755999917,
+        "height": 6.923917710799987
+      },
+      "tolerance_for_90pct_nm": 18.935600000000022
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "readings": 360,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1378,
+          "targeted_pass": 1511,
+          "gained": 457,
+          "lost": 324,
+          "change_pp": 2.66
+        },
+        "10": {
+          "vanilla_pass": 3154,
+          "targeted_pass": 3307,
+          "gained": 372,
+          "lost": 219,
+          "change_pp": 3.06
+        },
+        "20": {
+          "vanilla_pass": 4509,
+          "targeted_pass": 4571,
+          "gained": 130,
+          "lost": 68,
+          "change_pp": 1.24
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 311,
+              "gained": 79,
+              "lost": 53,
+              "change_pp": 2.6
+            },
+            "10": {
+              "vanilla_pass": 656,
+              "targeted_pass": 690,
+              "gained": 70,
+              "lost": 36,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 907,
+              "targeted_pass": 923,
+              "gained": 26,
+              "lost": 10,
+              "change_pp": 1.6
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 283,
+              "targeted_pass": 293,
+              "gained": 93,
+              "lost": 83,
+              "change_pp": 1.0
+            },
+            "10": {
+              "vanilla_pass": 608,
+              "targeted_pass": 627,
+              "gained": 65,
+              "lost": 46,
+              "change_pp": 1.9
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 906,
+              "gained": 24,
+              "lost": 19,
+              "change_pp": 0.5
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 301,
+              "gained": 93,
+              "lost": 58,
+              "change_pp": 3.5
+            },
+            "10": {
+              "vanilla_pass": 655,
+              "targeted_pass": 683,
+              "gained": 74,
+              "lost": 46,
+              "change_pp": 2.8
+            },
+            "20": {
+              "vanilla_pass": 907,
+              "targeted_pass": 917,
+              "gained": 19,
+              "lost": 9,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 276,
+              "targeted_pass": 329,
+              "gained": 97,
+              "lost": 44,
+              "change_pp": 5.3
+            },
+            "10": {
+              "vanilla_pass": 625,
+              "targeted_pass": 652,
+              "gained": 62,
+              "lost": 35,
+              "change_pp": 2.7
+            },
+            "20": {
+              "vanilla_pass": 888,
+              "targeted_pass": 910,
+              "gained": 33,
+              "lost": 11,
+              "change_pp": 2.2
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 268,
+              "targeted_pass": 277,
+              "gained": 95,
+              "lost": 86,
+              "change_pp": 0.9
+            },
+            "10": {
+              "vanilla_pass": 610,
+              "targeted_pass": 655,
+              "gained": 101,
+              "lost": 56,
+              "change_pp": 4.5
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 915,
+              "gained": 28,
+              "lost": 19,
+              "change_pp": 0.9
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.818831346266666,
+      "targeted_mae_nm": 5.538851604466666,
+      "targeted_dimension_mae_nm": {
+        "period": 6.124738672000003,
+        "width": 3.5729231597999975,
+        "height": 6.918892981600011
+      },
+      "tolerance_for_90pct_nm": 18.809269999999998
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "readings": 360,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1378,
+          "targeted_pass": 1315,
+          "gained": 379,
+          "lost": 442,
+          "change_pp": -1.26
+        },
+        "10": {
+          "vanilla_pass": 3154,
+          "targeted_pass": 3161,
+          "gained": 347,
+          "lost": 340,
+          "change_pp": 0.14
+        },
+        "20": {
+          "vanilla_pass": 4509,
+          "targeted_pass": 4541,
+          "gained": 128,
+          "lost": 96,
+          "change_pp": 0.64
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 130,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 207,
+              "gained": 70,
+              "lost": 148,
+              "change_pp": -7.8
+            },
+            "10": {
+              "vanilla_pass": 656,
+              "targeted_pass": 569,
+              "gained": 59,
+              "lost": 146,
+              "change_pp": -8.7
+            },
+            "20": {
+              "vanilla_pass": 907,
+              "targeted_pass": 899,
+              "gained": 29,
+              "lost": 37,
+              "change_pp": -0.8
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 283,
+              "targeted_pass": 317,
+              "gained": 84,
+              "lost": 50,
+              "change_pp": 3.4
+            },
+            "10": {
+              "vanilla_pass": 608,
+              "targeted_pass": 640,
+              "gained": 70,
+              "lost": 38,
+              "change_pp": 3.2
+            },
+            "20": {
+              "vanilla_pass": 901,
+              "targeted_pass": 916,
+              "gained": 25,
+              "lost": 10,
+              "change_pp": 1.5
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 266,
+              "targeted_pass": 296,
+              "gained": 74,
+              "lost": 44,
+              "change_pp": 3.0
+            },
+            "10": {
+              "vanilla_pass": 655,
+              "targeted_pass": 686,
+              "gained": 65,
+              "lost": 34,
+              "change_pp": 3.1
+            },
+            "20": {
+              "vanilla_pass": 907,
+              "targeted_pass": 920,
+              "gained": 19,
+              "lost": 6,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 170,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 276,
+              "targeted_pass": 269,
+              "gained": 81,
+              "lost": 88,
+              "change_pp": -0.7
+            },
+            "10": {
+              "vanilla_pass": 625,
+              "targeted_pass": 635,
+              "gained": 61,
+              "lost": 51,
+              "change_pp": 1.0
+            },
+            "20": {
+              "vanilla_pass": 888,
+              "targeted_pass": 901,
+              "gained": 32,
+              "lost": 19,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 160,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 268,
+              "targeted_pass": 226,
+              "gained": 70,
+              "lost": 112,
+              "change_pp": -4.2
+            },
+            "10": {
+              "vanilla_pass": 610,
+              "targeted_pass": 631,
+              "gained": 92,
+              "lost": 71,
+              "change_pp": 2.1
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 905,
+              "gained": 23,
+              "lost": 24,
+              "change_pp": -0.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.818831346266666,
+      "targeted_mae_nm": 5.790941103666667,
+      "targeted_dimension_mae_nm": {
+        "period": 6.445189082000003,
+        "width": 3.690058190200003,
+        "height": 7.237576038799991
+      },
+      "tolerance_for_90pct_nm": 19.18646000000001
+    },
+    {
+      "layout": "w31_a6_outer",
+      "readings": 372,
+      "train_target_nm": 5,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1424,
+          "targeted_pass": 1583,
+          "gained": 473,
+          "lost": 314,
+          "change_pp": 3.18
+        },
+        "10": {
+          "vanilla_pass": 3183,
+          "targeted_pass": 3330,
+          "gained": 372,
+          "lost": 225,
+          "change_pp": 2.94
+        },
+        "20": {
+          "vanilla_pass": 4471,
+          "targeted_pass": 4531,
+          "gained": 121,
+          "lost": 61,
+          "change_pp": 1.2
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 281,
+              "targeted_pass": 316,
+              "gained": 93,
+              "lost": 58,
+              "change_pp": 3.5
+            },
+            "10": {
+              "vanilla_pass": 626,
+              "targeted_pass": 659,
+              "gained": 71,
+              "lost": 38,
+              "change_pp": 3.3
+            },
+            "20": {
+              "vanilla_pass": 891,
+              "targeted_pass": 914,
+              "gained": 35,
+              "lost": 12,
+              "change_pp": 2.3
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 302,
+              "targeted_pass": 326,
+              "gained": 85,
+              "lost": 61,
+              "change_pp": 2.4
+            },
+            "10": {
+              "vanilla_pass": 654,
+              "targeted_pass": 676,
+              "gained": 67,
+              "lost": 45,
+              "change_pp": 2.2
+            },
+            "20": {
+              "vanilla_pass": 895,
+              "targeted_pass": 904,
+              "gained": 19,
+              "lost": 10,
+              "change_pp": 0.9
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 303,
+              "targeted_pass": 352,
+              "gained": 99,
+              "lost": 50,
+              "change_pp": 4.9
+            },
+            "10": {
+              "vanilla_pass": 641,
+              "targeted_pass": 683,
+              "gained": 83,
+              "lost": 41,
+              "change_pp": 4.2
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 910,
+              "gained": 23,
+              "lost": 12,
+              "change_pp": 1.1
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 190,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 293,
+              "targeted_pass": 300,
+              "gained": 102,
+              "lost": 95,
+              "change_pp": 0.7
+            },
+            "10": {
+              "vanilla_pass": 644,
+              "targeted_pass": 660,
+              "gained": 78,
+              "lost": 62,
+              "change_pp": 1.6
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 904,
+              "gained": 19,
+              "lost": 19,
+              "change_pp": 0.0
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 245,
+              "targeted_pass": 289,
+              "gained": 94,
+              "lost": 50,
+              "change_pp": 4.4
+            },
+            "10": {
+              "vanilla_pass": 618,
+              "targeted_pass": 652,
+              "gained": 73,
+              "lost": 39,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 882,
+              "targeted_pass": 899,
+              "gained": 25,
+              "lost": 8,
+              "change_pp": 1.7
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.786204487733334,
+      "targeted_mae_nm": 5.506537420866667,
+      "targeted_dimension_mae_nm": {
+        "period": 6.030842129999986,
+        "width": 3.4299063912000034,
+        "height": 7.058863741399993
+      },
+      "tolerance_for_90pct_nm": 19.248100000000022
+    },
+    {
+      "layout": "w31_a6_outer",
+      "readings": 372,
+      "train_target_nm": 10,
+      "seed": 71,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1424,
+          "targeted_pass": 1634,
+          "gained": 429,
+          "lost": 219,
+          "change_pp": 4.2
+        },
+        "10": {
+          "vanilla_pass": 3183,
+          "targeted_pass": 3316,
+          "gained": 313,
+          "lost": 180,
+          "change_pp": 2.66
+        },
+        "20": {
+          "vanilla_pass": 4471,
+          "targeted_pass": 4536,
+          "gained": 118,
+          "lost": 53,
+          "change_pp": 1.3
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 281,
+              "targeted_pass": 324,
+              "gained": 74,
+              "lost": 31,
+              "change_pp": 4.3
+            },
+            "10": {
+              "vanilla_pass": 626,
+              "targeted_pass": 659,
+              "gained": 56,
+              "lost": 23,
+              "change_pp": 3.3
+            },
+            "20": {
+              "vanilla_pass": 891,
+              "targeted_pass": 913,
+              "gained": 28,
+              "lost": 6,
+              "change_pp": 2.2
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 302,
+              "targeted_pass": 331,
+              "gained": 78,
+              "lost": 49,
+              "change_pp": 2.9
+            },
+            "10": {
+              "vanilla_pass": 654,
+              "targeted_pass": 674,
+              "gained": 61,
+              "lost": 41,
+              "change_pp": 2.0
+            },
+            "20": {
+              "vanilla_pass": 895,
+              "targeted_pass": 898,
+              "gained": 18,
+              "lost": 15,
+              "change_pp": 0.3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 303,
+              "targeted_pass": 357,
+              "gained": 90,
+              "lost": 36,
+              "change_pp": 5.4
+            },
+            "10": {
+              "vanilla_pass": 641,
+              "targeted_pass": 678,
+              "gained": 70,
+              "lost": 33,
+              "change_pp": 3.7
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 912,
+              "gained": 22,
+              "lost": 9,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 293,
+              "targeted_pass": 346,
+              "gained": 95,
+              "lost": 42,
+              "change_pp": 5.3
+            },
+            "10": {
+              "vanilla_pass": 644,
+              "targeted_pass": 675,
+              "gained": 62,
+              "lost": 31,
+              "change_pp": 3.1
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 912,
+              "gained": 21,
+              "lost": 13,
+              "change_pp": 0.8
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 200,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 245,
+              "targeted_pass": 276,
+              "gained": 92,
+              "lost": 61,
+              "change_pp": 3.1
+            },
+            "10": {
+              "vanilla_pass": 618,
+              "targeted_pass": 630,
+              "gained": 64,
+              "lost": 52,
+              "change_pp": 1.2
+            },
+            "20": {
+              "vanilla_pass": 882,
+              "targeted_pass": 901,
+              "gained": 29,
+              "lost": 10,
+              "change_pp": 1.9
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.786204487733334,
+      "targeted_mae_nm": 5.461951807733334,
+      "targeted_dimension_mae_nm": {
+        "period": 6.000643729999996,
+        "width": 3.4217086662000016,
+        "height": 6.963503026999986
+      },
+      "tolerance_for_90pct_nm": 19.283200000000022
+    },
+    {
+      "layout": "w31_a6_outer",
+      "readings": 372,
+      "train_target_nm": 5,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1416,
+          "targeted_pass": 1602,
+          "gained": 487,
+          "lost": 301,
+          "change_pp": 3.72
+        },
+        "10": {
+          "vanilla_pass": 3239,
+          "targeted_pass": 3398,
+          "gained": 365,
+          "lost": 206,
+          "change_pp": 3.18
+        },
+        "20": {
+          "vanilla_pass": 4543,
+          "targeted_pass": 4581,
+          "gained": 107,
+          "lost": 69,
+          "change_pp": 0.76
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 321,
+              "gained": 92,
+              "lost": 59,
+              "change_pp": 3.3
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 700,
+              "gained": 64,
+              "lost": 36,
+              "change_pp": 2.8
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 925,
+              "gained": 14,
+              "lost": 8,
+              "change_pp": 0.6
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 294,
+              "targeted_pass": 340,
+              "gained": 98,
+              "lost": 52,
+              "change_pp": 4.6
+            },
+            "10": {
+              "vanilla_pass": 661,
+              "targeted_pass": 716,
+              "gained": 80,
+              "lost": 25,
+              "change_pp": 5.5
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 921,
+              "gained": 27,
+              "lost": 10,
+              "change_pp": 1.7
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 180,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 284,
+              "targeted_pass": 295,
+              "gained": 96,
+              "lost": 85,
+              "change_pp": 1.1
+            },
+            "10": {
+              "vanilla_pass": 652,
+              "targeted_pass": 657,
+              "gained": 76,
+              "lost": 71,
+              "change_pp": 0.5
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 903,
+              "gained": 21,
+              "lost": 24,
+              "change_pp": -0.3
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 250,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 336,
+              "gained": 103,
+              "lost": 52,
+              "change_pp": 5.1
+            },
+            "10": {
+              "vanilla_pass": 637,
+              "targeted_pass": 674,
+              "gained": 71,
+              "lost": 34,
+              "change_pp": 3.7
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 922,
+              "gained": 23,
+              "lost": 16,
+              "change_pp": 0.7
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 265,
+              "targeted_pass": 310,
+              "gained": 98,
+              "lost": 53,
+              "change_pp": 4.5
+            },
+            "10": {
+              "vanilla_pass": 617,
+              "targeted_pass": 651,
+              "gained": 74,
+              "lost": 40,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 910,
+              "gained": 22,
+              "lost": 11,
+              "change_pp": 1.1
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.6103851034000005,
+      "targeted_mae_nm": 5.3237407782,
+      "targeted_dimension_mae_nm": {
+        "period": 5.9473823699999935,
+        "width": 3.3727155056000018,
+        "height": 6.651124458999984
+      },
+      "tolerance_for_90pct_nm": 18.438300000000027
+    },
+    {
+      "layout": "w31_a6_outer",
+      "readings": 372,
+      "train_target_nm": 10,
+      "seed": 137,
+      "n": 5000,
+      "scores": {
+        "5": {
+          "vanilla_pass": 1416,
+          "targeted_pass": 1636,
+          "gained": 452,
+          "lost": 232,
+          "change_pp": 4.4
+        },
+        "10": {
+          "vanilla_pass": 3239,
+          "targeted_pass": 3424,
+          "gained": 331,
+          "lost": 146,
+          "change_pp": 3.7
+        },
+        "20": {
+          "vanilla_pass": 4543,
+          "targeted_pass": 4608,
+          "gained": 103,
+          "lost": 38,
+          "change_pp": 1.3
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 288,
+              "targeted_pass": 318,
+              "gained": 90,
+              "lost": 60,
+              "change_pp": 3.0
+            },
+            "10": {
+              "vanilla_pass": 672,
+              "targeted_pass": 704,
+              "gained": 65,
+              "lost": 33,
+              "change_pp": 3.2
+            },
+            "20": {
+              "vanilla_pass": 919,
+              "targeted_pass": 929,
+              "gained": 13,
+              "lost": 3,
+              "change_pp": 1.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "checkpoint_epoch": 230,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 294,
+              "targeted_pass": 334,
+              "gained": 90,
+              "lost": 50,
+              "change_pp": 4.0
+            },
+            "10": {
+              "vanilla_pass": 661,
+              "targeted_pass": 690,
+              "gained": 62,
+              "lost": 33,
+              "change_pp": 2.9
+            },
+            "20": {
+              "vanilla_pass": 904,
+              "targeted_pass": 921,
+              "gained": 29,
+              "lost": 12,
+              "change_pp": 1.7
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "checkpoint_epoch": 220,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 284,
+              "targeted_pass": 332,
+              "gained": 86,
+              "lost": 38,
+              "change_pp": 4.8
+            },
+            "10": {
+              "vanilla_pass": 652,
+              "targeted_pass": 686,
+              "gained": 54,
+              "lost": 20,
+              "change_pp": 3.4
+            },
+            "20": {
+              "vanilla_pass": 906,
+              "targeted_pass": 918,
+              "gained": 21,
+              "lost": 9,
+              "change_pp": 1.2
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "checkpoint_epoch": 210,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 285,
+              "targeted_pass": 320,
+              "gained": 87,
+              "lost": 52,
+              "change_pp": 3.5
+            },
+            "10": {
+              "vanilla_pass": 637,
+              "targeted_pass": 681,
+              "gained": 77,
+              "lost": 33,
+              "change_pp": 4.4
+            },
+            "20": {
+              "vanilla_pass": 915,
+              "targeted_pass": 928,
+              "gained": 19,
+              "lost": 6,
+              "change_pp": 1.3
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "checkpoint_epoch": 240,
+          "n": 1000,
+          "scores": {
+            "5": {
+              "vanilla_pass": 265,
+              "targeted_pass": 332,
+              "gained": 99,
+              "lost": 32,
+              "change_pp": 6.7
+            },
+            "10": {
+              "vanilla_pass": 617,
+              "targeted_pass": 663,
+              "gained": 73,
+              "lost": 27,
+              "change_pp": 4.6
+            },
+            "20": {
+              "vanilla_pass": 899,
+              "targeted_pass": 912,
+              "gained": 21,
+              "lost": 8,
+              "change_pp": 1.3
+            }
+          }
+        }
+      ],
+      "vanilla_mae_nm": 5.6103851034000005,
+      "targeted_mae_nm": 5.2749057132666675,
+      "targeted_dimension_mae_nm": {
+        "period": 5.885542887999995,
+        "width": 3.3591481618000048,
+        "height": 6.580026089999995
+      },
+      "tolerance_for_90pct_nm": 18.00165000000004
+    }
+  ],
+  "seed_overlap_at_training_target": [
+    {
+      "layout": "w31_a6_mid",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 879
+    },
+    {
+      "layout": "w31_a6_mid",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2776
+    },
+    {
+      "layout": "uniform_61x9",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 1330
+    },
+    {
+      "layout": "uniform_61x9",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 3334
+    },
+    {
+      "layout": "uniform_31x7",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 765
+    },
+    {
+      "layout": "uniform_31x7",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2640
+    },
+    {
+      "layout": "uniform_61x4",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 1084
+    },
+    {
+      "layout": "uniform_61x4",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2993
+    },
+    {
+      "layout": "uniform_31x9",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 946
+    },
+    {
+      "layout": "uniform_31x9",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2834
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 753
+    },
+    {
+      "layout": "w30_a6_mid_drop_1700",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2499
+    },
+    {
+      "layout": "w31_a6_outer",
+      "train_target_nm": 5,
+      "same_gratings_passing_both_seeds": 805
+    },
+    {
+      "layout": "w31_a6_outer",
+      "train_target_nm": 10,
+      "same_gratings_passing_both_seeds": 2713
+    }
+  ]
+}

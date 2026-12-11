@@ -1,0 +1,13 @@
+*.log
+
+# Keep the reference and winning folds used by the published checkpoint replays.
+/runs/*
+!/runs/w31_a7/
+!/runs/w61_a9/
+/runs/w61_a9/*
+!/runs/w61_a9/sparse_137/
+/placements/runs/*
+!/placements/runs/w31_a6_mid/
+/strict_training/runs/*
+!/strict_training/runs/w31_a6_mid/
+!/strict_training/runs/uniform_61x9/

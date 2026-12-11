@@ -1,0 +1,286 @@
+{
+  "layout": {
+    "name": "w31_a6_mid",
+    "description": "Full regular wavelength axis through 70 degrees.",
+    "wavelength_indices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60
+    ],
+    "angle_indices": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "wavelength_nm": [
+      500,
+      540,
+      580,
+      620,
+      660,
+      700,
+      740,
+      780,
+      820,
+      860,
+      900,
+      940,
+      980,
+      1020,
+      1060,
+      1100,
+      1140,
+      1180,
+      1220,
+      1260,
+      1300,
+      1340,
+      1380,
+      1420,
+      1460,
+      1500,
+      1540,
+      1580,
+      1620,
+      1660,
+      1700
+    ],
+    "angle_deg": [
+      0,
+      10,
+      30,
+      40,
+      50,
+      70
+    ]
+  },
+  "seeds": {
+    "71": {
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "seed": 71,
+      "wavelength_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60
+      ],
+      "angle_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "n": 5000,
+      "cpu_threads": 1,
+      "torch_version": "2.11.0+cu130",
+      "cpu_pass": 4519,
+      "saved_pass": 4521,
+      "max_abs_prediction_difference_nm": 0.24077070312500837,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1000,
+          "cpu_pass": 917,
+          "saved_pass": 917,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.19985683593745307
+        },
+        {
+          "fold": 2,
+          "n": 1000,
+          "cpu_pass": 896,
+          "saved_pass": 897,
+          "changed_pass_status_ids": [
+            3207
+          ],
+          "max_abs_prediction_difference_nm": 0.1835955078124698
+        },
+        {
+          "fold": 3,
+          "n": 1000,
+          "cpu_pass": 897,
+          "saved_pass": 898,
+          "changed_pass_status_ids": [
+            4474
+          ],
+          "max_abs_prediction_difference_nm": 0.24077070312500837
+        },
+        {
+          "fold": 4,
+          "n": 1000,
+          "cpu_pass": 911,
+          "saved_pass": 911,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.19149960937488686
+        },
+        {
+          "fold": 5,
+          "n": 1000,
+          "cpu_pass": 898,
+          "saved_pass": 898,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.20999404296878765
+        }
+      ]
+    },
+    "137": {
+      "wavelength_count": 31,
+      "angle_count": 6,
+      "seed": 137,
+      "wavelength_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60
+      ],
+      "angle_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "n": 5000,
+      "cpu_threads": 1,
+      "torch_version": "2.11.0+cu130",
+      "cpu_pass": 4562,
+      "saved_pass": 4562,
+      "max_abs_prediction_difference_nm": 0.22623300781242506,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1000,
+          "cpu_pass": 920,
+          "saved_pass": 919,
+          "changed_pass_status_ids": [
+            3426
+          ],
+          "max_abs_prediction_difference_nm": 0.1556390820312572
+        },
+        {
+          "fold": 2,
+          "n": 1000,
+          "cpu_pass": 905,
+          "saved_pass": 906,
+          "changed_pass_status_ids": [
+            4256
+          ],
+          "max_abs_prediction_difference_nm": 0.1873664062500211
+        },
+        {
+          "fold": 3,
+          "n": 1000,
+          "cpu_pass": 920,
+          "saved_pass": 920,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.22623300781242506
+        },
+        {
+          "fold": 4,
+          "n": 1000,
+          "cpu_pass": 901,
+          "saved_pass": 901,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.20715566406249764
+        },
+        {
+          "fold": 5,
+          "n": 1000,
+          "cpu_pass": 916,
+          "saved_pass": 916,
+          "changed_pass_status_ids": [],
+          "max_abs_prediction_difference_nm": 0.20886914062498363
+        }
+      ]
+    }
+  }
+}
