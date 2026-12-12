@@ -38,7 +38,7 @@ Across five folds, the three-CNN ensemble recovered all three dimensions within 
 
 ## Reproduce and inspect
 
-Both pipelines use the same pinned release of 5,000 paired simulated gratings. Download the raw release once, then follow the preparation instructions for each grid. The `Dataset/` folder contains a smaller sample.
+Both pipelines use the same pinned release of 5,000 paired simulated gratings. Download the raw release once, then follow the preparation instructions for each grid. The `Dataset/` folder contains a smaller simulation sample and the [real chip4 TE/TM measurements](Dataset/chip4/measurements.zip).
 
 - [CNN training and evaluation](direct_image/README.md) covers the 15 checkpoints across five folds and three training configurations, and links to [CNN data preparation](expanded_study/README.md).
 - [Dense MLP training and evaluation](dense_mlp/README.md) covers [MLP data preparation](dense_mlp/README.md#prepare-the-paired-scans), the archived split, and the epoch-100 checkpoint.

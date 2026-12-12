@@ -12,6 +12,7 @@ Run the commands below from the repository root. The default `data/` and `runs/`
 | [Recover a geometry or evaluate the checkpoint](#infer-dimensions-evaluate-or-retrain) | [Prepared data](#prepare-the-paired-scans) and the shipped checkpoint. A single-geometry fit also takes a native TE/TM scan pair. | CPU or CUDA |
 | [Retrain the model](#infer-dimensions-evaluate-or-retrain) | Prepared data and the shipped split | CUDA |
 | [Run the robustness experiments](#test-robustness-to-measurement-noise) | Prepared data and the shipped checkpoint. The blur experiment also reads native scans. | CPU or CUDA |
+| [Reproduce the full-band and chip4 study](#full-band-training-and-chip4-evaluation) | Prepared data, native simulations and, for the real scan fit, the lab archive | CUDA training, CPU or CUDA evaluation |
 
 ## Run the checkpoint
 
@@ -92,6 +93,8 @@ This table reports the archived epoch-100 benchmark. The CPU robustness sections
 | [predict.py](predict.py) | Runs a forward prediction at one optical coordinate or an inverse fit from a scan pair. |
 | [evaluate.py](evaluate.py) | Evaluates inverse recovery on the archived test split and exports geometry predictions. |
 | [evaluate_noise.py](evaluate_noise.py), [evaluate_calibration.py](evaluate_calibration.py), [evaluate_resolution.py](evaluate_resolution.py), [evaluate_blur.py](evaluate_blur.py) | Run the noise, calibration, sampling-density, and spectral-blur sweeps. |
+| [full_band.py](full_band.py) | Prepares the full wavelength grid, runs the training variants, and evaluates both simulated and real scans. |
+| [lab_measurements.py](lab_measurements.py) | Reads the chip4 TE/TM sweeps and converts their recorded powers to reference-normalized ratios. |
 
 ## Test robustness to measurement noise
 
@@ -243,3 +246,58 @@ All conditions used the same 500 held-out geometries as the noise, calibration, 
 Overall MAE varied between 1.274 and 1.458 nm across the blurred conditions. At 16 nm, height p90 rose from 2.622 to 2.933 nm. Height MAE increased by 0.14 nm in the tallest third (860–1,199 nm) and fell by 0.29 nm in the middle third (488–858 nm). Five gratings passed the joint 10 nm threshold only in the clean run, and six passed only at 16 nm FWHM.
 
 In an exploratory spectral check, the frozen MLP's blurred spectrum at the true geometry had lower mean TE/TM spectral RMSE than its blurred spectrum at the fitted geometry for nine of the ten most degraded cases checked at 8 and 16 nm. The comparison uses the same surrogate as the inverse fit. Independent re-simulation requires the dataset generator's modal solver and aSi-H material file.
+
+## Full-band training and chip4 evaluation
+
+The full-band MLP uses simulated transmission at **500–1,700 nm every 2 nm and 0–50° every 1°**. All runs reuse the archived split of 4,000 training, 500 validation, and 500 test geometries. The 100-epoch run starts with random weights and selects its checkpoint by validation optical MSE. The short comparison gives both initializations the same 16,000 updates and selects checkpoints on 64 validation geometries.
+
+### Key results
+
+Both simulation columns use the same 500 held-out gratings. Each cell reports geometry MAE and the count with all three dimensions within 10 nm. The lab grid uses 600–1,200 nm and the same angles as the full grid.
+
+| Training run | Simulations, full grid | Simulations, lab grid | Mean absolute difference from nominal chip4 dimensions |
+|---|---:|---:|---:|
+| Fine-tune from epoch 100, 16,000 updates | 1.179 nm · 488/500 | 2.646 nm · 440/500 | 13.08 nm |
+| Random initialization, 16,000 updates | 2.751 nm · 427/500 | 5.938 nm · 319/500 | 16.17 nm |
+| **Random initialization, 100 epochs** | **0.610 nm · 498/500** | **1.083 nm · 484/500** | 13.20 nm |
+
+On real `chip4` scans, the 100-epoch model predicted **312.65 / 195.47 / 448.51 nm** in period, width, and height order. The signed differences from the approximate nominal **300 / 185 / 465 nm** dimensions were **+12.65 / +10.47 / −16.49 nm**. The 100-epoch model had the lowest simulation error. Its `chip4` error was close to that of the short fine-tune, and the real comparison covers one physical sample.
+
+### Reproduce the 100-epoch run
+
+The [original training command](#infer-dimensions-evaluate-or-retrain) uses 1,000–1,600 nm. `full_band scratch` runs the same trainer on 500–1,700 nm.
+
+First [prepare the paired scans](#prepare-the-paired-scans). Then run these commands from the repository root with CUDA-enabled PyTorch. Replace `raw_gratings` with your download folder if needed. Use a fresh `$run` folder to start over, or reuse it to resume.
+
+```powershell
+$run = 'runs/lab_chip4/full_band_reproduction'
+
+python -m dense_mlp.full_band prepare --source raw_gratings --output $run
+python -m dense_mlp.full_band scratch --output $run
+python -m dense_mlp.full_band evaluate --output $run --models scratch_100_epochs --measurements Dataset/chip4/measurements.zip
+```
+
+The [chip4 measurement archive](../Dataset/chip4/measurements.zip) contains the original `meas5` (TE) and `meas6` (TM) sweeps and their 0° references. The evaluator uses the 0–50° scans and normalizes each polarization by its reference in linear power. Evaluation runs on the CPU by default. Omit `--measurements` to run just the simulation tests.
+
+<details>
+<summary>Recorded environment and Windows CUDA workaround</summary>
+
+Training took about 51 minutes on an RTX 3050 Ti Laptop GPU with Python 3.15.2 and PyTorch `2.14.1+cu126`. The CPU evaluation used PyTorch `2.15.0+cpu`, NumPy `2.5.5`, and four threads.
+
+If CUDA PyTorch is installed separately, use the following launcher in place of `scratch`. It also handles the shutdown crash observed on Windows.
+
+```powershell
+$cuda = Join-Path (Get-Location) 'runs/lab_chip4/cuda126'
+if (-not (Test-Path "$cuda/torch")) {
+    python -m pip install --no-deps --target $cuda --index-url https://download.pytorch.org/whl/cu126 'torch==2.14.1+cu126'
+}
+python -B -c "import os, sys; sys.path.insert(0, sys.argv.pop(1)); from dense_mlp.full_band import main; main(); sys.stdout.flush(); sys.stderr.flush(); os._exit(0)" $cuda scratch --output $run
+```
+
+</details>
+
+### Read the outputs
+
+The recorded results are in `runs/lab_chip4/full_band_results/comparison.json`. For a new run, open `$run/comparison.json` and look under `conditions.scratch_100_epochs` for `test_full_grid`, `test_lab_grid`, and `chip4`.
+
+Training writes `scratch_100_epochs/history.csv` and saves the evaluation checkpoint at `scratch_100_epochs/checkpoints/best.pt` inside `$run`.

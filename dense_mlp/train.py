@@ -37,7 +37,7 @@ def write_history(path, history):
     os.replace(temp, path)
 
 
-def load_partition(data, ids, geometry, device):
+def load_partition(data, ids, geometry, device, *, wavelengths=WAVES):
     """Load normalized geometries and [gratings * optical points, 2] targets.
 
     The targets are grouped by grating, then by wavelength and angle.
@@ -45,10 +45,11 @@ def load_partition(data, ids, geometry, device):
     """
     units = encode_geometry(torch.as_tensor(geometry[ids], dtype=torch.float32, device=device))
     maps = []
+    shape = (len(geometry), len(wavelengths), len(ANGLES))
     for name in ("TE", "TM"):
         source = np.load(data / (name + ".npy"), mmap_mode="r", allow_pickle=False)
-        if source.shape != (5000, len(WAVES), len(ANGLES)) or source.dtype != np.float32:
-            raise ValueError(f"Expected a float32 array of shape (5000, 301, 51) for {name}")
+        if source.shape != shape or source.dtype != np.float32:
+            raise ValueError(f"Expected a float32 array of shape {shape} for {name}")
         maps.append(torch.from_numpy(source[ids]).to(device).reshape(len(ids), -1))
     return units, torch.stack(maps, -1).contiguous().view(-1, 2)
 
@@ -65,8 +66,8 @@ def validation(model, units, target, coords):
     return float(channel_mse.mean()), *map(float, np.sqrt(channel_mse))
 
 
-def train(data, output):
-    """Train the model on CUDA using the archived split and resume if saved."""
+def train(data, output, *, wavelengths=WAVES, shuffle_on_cpu=False):
+    """Train on the selected wavelength grid and resume from the latest saved CUDA run."""
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for this run")
     torch.set_float32_matmul_precision("high")
@@ -76,7 +77,7 @@ def train(data, output):
     split = split_ids()
     checkpoints = output / "checkpoints"
     checkpoints.mkdir(parents=True, exist_ok=True)
-    points = len(WAVES) * len(ANGLES)
+    points = len(wavelengths) * len(ANGLES)
     train_size = len(split["train"]) * points
     batches, tail = divmod(train_size, BATCH)
     updates = batches + bool(tail)
@@ -92,6 +93,10 @@ def train(data, output):
                   schedule="cosine per optimizer update", loss="joint mean squared transmission error",
                   aug="none", dtype="float32", matmul_precision="high", torch_version=str(torch.__version__),
                   device_name=torch.cuda.get_device_name())
+    if not np.array_equal(wavelengths, WAVES):
+        config["wavelengths_nm"] = wavelengths.tolist()
+    if shuffle_on_cpu:
+        config["shuffle_device"] = "cpu"
     config_path = output / "config.json"
     if config_path.exists():
         if json.loads(config_path.read_text()) != config:
@@ -102,13 +107,13 @@ def train(data, output):
     geometry = np.load(data / "geometry.npy", allow_pickle=False)
     # Each split ID refers to a row in the pinned 5,000-geometry release.
     verify_array(geometry, "geometry")
-    units, target = load_partition(data, split["train"], geometry, device)
-    val_units, val_target = load_partition(data, split["val"], geometry, device)
-    coords = optical_grid(SimpleNamespace(wavelengths=WAVES, angles=ANGLES), device)
+    units, target = load_partition(data, split["train"], geometry, device, wavelengths=wavelengths)
+    val_units, val_target = load_partition(data, split["val"], geometry, device, wavelengths=wavelengths)
+    coords = optical_grid(SimpleNamespace(wavelengths=wavelengths, angles=ANGLES), device)
     model = build().to(device)
     lr = torch.tensor(MAX_LR, device=device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=.0001, fused=True, capturable=True)
-    shuffle = torch.Generator(device=device).manual_seed(433)
+    shuffle = torch.Generator(device="cpu" if shuffle_on_cpu else device).manual_seed(433)
     history = []
     best_epoch, best_mse = 0, math.inf
     latest = checkpoints / "last.pt"
@@ -133,6 +138,7 @@ def train(data, output):
     # CUDA graph replay reuses these buffers, updating the counters on the device.
     batch_step = torch.tensor(len(history)*updates, dtype=torch.float64, device=device)
     order = torch.empty(train_size, dtype=torch.int32, device=device)
+    host_order = torch.empty(train_size, dtype=torch.int32) if shuffle_on_cpu else None
     offset = torch.zeros((), dtype=torch.int32, device=device)
     epoch_sse = torch.zeros((), dtype=torch.float64, device=device)
     full_indices = torch.arange(BATCH, dtype=torch.int32, device=device)
@@ -163,7 +169,12 @@ def train(data, output):
     start_run = time.perf_counter()
     for epoch in range(start_epoch, EPOCHS+1):
         started = time.perf_counter()
-        torch.randperm(train_size, generator=shuffle, out=order)
+        if host_order is None:
+            torch.randperm(train_size, generator=shuffle, out=order)
+        else:
+            # A wide grid can make CUDA's permutation scratch space exceed device memory.
+            torch.randperm(train_size, generator=shuffle, out=host_order)
+            order.copy_(host_order)
         offset.zero_()
         epoch_sse.zero_()
         warmups = 0
