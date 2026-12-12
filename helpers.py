@@ -1,195 +1,422 @@
-"""Standalone loader for the ridge-grating dataset. Needs only numpy and tqdm; no other file of the project.
+"""Practical functions shared by mlp.py, cnn.py, flow.py and the notebooks of tutorial/.
 
-The dataset: transmission T and reflection R of 1D ridge gratings on fused silica, as maps over wavelength and
-angle of incidence, for TE and TM polarizations, in total and per diffraction order.
+Reading
+    load_simulations()          simulated maps with the tabulated index: geometry (P, w, h) only    -> MLP, CNN
+    load_index_simulations()    simulated maps with the ridge index sampled too (6 parameters)       -> flow
+    load_measurement()          the measured maps of measured_data/, on the grid of the simulations
+    read_folder(), load_geometry()   one dataset folder, one file (simulated or measured: same format)
+Parameters
+    box_limits(), to_unit(), from_unit(), to_logit(), from_logit()
+Maps
+    process_maps()              everything that can be done to a map: noise, blur, shift, intensity errors ...
+    fill_missing(), pixel_statistics()
+Results
+    split(), print_errors(), plot_maps(), plot_predictions()
 
-Expected folder layout (ROOT is the folder that contains the material folders):
-
-    ROOT/
-      aSiH/
-        TE/   info.json, geometries.csv, aSiH_TE_g0000_P710_w257_h145.npz, ...   (one file per geometry)
-        TM/   ...
-
-Get the data from Hugging Face (pip install huggingface_hub):
-
-    from huggingface_hub import snapshot_download
-    ROOT = snapshot_download("phdmustafayucel/rectangular_ridges", repo_type="dataset")
-
-Use:
-
-    import ridge_loader as rl
-    rl.available(ROOT)                                    # [("aSiH", "TE"), ("aSiH", "TM")]
-    d = rl.training_data(ROOT, "aSiH", "TE")              # T, order 0, whole grid; prints a summary
-    d = rl.training_data(ROOT, "aSiH", "TM", wavelength_range=(900, 1300), angle_range=(0, 30), orders=(-1, 0, 1))
-    X, Y = d["X"], d["Y"]                                 # X [N, 3] = (P, w, h) in nm; Y [N, n_lambda, n_theta, n_orders]
-    train, val, test = rl.split(d)                        # 80 / 10 / 10 % of the geometries
-    g = rl.load_geometry(ROOT, "aSiH", "TE", index=42)    # every map of one geometry, as a dict
-
-Or run it directly for a quick check:   python ridge_loader.py ROOT
-
-Conventions. Geometry: period P, ridge width w, ridge height h, in nm. Angle of incidence in air, in degrees.
-TE: electric field along the ridges; TM: magnetic field along the ridges.
-Diffraction order n: kx_n = kx + 2 pi n / P with kx = k0 sin(theta), so for theta > 0 order -1 is the first to
-appear. An order that does not propagate is exactly 0. The sum over all orders is the total R or T.
+A map is always T[polarization (TE, TM), wavelength, angle]; a batch of maps is [N, 2, n_wavelengths, n_angles].
+Lengths are in nm, angles in degrees.
 """
 import csv
 import json
-import sys
+import math
 from pathlib import Path
+
 import numpy as np
-from tqdm import tqdm
+import torch
+import torch.nn.functional as F
+
+ROOT = Path(__file__).resolve().parent
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+
+WAVELENGTHS = np.arange(600.0, 1201.0, 4.0)        # 151 points: the range of the measurement
+ANGLES = np.arange(0.0, 81.0, 2.0)                 # 41 points
+
+NAMES = ["P", "w", "h", "a", "b", "k_scale"]       # period, ridge width, height; index offset, dispersion, absorption
+DESIGN = (300.0, 200.0, 490.0)                     # P, w, h of the measured sample, as designed
+
+# Ranges in which the simulated gratings were drawn: P (nm), w/P, h (nm). "broad" is also the range of Dataset/.
+GEOMETRY_BOXES = {
+    "broad": ((200, 1000), (0.20, 0.80), (100, 1200)),
+    "medium": ((200, 600), (0.30, 0.80), (200, 900)),
+    "focused": ((250, 400), (0.40, 0.80), (300, 600)),
+    "narrow": ((280, 340), (0.55, 0.75), (400, 500)),
+}
+INDEX_BOX = ((-0.15, 0.15), (-0.06, 0.06), (0.5, 2.0))     # a, b, k_scale: the same for every box
+
+# Colours of the figures
+TURQUOISE, COBALT, RED, SAFFRON, INK, IVORY = "#0E9AA7", "#1F4E9C", "#C0392B", "#D9941A", "#12303F", "#FBF7EE"
+MAP_COLOURS = [IVORY, "#9ED6D3", TURQUOISE, COBALT, "#0B1F3A"]
 
 
-def _folder(root, material, polarization):
-    folder = Path(root)/material/polarization
-    if not (folder/"info.json").exists():
-        raise FileNotFoundError(f"no dataset in {folder} (found under {root}: {available(root)})")
-    return folder
+# ----------------------------------------------------------------------------------------------------- reading
 
-
-def _table(folder):
-    """geometries.csv: (array [N, 3] of P, w, h in nm; list of file names)."""
+def read_folder(folder):
+    """One dataset folder (Dataset/aSiH/TE, measured_data/TM, ...): its info.json, the table of geometries
+    [N, 3] = (P, w, h) and the name of the file of each geometry."""
+    folder = Path(folder)
+    info = json.loads((folder/"info.json").read_text())
     with open(folder/"geometries.csv", newline="") as f:
         rows = list(csv.DictReader(f))
-    return np.array([[float(r["P_nm"]), float(r["w_nm"]), float(r["h_nm"])] for r in rows]), [r["file"] for r in rows]
+    table = np.array([[float(r["P_nm"]), float(r["w_nm"]), float(r["h_nm"])] for r in rows])
+    return info, table, [r["file"] for r in rows]
 
 
-def available(root):
-    """(material, polarization) pairs found under root, e.g. [("aSiH", "TE"), ("aSiH", "TM")]."""
-    return sorted((p.parent.parent.name, p.parent.name) for p in Path(root).glob("*/*/info.json"))
+def load_geometry(folder, index=0):
+    """Everything stored for one geometry of a folder, as a dictionary: T [n_wavelengths, n_angles], wavelengths,
+    angles, geometry (P, w, h), ... The measured data are read the same way: load_geometry("measured_data/TE")."""
+    folder = Path(folder)
+    file = read_folder(folder)[2][index]
+    with np.load(folder/file) as f:
+        return {key: f[key] for key in f.files}
 
 
-def geometries(root, material, polarization):
-    """All geometries of a dataset, [N, 3] = (P, w, h) in nm, in index order. Loads no map."""
-    return _table(_folder(root, material, polarization))[0]
+def _positions(grid, wanted, what):
+    """Where the wanted values are in the stored grid."""
+    where = np.searchsorted(grid, wanted)
+    if where.max() >= len(grid) or not np.allclose(grid[where], wanted):
+        raise ValueError(f"the requested {what} are not all on the grid of the dataset "
+                         f"({grid[0]:g} to {grid[-1]:g}, step {grid[1] - grid[0]:g})")
+    return where
 
 
-def load_geometry(root, material, polarization, index=None, P=None, w=None, h=None):
-    """Every map of one geometry, as a dict. Give its index, or dimensions in nm (the closest geometry is used;
-    omitted dimensions are ignored).
+def load_simulations(material="aSiH", wavelengths=WAVELENGTHS, angles=ANGLES, root=ROOT/"Dataset"):
+    """Zero-order transmission of every simulated grating of Dataset/<material>/, TE and TM together.
 
-    Keys: R, T [n_lambda, n_theta]; R_orders, T_orders [n_lambda, n_theta, n_orders]; orders (list);
-    wavelengths (nm); angles (deg); geometry (P, w, h); material; polarization; index.
+    Returns a dictionary: maps [N, 2, n_wavelengths, n_angles], params [N, 3] = (P, w, h), names, wavelengths,
+    angles, box. The dataset has one file per geometry and per polarization, so the first call takes a few minutes;
+    the result is kept in cache/ and the next calls are immediate.
     """
-    folder = _folder(root, material, polarization)
-    table, names = _table(folder)
-    if index is None:
-        wanted = [(c, v) for c, v in enumerate((P, w, h)) if v is not None]
-        if not wanted:
-            raise ValueError("give index, or at least one of P, w, h")
-        present = np.array([(folder/n).exists() for n in names])              # only the files that are there
-        index = int(np.argmin(np.where(present, sum((table[:, c] - v)**2 for c, v in wanted), np.inf)))
-    if not (folder/names[index]).exists():
-        raise FileNotFoundError(f"geometry {index} is not in {folder} ({names[index]})")
-    with np.load(folder/names[index]) as f:
-        data = {key: f[key] for key in f.files}
-    data["orders"] = data["orders"].tolist()
-    data["material"], data["polarization"], data["index"] = str(data["material"]), str(data["polarization"]), index
-    return data
-
-
-def training_data(root, material="aSiH", polarizations="TE", wavelength_range=None, angle_range=None, orders=(0,),
-                  quantity="T", verbose=True):
-    """Arrays ready to train a model: the geometries X and the maps Y of every geometry of the dataset.
-
-    polarizations:    "TE", "TM", or ["TE", "TM"] (then only the geometries present for both are kept).
-    wavelength_range: (min, max) in nm, bounds included; None = the whole range.
-    angle_range:      (min, max) in degrees, bounds included; None = the whole range.
-    orders:           diffraction orders to extract, e.g. (0,) (default) or (-1, 0, 1); "all" = every stored order;
-                      "total" = the total map (sum of all orders) instead of separate orders.
-    quantity:         "T" (transmission) or "R" (reflection).
-    verbose:          prints the progress and a summary of what was loaded.
-
-    Returns a dict:
-      X            [N, 3]                               (P, w, h) in nm
-      Y            [N, n_lambda, n_theta, n_orders]     float32; with several polarizations:
-                   [N, n_pol, n_lambda, n_theta, n_orders]. The last axis has size 1 for "total".
-      wavelengths [n_lambda], angles [n_theta], orders (list, or "total"), polarizations (list),
-      index [N] (geometry index, the g0042 of the file names), quantity, material.
-    """
-    if quantity not in ("T", "R"):
-        raise ValueError('quantity must be "T" or "R"')
-    pols = [polarizations] if isinstance(polarizations, str) else list(polarizations)
-    folders = [_folder(root, material, p) for p in pols]
-    info = json.loads((folders[0]/"info.json").read_text())
-    table = _table(folders[0])[0]
-    names = [_table(folder)[1] for folder in folders]
-    done = [i for i in range(min(len(n) for n in names)) if all((f/n[i]).exists() for f, n in zip(folders, names))]
-    if not done:
-        raise FileNotFoundError(f"no geometry file found for {material} {pols} under {root}")
-
-    lam, ang, stored = np.array(info["wavelengths"]), np.array(info["angles"]), list(info["orders"])
-    keep_lam = _in_range(lam, wavelength_range, "wavelength_range", "nm")
-    keep_ang = _in_range(ang, angle_range, "angle_range", "deg")
-    if isinstance(orders, str) and orders == "total":
-        key, columns, kept_orders = quantity, None, "total"
+    wavelengths, angles = np.asarray(wavelengths, float), np.asarray(angles, float)
+    cache = ROOT/"cache"/(f"{material}_{wavelengths[0]:g}-{wavelengths[-1]:g}nm_{len(wavelengths)}"
+                          f"_{angles[0]:g}-{angles[-1]:g}deg_{len(angles)}.npz")
+    if cache.exists():
+        with np.load(cache) as f:
+            maps, params = f["maps"], f["params"]
     else:
-        kept_orders = stored if isinstance(orders, str) and orders == "all" else [int(n) for n in np.atleast_1d(orders)]
-        missing = [n for n in kept_orders if n not in stored]
-        if missing:
-            raise ValueError(f"orders {missing} are not stored in this dataset (stored: {stored})")
-        key, columns = f"{quantity}_orders", [stored.index(n) for n in kept_orders]
-
-    shape = (len(done), len(pols), int(keep_lam.sum()), int(keep_ang.sum()), len(columns) if columns else 1)
-    if verbose:
-        print(f"Loading {quantity} of {material} {'+'.join(pols)}: {len(done)} geometries "
-              f"({len(table) - len(done)} missing), {shape[2]} wavelengths x {shape[3]} angles x {shape[4]} "
-              f"order(s), {np.prod(shape)*4/1e6:.0f} MB")
-    Y = np.empty(shape, np.float32)
-    for k, i in enumerate(tqdm(done, disable=not verbose, desc="   loading", unit="geom")):
-        for p, (folder, n) in enumerate(zip(folders, names)):
-            with np.load(folder/n[i]) as f:
-                Z = f[key][keep_lam][:, keep_ang]
-                Y[k, p] = Z[..., None] if columns is None else Z[..., columns]
-    data = dict(X=table[done], Y=Y if len(pols) > 1 else Y[:, 0], wavelengths=lam[keep_lam], angles=ang[keep_ang],
-                orders=kept_orders, polarizations=pols, index=np.array(done), quantity=quantity, material=material)
-    if verbose:
-        summary(data)
-    return data
+        folders = [Path(root)/material/pol for pol in ("TE", "TM")]
+        info, table, _ = read_folder(folders[0])
+        files = [read_folder(folder)[2] for folder in folders]
+        computed = [i for i in range(len(table)) if all((d/names[i]).exists() for d, names in zip(folders, files))]
+        rows = _positions(np.array(info["wavelengths"]), wavelengths, "wavelengths")
+        columns = _positions(np.array(info["angles"]), angles, "angles")
+        order_0 = list(info["orders"]).index(0)
+        maps = np.empty((len(computed), 2, len(wavelengths), len(angles)), np.float32)
+        print(f"reading {len(computed)} geometries of {Path(root)/material} (only the first time) ...", flush=True)
+        for n, i in enumerate(computed):
+            for p, (folder, names) in enumerate(zip(folders, files)):
+                with np.load(folder/names[i]) as f:
+                    maps[n, p] = f["T_orders"][rows][:, columns, order_0]
+        params = table[computed]
+        cache.parent.mkdir(exist_ok=True)
+        np.savez(cache, maps=maps, params=params)
+    return dict(maps=maps, params=params, names=NAMES[:3], wavelengths=wavelengths, angles=angles, box="broad")
 
 
-def _in_range(values, bounds, name, unit):
-    """Mask of the grid values inside bounds = (min, max), bounds included; everything if bounds is None."""
-    if bounds is None:
-        return np.ones(len(values), bool)
-    keep = (values >= min(bounds)) & (values <= max(bounds))
-    if not keep.any():
-        raise ValueError(f"{name} = {tuple(bounds)} {unit} contains no point of the grid "
-                         f"({values[0]:g} to {values[-1]:g} {unit})")
-    return keep
+def load_index_simulations(box="focused", root=ROOT):
+    """Simulated gratings whose ridge index was drawn too: n = n_table + a + b ((1100/lambda)^2 - 1), k = k_scale k_table.
+
+    box: "broad", "medium", "focused" or "narrow" (see GEOMETRY_BOXES): the smaller the box, the denser the
+    simulations around the measured sample. Returns the same dictionary as load_simulations, with
+    params [N, 6] = (P, w, h, a, b, k_scale). The few maps that the solver could not compute (NaN) are left out.
+    """
+    folder = Path(root)/("Dataset_index" if box == "broad" else f"Dataset_index_{box}")/"aSiH"
+    files = sorted(folder.glob("chunk_*.npz"))
+    if not files:
+        raise FileNotFoundError(f"no simulation in {folder}")
+    chunks = [np.load(f) for f in files]
+    params = np.concatenate([c["params"] for c in chunks]).astype(float)
+    maps = np.concatenate([c["T"] for c in chunks]).astype(np.float32)
+    computed = np.isfinite(maps).all((1, 2, 3))
+    return dict(maps=maps[computed], params=params[computed], names=NAMES, wavelengths=chunks[0]["wavelengths"],
+                angles=chunks[0]["angles"], box=box)
 
 
-def summary(data):
-    """Prints what training_data loaded, and whether the values look sound (no NaN, all within [0, 1])."""
-    X, Y, lam, ang = data["X"], data["Y"], data["wavelengths"], data["angles"]
-    bad = int(np.isnan(Y).sum())
-    step = lambda v: f", step {v[1] - v[0]:g}" if len(v) > 1 else ""
-    print(f"Loaded: X {X.shape} = (P, w, h) in nm | Y {Y.shape} {Y.dtype} = {data['quantity']}")
-    print("   Y axes:       geometry" + (", polarization" if len(data["polarizations"]) > 1 else "")
-          + ", wavelength, angle, order")
-    print(f"   polarization: {', '.join(data['polarizations'])} | orders: {data['orders']}")
-    print(f"   wavelengths:  {lam[0]:g} to {lam[-1]:g} nm ({len(lam)} points{step(lam)})")
-    print(f"   angles:       {ang[0]:g} to {ang[-1]:g} deg ({len(ang)} points{step(ang)})")
-    print("   geometries:   " + ", ".join(f"{n} {X[:, c].min():g}-{X[:, c].max():g}" for c, n in enumerate("Pwh")) + " nm")
-    print(f"   values:       min {np.nanmin(Y):.4f}, max {np.nanmax(Y):.4f}, mean {np.nanmean(Y):.4f} | "
-          f"{'no NaN' if bad == 0 else f'{bad} NaN'}")
-    print("   OK" if bad == 0 and np.nanmin(Y) >= -1e-6 and np.nanmax(Y) <= 1.01 else "   WARNING: values outside [0, 1] or NaN")
+def load_measurement(wavelengths=WAVELENGTHS, angles=ANGLES, folder=ROOT/"measured_data"):
+    """The measured sample on the grid of the simulations: [2 (TE, TM), n_wavelengths, n_angles], NaN where there
+    was no signal. The measurement has one point per nm: each wavelength of the grid takes the median of the
+    measured points around it, which also removes isolated spikes."""
+    wavelengths, angles = np.asarray(wavelengths, float), np.asarray(angles, float)
+    step = wavelengths[1] - wavelengths[0]
+    maps = np.full((2, len(wavelengths), len(angles)), np.nan, np.float32)
+    for p, pol in enumerate(("TE", "TM")):
+        g = load_geometry(Path(folder)/pol)
+        column = np.abs(g["angles"][None] - angles[:, None]).argmin(1)          # the measured angle closest to each
+        measured_there = np.abs(g["angles"][column] - angles) < 0.3
+        for i, wavelength in enumerate(wavelengths):
+            near = np.abs(g["wavelengths"] - wavelength) <= step/2
+            values = g["T"][near][:, column]
+            for j in range(len(angles)):
+                seen = values[:, j][np.isfinite(values[:, j])]
+                if len(seen):
+                    maps[p, i, j] = np.median(seen)
+        maps[p][:, ~measured_there] = np.nan
+    return maps
 
 
-def split(data, fractions=(0.8, 0.1, 0.1), seed=0):
-    """Random split of a training_data dict by geometry: returns one dict per fraction (train, validation, test, ...),
-    each with its own X, Y and index; the other keys are shared. Same seed -> same split."""
-    order = np.random.default_rng(seed).permutation(len(data["X"]))
-    cuts = np.round(np.cumsum(fractions)/np.sum(fractions)*len(order)).astype(int)
-    return [dict(data, X=data["X"][part], Y=data["Y"][part], index=data["index"][part])
-            for part in np.split(order, cuts[:-1])]
+def fill_missing(measured, fill, largest=1.6):
+    """A network cannot take NaN: the missing pixels, and the absurd ones (T > largest), take the value of `fill`
+    (use the mean training map). Returns the filled map and the fraction of pixels that were replaced."""
+    measured = np.array(measured, np.float32)
+    fill = fill.cpu().numpy() if torch.is_tensor(fill) else np.asarray(fill)
+    bad = ~np.isfinite(measured) | (measured > largest)
+    measured[bad] = np.broadcast_to(fill, measured.shape)[bad]
+    return measured, float(bad.mean())
 
 
-if __name__ == "__main__":                       # quick check: python ridge_loader.py ROOT
-    root = sys.argv[1] if len(sys.argv) > 1 else "Dataset"
-    found = available(root)
-    print(f"Datasets under {root}: {found}")
-    for material, polarization in found:
-        d = training_data(root, material, polarization)
-        train, val, test = split(d)
-        print(f"   split: {len(train['X'])} train, {len(val['X'])} validation, {len(test['X'])} test\n")
+def split(n, seed=0):
+    """Random indices of the training (80 %), validation (10 %) and test (10 %) sets. Same seed, same split."""
+    order = np.random.default_rng(seed).permutation(n)
+    tenth = max(n//10, 1)
+    return order[2*tenth:], order[tenth:2*tenth], order[:tenth]
+
+
+def pixel_statistics(maps):
+    """Mean and spread of every pixel over the training maps, to give the network inputs of comparable size.
+    The spread is slightly raised (+0.02) so that pixels that never change are not blown up."""
+    return maps.mean(0), maps.std(0) + 0.02
+
+
+# -------------------------------------------------------------------------------------------------- parameters
+# A network learns better numbers between 0 and 1 than nanometres. The width is learned as w/P (the fill factor)
+# because the range of w depends on P.
+
+def box_limits(box="broad", n_params=3):
+    """Lower and upper limits of the first n_params parameters (P, w/P, h, a, b, k_scale) for one box."""
+    limits = np.array(GEOMETRY_BOXES[box] + INDEX_BOX, float)[:n_params]
+    return limits[:, 0], limits[:, 1]
+
+
+def to_unit(params, lo, hi):
+    """(P, w, h, ...) in physical units -> numbers between 0 and 1: 0 is the lower limit of the box, 1 the upper."""
+    scaled = np.array(params, float)
+    scaled[..., 1] = scaled[..., 1]/scaled[..., 0]
+    return (scaled - lo)/(hi - lo)
+
+
+def from_unit(unit, lo, hi, sigma=None):
+    """The inverse of to_unit. With sigma (the error bar of each number, in the same units), the error bars are
+    converted too and (params, sigma) is returned; the error on w combines those on P and on w/P."""
+    scaled = lo + np.asarray(unit, float)*(hi - lo)
+    params = scaled.copy()
+    params[..., 1] = scaled[..., 1]*scaled[..., 0]
+    if sigma is None:
+        return params
+    sigma = np.asarray(sigma, float)*(hi - lo)
+    sigma[..., 1] = np.hypot(scaled[..., 1]*sigma[..., 0], scaled[..., 0]*sigma[..., 1])
+    return params, sigma
+
+
+def to_logit(params, lo, hi, margin=1e-4):
+    """(P, w, h, ...) -> numbers without limits, for the flow: logit(u) = log(u / (1 - u)) of the unit value u."""
+    unit = np.clip(to_unit(params, lo, hi), margin, 1 - margin)
+    return np.log(unit/(1 - unit))
+
+
+def from_logit(value, lo, hi):
+    """The inverse of to_logit. Whatever the value, the result stays inside the box."""
+    return from_unit(1/(1 + np.exp(-np.asarray(value, float))), lo, hi)
+
+
+# -------------------------------------------------------------------------------------------- processing of maps
+# Ready-made settings for process_maps (use them as process_maps(x, **BENCH)).
+PLAIN = dict(noise=0.01, level=0.05)                                   # detector noise, +-5 % of intensity
+BENCH = dict(noise=0.01, level=0.35, shape=0.15,                       # + what an optical bench does to a map:
+             blur_angle=(0, 2), blur_wavelength=(0, 10))               # beam divergence, spectral resolution
+INSTRUMENT = dict(BENCH, shift_angle=(-1.5, 1.5), drop=(0, 0.9), stray=(0, 0.05))    # + offset, lost light, stray light
+
+
+def process_maps(maps, noise=0.0, level=0.0, shape=0.0, blur_angle=0.0, blur_wavelength=0.0, shift_angle=0.0,
+                 shift_wavelength=0.0, drop=0.0, stray=0.0, lorentzian=False, wavelengths=WAVELENGTHS, angles=ANGLES,
+                 return_values=False):
+    """Applies to simulated maps what a real measurement does to them. Everything is off by default.
+
+    maps: [N, 2, n_wavelengths, n_angles] or one map [2, n_wavelengths, n_angles]; torch tensor or numpy array
+    (the result has the type of the input).
+
+    Settings of the instrument. Each one is a number (the same for all maps), a pair (low, high) (drawn uniformly
+    for each map) or a tensor [N] (your own values):
+      blur_angle        width (sigma, deg) of a blur along the angle: divergence of the beam
+      blur_wavelength   width (sigma, nm) of a blur along the wavelength: spectral resolution
+      shift_angle       offset of the angle scale (deg): the zero of the rotation stage
+      shift_wavelength  offset of the wavelength scale (nm): calibration of the spectrometer
+      drop              light lost at large angles: T is multiplied by 1 - drop (angle / 80 deg)^2, one drop per
+                        polarization (the beam footprint grows and leaves the detector)
+      stray             constant added to T: stray light
+      lorentzian        True: the two blurs have Lorentzian wings (the width is then the half width at half maximum)
+    Random errors (their size is given; a new error is drawn for every map):
+      level             each polarization is multiplied by a factor between 1 - level and 1 + level: error on the
+                        reference spectrum or on the power
+      shape             the same, slowly varying with wavelength and angle (polynomial of degree 2 in each)
+      noise             Gaussian noise of this standard deviation on every pixel: detector noise
+
+    return_values=True also returns the drawn instrument settings, {name: tensor [N] or [N, 2]}: the flow uses
+    them to learn the instrument together with the geometry.
+    """
+    is_numpy, single = not torch.is_tensor(maps), np.ndim(maps) == 3
+    x = torch.as_tensor(maps, dtype=torch.float32, device=DEVICE if is_numpy else None)
+    x = x[None] if single else x
+    n, values = len(x), {}
+    angles_t = torch.as_tensor(np.asarray(angles), dtype=x.dtype, device=x.device)
+    step_wavelength, step_angle = float(wavelengths[1] - wavelengths[0]), float(angles[1] - angles[0])
+
+    def setting(name, value, size=(n,)):
+        """The value of one setting for every map, or None when it is switched off."""
+        if torch.is_tensor(value):
+            values[name] = value.to(x).reshape(size)
+        elif isinstance(value, (tuple, list)):
+            values[name] = value[0] + (value[1] - value[0])*torch.rand(size, device=x.device)
+        elif value:
+            values[name] = torch.full(size, float(value), device=x.device)
+        return values.get(name)
+
+    kind = "lorentz" if lorentzian else "gauss"
+    if (width := setting("blur_angle", blur_angle)) is not None:
+        x = _blur(x, width/step_angle, axis=3, kind=kind)
+    if (width := setting("blur_wavelength", blur_wavelength)) is not None:
+        x = _blur(x, width/step_wavelength, axis=2, kind=kind)
+    if (offset := setting("shift_angle", shift_angle)) is not None:
+        x = _shift(x, offset/step_angle, axis=3)
+    if (offset := setting("shift_wavelength", shift_wavelength)) is not None:
+        x = _shift(x, offset/step_wavelength, axis=2)
+    if (lost := setting("drop", drop, (n, 2))) is not None:
+        x = x*(1 - lost[:, :, None, None]*(angles_t/80.0)**2)
+    if (added := setting("stray", stray)) is not None:
+        x = x + added[:, None, None, None]
+    if level:
+        x = x*(1 + level*(2*torch.rand(n, 2, 1, 1, device=x.device) - 1))
+    if shape:
+        basis = _smooth_basis(x.shape[2], x.shape[3], x.device)                         # [8, L, A]
+        coefficients = shape*(2*torch.rand(n, 2, len(basis), 1, 1, device=x.device) - 1)
+        x = x*(1 + (coefficients*basis).sum(2))
+    if noise:
+        x = x + noise*torch.randn_like(x)
+
+    x = x[0] if single else x
+    x = x.cpu().numpy() if is_numpy else x
+    return (x, values) if return_values else x
+
+
+def _blur(x, width, axis, kind="gauss"):
+    """Blurs every map of x [N, 2, L, A] along one axis (2: wavelength, 3: angle), each map with its own width
+    [N] in pixels. The edges are repeated, so the blur does not darken the borders of the map."""
+    n, channels = x.shape[:2]
+    reach = min(int(math.ceil((3 if kind == "gauss" else 8)*float(width.max()))), x.shape[axis] - 1)
+    if reach == 0:
+        return x
+    distance = torch.arange(-reach, reach + 1, device=x.device, dtype=x.dtype)[None]
+    width = width.clamp_min(1e-3)[:, None]
+    kernel = torch.exp(-0.5*(distance/width)**2) if kind == "gauss" else 1/(1 + (distance/width)**2)
+    kernel = (kernel/kernel.sum(1, keepdim=True)).repeat_interleave(channels, 0)        # one kernel per map
+    kernel = kernel.view(-1, 1, 2*reach + 1, 1) if axis == 2 else kernel.view(-1, 1, 1, 2*reach + 1)
+    padding = (0, 0, reach, reach) if axis == 2 else (reach, reach, 0, 0)
+    padded = F.pad(x.reshape(1, n*channels, *x.shape[2:]), padding, mode="replicate")
+    return F.conv2d(padded, kernel, groups=n*channels).view_as(x)
+
+
+def _shift(x, pixels, axis):
+    """Moves every map of x along one axis by its own number of pixels [N] (linear interpolation between the
+    two neighbours; the edges are held)."""
+    size = x.shape[axis]
+    position = (torch.arange(size, device=x.device, dtype=x.dtype)[None] - pixels[:, None]).clamp(0, size - 1)
+    left = position.floor().long().clamp(max=size - 2)
+    weight = position - left
+    if axis == 3:
+        left = left[:, None, None, :].expand(-1, x.shape[1], x.shape[2], -1)
+        weight = weight[:, None, None, :]
+    else:
+        left = left[:, None, :, None].expand(-1, x.shape[1], -1, x.shape[3])
+        weight = weight[:, None, :, None]
+    return torch.gather(x, axis, left)*(1 - weight) + torch.gather(x, axis, left + 1)*weight
+
+
+def _smooth_basis(n_wavelengths, n_angles, device):
+    """The 8 slow shapes lambda^i theta^j (i, j = 0, 1, 2, without the constant), with both axes scaled to [-1, 1]."""
+    wavelength = torch.linspace(-1, 1, n_wavelengths, device=device)
+    angle = torch.linspace(-1, 1, n_angles, device=device)
+    return torch.stack([torch.outer(wavelength**i, angle**j) for i in range(3) for j in range(3) if i + j > 0])
+
+
+# ------------------------------------------------------------------------------------------------------- results
+
+def print_errors(predicted, truth, names=NAMES[:3], title="mean |error|"):
+    """Prints the mean absolute error of each parameter and returns it."""
+    error = np.abs(np.asarray(predicted) - np.asarray(truth)).mean(0)
+    print(f"{title}: " + ", ".join(f"{name} {e:.3g}" for name, e in zip(names, error)))
+    return error
+
+
+def _style():
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 11, "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK,
+                         "ytick.color": INK, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False})
+    return plt
+
+
+def plot_maps(maps, titles=None, wavelengths=WAVELENGTHS, angles=ANGLES, largest=1.1, path=None):
+    """Draws maps side by side. maps: one map [2, L, A] or a list of maps; each gives a TE and a TM panel."""
+    from matplotlib.colors import LinearSegmentedColormap
+    plt = _style()
+    maps = list(maps) if isinstance(maps, (list, tuple)) else [maps]
+    maps = [m.detach().cpu().numpy() if torch.is_tensor(m) else np.asarray(m) for m in maps]
+    titles = titles or [""]*len(maps)
+    colours = LinearSegmentedColormap.from_list("iznik", MAP_COLOURS)
+    fig, axes = plt.subplots(2, len(maps), figsize=(3.6*len(maps) + 0.8, 6.2), squeeze=False, sharex=True, sharey=True)
+    for column, (one_map, title) in enumerate(zip(maps, titles)):
+        for row, polarization in enumerate(("TE", "TM")):
+            ax = axes[row, column]
+            image = ax.pcolormesh(angles, wavelengths, one_map[row], cmap=colours, vmin=0, vmax=largest,
+                                  shading="nearest", rasterized=True)
+            ax.set_title(f"{title}  {polarization}".strip(), fontsize=11)
+            if row == 1:
+                ax.set_xlabel("angle of incidence (deg)")
+            if column == 0:
+                ax.set_ylabel("wavelength (nm)")
+    fig.colorbar(image, ax=axes, label="transmission T", fraction=0.03, pad=0.02)
+    return _finish(fig, path)
+
+
+def plot_predictions(truth, predicted, sigma=None, names=NAMES[:3], colour=COBALT, title="", path=None):
+    """Predicted against true value of each parameter on the test set (top) and the error (bottom).
+    sigma: the error bars announced by the model (drawn as +-2 sigma)."""
+    plt = _style()
+    truth, predicted = np.asarray(truth), np.asarray(predicted)
+    count = len(names)
+    fig, axes = plt.subplots(2, count, figsize=(4.4*count, 6.6), height_ratios=[3, 1.5], sharex="col", squeeze=False)
+    for i, name in enumerate(names):
+        top, bottom = axes[0, i], axes[1, i]
+        error = predicted[:, i] - truth[:, i]
+        limits = [truth[:, i].min(), truth[:, i].max()]
+        top.plot(limits, limits, color=INK, lw=1, ls="--")
+        bottom.axhline(0, color=INK, lw=1, ls="--")
+        if sigma is not None:
+            top.errorbar(truth[:, i], predicted[:, i], yerr=2*np.asarray(sigma)[:, i], fmt="none", ecolor=colour,
+                         alpha=0.18, lw=0.7)
+        top.scatter(truth[:, i], predicted[:, i], s=11, color=colour, alpha=0.6, lw=0)
+        bottom.scatter(truth[:, i], error, s=9, color=colour, alpha=0.6, lw=0)
+        top.set_title(f"{name}: mean |error| {np.abs(error).mean():.3g}", fontweight="bold")
+        bottom.set_xlabel(f"true {name}")
+        reach = 1.15*np.percentile(np.abs(error), 99.5) + 1e-12
+        bottom.set_ylim(-reach, reach)
+        for ax in (top, bottom):
+            ax.grid(color=INK, alpha=0.08, lw=0.6)
+    axes[0, 0].set_ylabel("predicted")
+    axes[1, 0].set_ylabel("predicted - true")
+    if title:
+        fig.suptitle(title, fontweight="bold")
+    fig.tight_layout()
+    return _finish(fig, path)
+
+
+def _finish(fig, path):
+    """Saves the figure if a path is given; shows it in a notebook, closes it in a script."""
+    import matplotlib
+    import matplotlib.pyplot as plt
+    if path is not None:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(path, dpi=200)
+        print(f"figure: {path}")
+    if "inline" in matplotlib.get_backend().lower():
+        plt.show()
+    else:
+        plt.close(fig)
+    return fig

@@ -1,2 +1,21 @@
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
+
+# environment and local tools
+.venv/
+.cache/
+
+# data and trained models: on Hugging Face (see README), not in git
+Dataset/
+Dataset_index*/
+models/
+cache/
+
+# outputs written by the scripts
+figures/
+
+# kept locally, not part of this repository
+tutorial/
+blender/
+paper/
