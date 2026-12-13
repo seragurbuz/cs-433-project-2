@@ -1,5 +1,13 @@
 # Reading the geometry of a ridge grating from its transmission maps
 
+## Branch experiment · CNN noise augmentation
+
+The [noise augmentation study](cnn_robustness/README.md) compares training strategies on 5,000 simulated gratings. With a simulated two-interface loss and 1 percentage point of Gaussian noise, the fraction of gratings with all three errors within 20 nm rose from 6.65% to 94.50% after mixed augmentation. On clean scans it rose from 93.32% to 94.70%.
+
+This experiment uses the earlier 61 × 9 residual CNN. Its [saved predictions and checkpoints](cnn_robustness/README.md#files-and-use) can be checked on CPU. The models below use a different grid and dataset.
+
+## Main project
+
 A ridge grating of a-Si:H on glass is described by its period `P`, its ridge width `w` and its height `h`.
 We measure its zero-order transmission against the wavelength (600 to 1200 nm) and the angle of incidence
 (0 to 80°), in TE and TM. Three neural networks, trained on simulations, read the geometry from these two maps.

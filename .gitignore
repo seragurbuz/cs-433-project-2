@@ -19,3 +19,8 @@ figures/
 tutorial/
 blender/
 paper/
+
+# Optional raw and prepared training maps for the noise study
+/raw_gratings/
+/expanded_study/data/staging/
+/expanded_study/data/arrays.npz
