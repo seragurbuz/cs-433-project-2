@@ -1,5 +1,11 @@
 # Reading the geometry of a ridge grating from its transmission maps
 
+## Polarization comparison
+
+The [TE and TM experiment](polarization/README.md) compares single and paired polarizations on 5,000 simulated gratings. A forward MLP and inverse search recovered all three dimensions within ±20 nm for **92.72%** with TE + TM, **80.50%** with TE and **73.92%** with TM. The advantage persisted with equal reading counts on 400 held-out gratings. Run `python -B -m polarization.verify` with NumPy to verify these results offline.
+
+## Models on the main branch
+
 A ridge grating of a-Si:H on glass is described by its period `P`, its ridge width `w` and its height `h`.
 We measure its zero-order transmission against the wavelength (600 to 1200 nm) and the angle of incidence
 (0 to 80°), in TE and TM. Three neural networks, trained on simulations, read the geometry from these two maps.

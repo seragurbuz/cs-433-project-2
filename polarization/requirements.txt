@@ -1,0 +1,5 @@
+numpy
+torch
+threadpoolctl
+scikit-learn
+huggingface_hub
