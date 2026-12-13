@@ -9,16 +9,16 @@ __pycache__/
 # data and trained models: on Hugging Face (see README), not in git
 Dataset/
 Dataset_index*/
-/raw_gratings/
 models/
 cache/
 
 # outputs written by the scripts
-figures/
-/data/
-/runs/
+/figures/
 
 # kept locally, not part of this repository
 tutorial/
 blender/
 paper/
+
+# Course report (kept local until it is final)
+/report/

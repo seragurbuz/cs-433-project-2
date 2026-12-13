@@ -1,6 +1,5 @@
 numpy
 torch
 matplotlib
-threadpoolctl    # limits BLAS threads during forward MLP reference search
 huggingface_hub   # to download the data and the trained models
 # optional: cupy-cuda13x (GPU for the simulator); the simulator also needs the `modal` engine (see README)

@@ -9,9 +9,10 @@ We measure its zero-order transmission against the wavelength (600 to 1200 nm) a
 | `mlp.py` | fully connected (MLP) | `P`, `w`, `h`, each with an error bar |
 | `cnn.py` | convolutional (CNN) | `P`, `w`, `h`, each with an error bar |
 | `flow.py` | conditional normalizing flow | the whole probability distribution of `P`, `w`, `h`, the ridge index and the instrument |
-| [`dense_mlp/`](dense_mlp/README.md) | forward MLP with an inverse search | `P`, `w`, `h` fitted by matching predicted TE and TM maps to the input |
+| `mlp_dense.py` | forward MLP (the network replaces the solver) + inverse search | `P`, `w`, `h` fitted by matching predicted TE and TM maps to the input |
 
-`helpers.py` provides shared functions for reading data, scaling parameters, processing maps, and drawing figures.
+`helpers.py` holds what the four share: reading the simulations and the measurement, the train / validation / test
+split, scaling the parameters, processing the maps (noise, blur, intensity errors, ...) and drawing the figures.
 
 ## Install and get the data
 
@@ -31,31 +32,22 @@ repository (`measured_data/`).
 ```
 .venv\Scripts\python.exe mlp.py
 .venv\Scripts\python.exe cnn.py
+.venv\Scripts\python.exe mlp_dense.py
 .venv\Scripts\python.exe flow.py
 ```
 
-Each command above trains its network (2 to 5 minutes on a GPU), tests it on simulations it has never seen, predicts the
+Each command above trains its network (2 to 5 minutes on a GPU; about 50 minutes for `mlp_dense.py`), tests it on simulations it has never seen, predicts the
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
 `--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
 The first run of `mlp.py` or `cnn.py` reads the 10 000 files of `Dataset/aSiH` once and keeps the result in `cache/`.
 
-### Forward MLP
-
-The packaged checkpoint can predict TE and TM transmission at a single optical point. This example uses a grating
-with `P = 710 nm`, `w = 257 nm`, and `h = 145 nm` at 1300 nm and 20°.
-
-```powershell
-.venv\Scripts\python.exe -m dense_mlp.predict --point 710 257 145 1300 20
-```
-
-For data preparation, geometry recovery, and the full-band checkpoint setup for Chip4, see the
-[forward MLP instructions](dense_mlp/README.md).
+`mlp_dense.py` follows the forward-MLP method of S. S. Gürbüz (branch `feature/forward-mlp`, which also holds
+its full-band version and its noise, calibration, resolution and blur studies), rewritten on `helpers.py`.
 
 ## Folders
 
 ```
-helpers.py  mlp.py  cnn.py  flow.py
-dense_mlp/                forward MLP, inverse search, and evaluation scripts
+helpers.py  mlp.py  cnn.py  mlp_dense.py  flow.py
 measured_data/TE, TM      the measured sample, in the format of the simulations
 simulator/                the solver that made the simulations
 Dataset/aSiH/TE, TM       5000 simulated gratings, tabulated index (used by mlp.py and cnn.py)       } downloaded
@@ -101,16 +93,17 @@ Settings: `noise`, `level`, `shape`, `blur_angle`, `blur_wavelength`, `shift_ang
 
 ## Results
 
-One training of each script (default settings, 11 December 2026). Errors are mean absolute errors on 500 (MLP,
-CNN) or 300 (flow) simulated gratings never seen in training; they are in nm.
+One training of each script (default settings, 11 to 13 December 2026). Errors are mean absolute errors on 500 (MLP,
+CNN, dense MLP) or 300 (flow) simulated gratings never seen in training; they are in nm.
 
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
 | `mlp.py` | 13.6 / 5.6 / 7.6 | 355 ± 10, 166 ± 8, 457 ± 10 |
 | `cnn.py` | 22.7 / 13.7 / 32.1 | 341 ± 12, 189 ± 11, 457 ± 46 |
+| `mlp_dense.py` | 1.8 / 0.4 / 0.7 (14.6 / 6.2 / 12.5 with bench defects) | 304, 200, 446 (no error bar) |
 | `flow.py` | 2.6 / 1.7 / 4.2 | 302.5 [297.5, 307.1], 204.8 [200.1, 208.8], 458.2 [445.6, 466.9] |
 
-The MLP and the CNN are trained on the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index; the
+The MLP, the CNN and the dense MLP are trained on the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index; the
 flow on the focused range (`P` from 250 to 400 nm) with the index unknown. Their test errors are therefore not
 directly comparable. For the MLP and the CNN the ± is one standard deviation; for the flow the brackets are the
 95 % interval.
@@ -121,7 +114,8 @@ the sample exists yet.
 
 The MLP and the CNN are accurate on simulations and unreliable on the real sample: it differs from their training
 data (unknown index, instrument effects). Their answer for `P` also moves by tens of nanometres from one training
-to the next (the CNN gave 341 nm here and 310 nm in another run), which their error bars do not show. The flow treats both as unknowns and agrees with the fit. Its result moves by
+to the next (the CNN gave 341 nm here and 310 nm in another run), which their error bars do not show. The dense MLP avoids this by fitting the maps instead of predicting the geometry: it lands
+on the fit (it is a fast copy of the same procedure) but gives no error bar. The flow treats index and instrument as unknowns and agrees with the fit. Its result moves by
 a few nanometres from one training to the next (`--seed`).
 
 ## Generating simulations
