@@ -4,7 +4,7 @@ The map is flattened into one long vector (2 x 151 x 41 = 12 382 numbers) and go
 The network returns, for each of P, w/P and h, a value and a variance: it says how sure it is.
 
     python mlp.py                 train with the defects of an optical bench added to the simulations (default)
-    python mlp.py --plain         train on almost ideal simulations (noise only), for comparison
+    python mlp.py --plain         train with pixel noise and small gain changes
     python mlp.py --epochs 20     shorter training, to try the script
 
 Writes models/mlp.pt and figures/mlp_test.png, and prints the prediction for the measured sample.
@@ -30,7 +30,10 @@ DROPOUT = 0.1
 
 
 class GeometryMLP(nn.Module):
-    """Fully connected network: flattened maps -> (value, variance) of P, w/P and h, all scaled to [0, 1]."""
+    """Flatten paired maps and use fully connected layers to predict P, w/P and h with one variance per target.
+
+    The training targets are scaled to [0, 1].
+    """
 
     def __init__(self, pixel_mean, pixel_std, hidden=HIDDEN, dropout=DROPOUT, n_outputs=3):
         super().__init__()
@@ -44,6 +47,7 @@ class GeometryMLP(nn.Module):
         self.head = nn.Linear(size, 2*n_outputs)                # first half: values, second half: variances
 
     def forward(self, maps):
+        """Take paired maps [N, 2, wavelength, angle] and return values and variances, each [N, 3] by default."""
         pixels = ((maps - self.pixel_mean)/self.pixel_std).flatten(1)
         value, raw = self.head(self.body(pixels)).chunk(2, dim=1)
         return value, F.softplus(raw) + 1e-6                    # softplus keeps the variance positive
@@ -51,7 +55,8 @@ class GeometryMLP(nn.Module):
 
 def train(model, x_train, y_train, x_val, y_val, augmentation, epochs=EPOCHS, batch=BATCH, lr=LEARNING_RATE,
           weight_decay=WEIGHT_DECAY, report_every=50):
-    """Trains a network that returns (value, variance). The model kept is the best one on the validation set.
+    """Train a network that predicts values and variances. Keep the weights with the lowest validation MAE
+    averaged over the normalized P, w/P and h targets.
 
     The loss is the plain squared error during the first tenth of the training, then the Gaussian negative
     log-likelihood: (value - truth)^2 / variance + log(variance). Starting directly with the second one is
@@ -95,7 +100,7 @@ def train(model, x_train, y_train, x_val, y_val, augmentation, epochs=EPOCHS, ba
 
 @torch.no_grad()
 def predict(model, maps, batch=200):
-    """Values and error bars (standard deviations) for a set of maps, in the [0, 1] units of the network."""
+    """Return predictions and standard deviations in normalized target units."""
     model.eval()
     outputs = [model(maps[i:i + batch]) for i in range(0, len(maps), batch)]
     return torch.cat([value for value, _ in outputs]), torch.cat([variance for _, variance in outputs]).sqrt()
@@ -126,6 +131,7 @@ def run(make_model, name, augmentation, **training):
     truth = data["params"][i_test]
     predicted, sigma = predict_nm(model, maps[i_test], lo, hi)
     helpers.print_errors(predicted, truth, title="   test, ideal simulations, mean |error| (nm)")
+    # Both training presets use the same bench effects for this second test.
     torch.manual_seed(7)
     with_defects = helpers.process_maps(maps[i_test], **helpers.BENCH)
     helpers.print_errors(predict_nm(model, with_defects, lo, hi)[0], truth,
@@ -148,8 +154,9 @@ def run(make_model, name, augmentation, **training):
 
 
 def arguments(default_epochs):
+    """Parse the epoch count and augmentation preset shared by the MLP and CNN scripts."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--plain", action="store_true", help="noise only, instead of the defects of a bench")
+    parser.add_argument("--plain", action="store_true", help="use pixel noise and up to 5%% gain variation")
     parser.add_argument("--epochs", type=int, default=default_epochs)
     return parser.parse_args()
 

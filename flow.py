@@ -52,6 +52,7 @@ class Embedding(nn.Module):
         self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(channels*8, 256), nn.GELU(), nn.Linear(256, size))
 
     def forward(self, maps):
+        """Standardize the paired maps and return one context vector per map pair."""
         return self.head(self.convolutions((maps - self.pixel_mean)/self.pixel_std))
 
 
@@ -68,6 +69,7 @@ class AffineCoupling(nn.Module):
         nn.init.zeros_(self.network[-1].bias)
 
     def scale_and_shift(self, unchanged, context):
+        """Compute the transform for the coordinates that this layer updates."""
         scale, shift = self.network(torch.cat([unchanged, context], 1)).chunk(2, 1)
         scale = 2*torch.tanh(scale/2)                           # the factor exp(scale) stays between e^-2 and e^2
         return scale*(1 - self.kept), shift*(1 - self.kept)
@@ -84,7 +86,11 @@ class AffineCoupling(nn.Module):
 
 
 class PosteriorFlow(nn.Module):
-    """q(v | map): log_prob is used for training, sample to answer. v are the parameters in logit units."""
+    """Learn the conditional distribution q(v | map) of parameters v given paired maps.
+
+    v holds the physical parameters in logit coordinates, and z lives in the Gaussian base space.
+    Training maps v to z to evaluate its likelihood. Sampling reverses this transform.
+    """
 
     def __init__(self, pixel_mean, pixel_std, dim=6, n_layers=N_LAYERS, context=CONTEXT):
         super().__init__()
@@ -206,6 +212,11 @@ def plot_posterior(samples, names, path, title=""):
 
 
 def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
+    """Train on simulations from one parameter box, test on held-out scans, and fit the measured sample.
+
+    Report test MAE and 90% interval coverage, then report 95% intervals for the measurement.
+    Save the trained flow and its parameter bounds for reuse.
+    """
     torch.manual_seed(seed)
     data = helpers.load_index_simulations(box)
     lo, hi = helpers.box_limits(box, 6)

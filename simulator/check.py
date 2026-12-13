@@ -70,6 +70,7 @@ def check_orders(problem):
 
 
 def main():
+    """Check the energy balance and diffraction orders, and compare the modal and RCWA solvers."""
     on_gpu = backend.use_gpu(config.USE_GPU and "--cpu" not in sys.argv)
     full = solvers.Problem(config)
     problem = full.coarse(*CHECK_GRID)

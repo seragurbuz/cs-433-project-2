@@ -36,6 +36,7 @@ def settings(problem, polarization):
 
 
 def main():
+    """Generate or resume a fixed-index dataset with one file per geometry and polarization."""
     on_gpu = backend.use_gpu(config.USE_GPU)
     problem = solvers.Problem(config)
     geometries = sampling.sample_geometries(config.N_GEOMETRIES, config.PERIOD_NM, config.FILL_FACTOR,

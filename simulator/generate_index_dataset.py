@@ -47,6 +47,7 @@ BOX_SEED = {"focused": 0, "medium": 10, "narrow": 20}.get(BOX, 0)   # focused ke
 
 
 def parameters(n):
+    """Sample n rows of (P, w, h, a, b, k_scale) from the selected parameter box."""
     if FOCUSED:
         rng = np.random.default_rng(SEED + 1 + BOX_SEED)
         geo = []
@@ -64,6 +65,7 @@ def parameters(n):
 
 
 def main():
+    """Generate or resume paired TE/TM transmission chunks with a varying ridge index."""
     OUT.mkdir(parents=True, exist_ok=True)
     backend.use_gpu(config.USE_GPU)
     problem = solvers.Problem(config).on_grid(WAVELENGTHS, ANGLES)

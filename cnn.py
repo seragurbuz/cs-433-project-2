@@ -1,10 +1,10 @@
 """CNN: from the two transmission maps (TE, TM) to the geometry (P, w, h) of the grating, with an error bar.
 
-Same task, same data and same training as mlp.py; only the network changes. A convolutional network keeps the map
-as an image and slides small filters over it, so a resonance is recognised wherever it is in the map.
+The CNN shares the input data, training loop and loss with mlp.py and has its own training settings.
+It keeps the map as an image and applies filters along both wavelength and angle.
 
     python cnn.py                 train with the defects of an optical bench added to the simulations (default)
-    python cnn.py --plain         train on almost ideal simulations (noise only), for comparison
+    python cnn.py --plain         train with pixel noise and small gain changes
     python cnn.py --epochs 10     shorter training, to try the script
 
 Writes models/cnn.pt and figures/cnn_test.png, and prints the prediction for the measured sample.
@@ -32,7 +32,7 @@ def convolution_block(channels_in, channels_out):
 
 
 class GeometryCNN(nn.Module):
-    """Four convolution blocks, then a small dense head -> (value, variance) of P, w/P and h, scaled to [0, 1]."""
+    """Use four convolution blocks and a dense head to predict P, w/P and h and their variances."""
 
     def __init__(self, pixel_mean, pixel_std, width=WIDTH, n_outputs=3):
         super().__init__()
@@ -47,6 +47,7 @@ class GeometryCNN(nn.Module):
                                   nn.Dropout(0.1), nn.Linear(256, 2*n_outputs))
 
     def forward(self, maps):
+        """Take paired maps [N, 2, wavelength, angle] and return values and variances in normalized target units."""
         n, _, n_wavelengths, n_angles = maps.shape
         # A filter does not know where it is in the map, but here the position matters (a resonance at 700 nm is
         # not one at 1100 nm). Two extra channels give every pixel its wavelength and its angle, from -1 to 1.

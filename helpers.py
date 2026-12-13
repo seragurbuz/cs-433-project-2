@@ -80,11 +80,11 @@ def _positions(grid, wanted, what):
 
 
 def load_simulations(material="aSiH", wavelengths=WAVELENGTHS, angles=ANGLES, root=ROOT/"Dataset"):
-    """Zero-order transmission of every simulated grating of Dataset/<material>/, TE and TM together.
+    """Load zero-order transmission for gratings that have both TE and TM files in Dataset/<material>/.
 
     Returns a dictionary: maps [N, 2, n_wavelengths, n_angles], params [N, 3] = (P, w, h), names, wavelengths,
-    angles, box. The dataset has one file per geometry and per polarization, so the first call takes a few minutes;
-    the result is kept in cache/ and the next calls are immediate.
+    angles, box. The first load reads one file per geometry and polarization, which can take a few minutes.
+    Later loads reuse cache/ by material and grid. Remove the matching cache file after updating the source data.
     """
     wavelengths, angles = np.asarray(wavelengths, float), np.asarray(angles, float)
     cache = ROOT/"cache"/(f"{material}_{wavelengths[0]:g}-{wavelengths[-1]:g}nm_{len(wavelengths)}"
@@ -194,8 +194,11 @@ def to_unit(params, lo, hi):
 
 
 def from_unit(unit, lo, hi, sigma=None):
-    """The inverse of to_unit. With sigma (the error bar of each number, in the same units), the error bars are
-    converted too and (params, sigma) is returned; the error on w combines those on P and on w/P."""
+    """Convert normalized parameters back to physical units.
+
+    If sigma is given, return (params, sigma) with standard deviations in physical units. The width uncertainty
+    uses first-order propagation and assumes independent errors in P and w/P.
+    """
     scaled = lo + np.asarray(unit, float)*(hi - lo)
     params = scaled.copy()
     params[..., 1] = scaled[..., 1]*scaled[..., 0]
