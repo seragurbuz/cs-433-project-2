@@ -1,0 +1,40 @@
+{
+  "architecture": "plain",
+  "layers": [
+    5,
+    128,
+    128,
+    128,
+    128,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 3072,
+  "samples_per_epoch": 61404000,
+  "steps_per_epoch": 19989,
+  "training_steps": 1998900,
+  "sampling": "one uniform permutation without replacement of all training grating/coordinate pairs per epoch",
+  "validation": "all TE/TM points on all 500 validation geometries at each epoch",
+  "selection": "minimum full validation optical MSE; earliest tie",
+  "train_size": 4000,
+  "val_size": 500,
+  "test_size": 500,
+  "init_seed": 42,
+  "shuffle_seed": 433,
+  "optimizer": "AdamW (fused)",
+  "lr_start": 0.0017,
+  "lr_min": 0.000102,
+  "weight_decay": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "schedule": "cosine per optimizer update",
+  "loss": "joint mean squared transmission error",
+  "aug": "none",
+  "dtype": "float32",
+  "matmul_precision": "high",
+  "torch_version": "2.11.0+cu130",
+  "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU"
+}

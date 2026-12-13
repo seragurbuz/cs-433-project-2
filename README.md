@@ -2,16 +2,16 @@
 
 A ridge grating of a-Si:H on glass is described by its period `P`, its ridge width `w` and its height `h`.
 We measure its zero-order transmission against the wavelength (600 to 1200 nm) and the angle of incidence
-(0 to 80°), in TE and TM. Three neural networks, trained on simulations, read the geometry from these two maps.
+(0 to 80°), in TE and TM. We train neural networks on simulations to recover the geometry from these two maps.
 
 | File | Network | Answer |
 |---|---|---|
 | `mlp.py` | fully connected (MLP) | `P`, `w`, `h`, each with an error bar |
 | `cnn.py` | convolutional (CNN) | `P`, `w`, `h`, each with an error bar |
 | `flow.py` | conditional normalizing flow | the whole probability distribution of `P`, `w`, `h`, the ridge index and the instrument |
+| [`dense_mlp/`](dense_mlp/README.md) | forward MLP with an inverse search | `P`, `w`, `h` fitted by matching predicted TE and TM maps to the input |
 
-`helpers.py` holds what the three share: reading the simulations and the measurement, scaling the parameters,
-processing the maps (noise, blur, intensity errors, ...) and drawing the figures.
+`helpers.py` provides shared functions for reading data, scaling parameters, processing maps, and drawing figures.
 
 ## Install and get the data
 
@@ -34,15 +34,28 @@ repository (`measured_data/`).
 .venv\Scripts\python.exe flow.py
 ```
 
-Each script trains its network (2 to 5 minutes on a GPU), tests it on simulations it has never seen, predicts the
+Each command above trains its network (2 to 5 minutes on a GPU), tests it on simulations it has never seen, predicts the
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
 `--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
 The first run of `mlp.py` or `cnn.py` reads the 10 000 files of `Dataset/aSiH` once and keeps the result in `cache/`.
+
+### Forward MLP
+
+The packaged checkpoint can predict TE and TM transmission at a single optical point. This example uses a grating
+with `P = 710 nm`, `w = 257 nm`, and `h = 145 nm` at 1300 nm and 20°.
+
+```powershell
+.venv\Scripts\python.exe -m dense_mlp.predict --point 710 257 145 1300 20
+```
+
+For data preparation, geometry recovery, and the full-band checkpoint setup for Chip4, see the
+[forward MLP instructions](dense_mlp/README.md).
 
 ## Folders
 
 ```
 helpers.py  mlp.py  cnn.py  flow.py
+dense_mlp/                forward MLP, inverse search, and evaluation scripts
 measured_data/TE, TM      the measured sample, in the format of the simulations
 simulator/                the solver that made the simulations
 Dataset/aSiH/TE, TM       5000 simulated gratings, tabulated index (used by mlp.py and cnn.py)       } downloaded
