@@ -1,0 +1,62 @@
+{
+  "geometry": {
+    "n": 500,
+    "mean_mae_nm": 1.4690164566040038,
+    "all_within_5_count": 447,
+    "all_within_5_pct": 89.4,
+    "all_within_10_count": 481,
+    "all_within_10_pct": 96.2,
+    "all_within_20_count": 496,
+    "all_within_20_pct": 99.2,
+    "all_within_50_count": 499,
+    "all_within_50_pct": 99.8,
+    "period_mae_nm": 2.3418708190917967,
+    "period_max_error_nm": 133.33114624023438,
+    "period_p50_nm": 0.82415771484375,
+    "period_p90_nm": 4.717834472656253,
+    "period_p95_nm": 8.410721588134749,
+    "period_p99_nm": 16.103026428222655,
+    "width_mae_nm": 0.8606567459106446,
+    "width_max_error_nm": 94.33113098144531,
+    "width_p50_nm": 0.247314453125,
+    "width_p90_nm": 1.5672790527343767,
+    "width_p95_nm": 2.9417900085449147,
+    "width_p99_nm": 6.623501892089833,
+    "height_mae_nm": 1.2045218048095703,
+    "height_max_error_nm": 22.88433074951172,
+    "height_p50_nm": 0.5130233764648438,
+    "height_p90_nm": 2.7281555175781262,
+    "height_p95_nm": 4.815570068359372,
+    "height_p99_nm": 11.552657012939447
+  },
+  "optical": {
+    "true": {
+      "n": 500,
+      "count_per_polarization": 7675500,
+      "te_mse": 0.0015826792032149224,
+      "te_rmse": 0.03978290088989141,
+      "tm_mse": 0.0012776912166516702,
+      "tm_rmse": 0.03574480684871119,
+      "joint_mse": 0.0014301852099332963,
+      "joint_rmse": 0.037817789596078934
+    },
+    "inferred": {
+      "n": 500,
+      "count_per_polarization": 7675500,
+      "te_mse": 0.0016089117621080615,
+      "te_rmse": 0.04011124234062143,
+      "tm_mse": 0.001307506851250033,
+      "tm_rmse": 0.03615946420026205,
+      "joint_mse": 0.0014582093066790474,
+      "joint_rmse": 0.03818650686668064
+    }
+  },
+  "epoch": 100,
+  "checkpoint_sha256": "5ddc1e940e70e5e2b4813946856cb726f879e273b2de8061f3b71f516f7fe0d1",
+  "checkpoint": "epoch_100.pt",
+  "split_sizes": {
+    "train": 4000,
+    "val": 500,
+    "test": 500
+  }
+}
