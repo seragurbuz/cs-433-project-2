@@ -8,6 +8,7 @@ We measure its zero-order transmission against the wavelength (600 to 1200 nm) a
 |---|---|---|
 | `mlp.py` | fully connected (MLP) | `P`, `w`, `h`, each with an error bar |
 | `cnn.py` | convolutional along wavelength (1D CNN) | `P`, `w`, `h`, each with an error bar |
+| `cnn.py --ensemble` | three wavelength CNNs | mean `P`, `w`, `h` and spread across the three models |
 | `flow.py` | conditional normalizing flow | the whole probability distribution of `P`, `w`, `h`, the ridge index and the instrument |
 | `mlp_dense.py` | forward MLP (the network replaces the solver) + inverse search | `P`, `w`, `h` fitted by matching predicted TE and TM maps to the input |
 
@@ -39,15 +40,46 @@ repository (`measured_data/`).
 Each command above trains its network (2 to 5 minutes on a GPU; about 50 minutes for `mlp_dense.py`), tests it on simulations it has never seen, predicts the
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
 `--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
-The first run of `mlp.py` or `cnn.py` reads the 10 000 files of `Dataset/aSiH` once and keeps the result in `cache/`.
+The first run of `mlp.py` or `cnn.py` reads the available pairs in `Dataset/aSiH` and keeps the result in `cache/`.
 
 `cnn.py` filters along wavelength using the TE and TM spectra at 41 angles as 82 input channels.
 It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. The downloaded `models/cnn.pt` fits only the
 previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
 also covers the angle CNN and explains how to complete the dataset if TE files are missing.
+After adding missing simulations, remove the corresponding cache file before retraining.
 
 `mlp_dense.py` follows the forward-MLP method of S. S. Gürbüz (branch `feature/forward-mlp`, which also holds
 its full-band version and its noise, calibration, resolution and blur studies), rewritten on `helpers.py`.
+
+### Optional CNN ensemble
+
+```
+.venv\Scripts\python.exe cnn.py --ensemble
+.venv\Scripts\python.exe cnn.py --ensemble --load
+```
+
+The first command trains three CNNs on the same split and saves `models/cnn1d_ensemble.pt` and
+`figures/cnn1d_ensemble_test.png`. The second repeats evaluation using the saved weights. Both commands
+leave the single CNN unchanged. Add `--epochs 10` for a short run or `--plain` for lighter augmentation.
+These options use separate filenames, so repeat the same flags with `--load`.
+
+The three training runs use seeds 72, 71 and 73, with 64, 48 and 48 filters for 400, 250 and 350 epochs.
+Each uses smooth L1 loss. We keep the weights with the lowest validation error in nm, convert each
+prediction to period, width and height, then average those dimensions. The reported spread is the
+population standard deviation across the three predictions. It measures disagreement and can be small
+even when all three models make the same error.
+
+For inference on new scans, load the checkpoint directly. `maps` is a float32 tensor of transmission
+fractions with shape `[N, 2, 151, 41]` in TE/TM, wavelength and angle order.
+
+```python
+import torch
+from cnn import load_ensemble
+
+model = load_ensemble("models/cnn1d_ensemble.pt", device="cpu")
+with torch.no_grad():
+    dimensions_nm, spread_nm = model(maps.cpu())
+```
 
 ## Folders
 
@@ -98,22 +130,26 @@ Settings: `noise`, `level`, `shape`, `blur_angle`, `blur_wavelength`, `shift_ang
 
 ## Results
 
-Each row reports one default training run. Errors are mean absolute errors in nm on 500 (MLP,
+Each row reports one run of the listed command. Errors are mean absolute errors in nm on 500 (MLP,
 CNN, dense MLP) or 300 (flow) held-out simulated gratings.
 
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
 | `mlp.py` | 13.6 / 5.6 / 7.6 | 355 ± 10, 166 ± 8, 457 ± 10 |
 | `cnn.py` | 7.0 / 4.8 / 14.7 | Printed locally by `cnn.py` |
+| `cnn.py --ensemble` | 7.1 / 4.0 / 11.4 | Printed locally by `cnn.py` |
 | `mlp_dense.py` | 1.8 / 0.4 / 0.7 (14.6 / 6.2 / 12.5 with bench defects) | 304, 200, 446 (no error bar) |
 | `flow.py` | 2.6 / 1.7 / 4.2 | 302.5 [297.5, 307.1], 204.8 [200.1, 208.8], 458.2 [445.6, 466.9] |
 
-The 1D CNN recovered all three dimensions within 20 nm on 373 of 500 clean simulations (74.6%).
-The previous 2D checkpoint reached 76 of 500 (15.2%) on the same split.
+The single 1D CNN recovered all three dimensions within 20 nm on 373 of 500 clean simulations (74.6%).
+The ensemble reached 398 of 500 (79.6%) and the previous 2D checkpoint reached 76 of 500 (15.2%).
+On the same test set with simulated bench effects, the ensemble reached 77.0% for the script's
+default draw (seed 7). Averaging ten draws (seeds 7 through 16) gave 76.6% for the ensemble and
+70.2% for the single CNN. These numbers come from the native 1D models trained here.
 
 The MLP, CNN and dense MLP use the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index.
 The flow uses the focused range (`P` from 250 to 400 nm) with the index unknown, so its errors cannot be
-compared directly. The MLP and CNN report one standard deviation. The flow reports a 95% interval.
+compared directly. The MLP and single CNN report one standard deviation. The flow reports a 95% interval.
 
 The reference for the measured sample is a physical fit of the same maps (the solver adjusted by least squares):
 `P` = 302, `w` = 199, `h` = 446 nm; the lithography fixes `P` near 300 nm. No electron-microscope measurement of
