@@ -7,7 +7,7 @@ We measure its zero-order transmission against the wavelength (600 to 1200 nm) a
 | File | Network | Answer |
 |---|---|---|
 | `mlp.py` | fully connected (MLP) | `P`, `w`, `h`, each with an error bar |
-| `cnn.py` | convolutional (CNN) | `P`, `w`, `h`, each with an error bar |
+| `cnn.py` | convolutional along wavelength (1D CNN) | `P`, `w`, `h`, each with an error bar |
 | `flow.py` | conditional normalizing flow | the whole probability distribution of `P`, `w`, `h`, the ridge index and the instrument |
 | `mlp_dense.py` | forward MLP (the network replaces the solver) + inverse search | `P`, `w`, `h` fitted by matching predicted TE and TM maps to the input |
 
@@ -40,6 +40,11 @@ Each command above trains its network (2 to 5 minutes on a GPU; about 50 minutes
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
 `--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
 The first run of `mlp.py` or `cnn.py` reads the 10 000 files of `Dataset/aSiH` once and keeps the result in `cache/`.
+
+`cnn.py` filters along wavelength using the TE and TM spectra at 41 angles as 82 input channels.
+It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. The downloaded `models/cnn.pt` fits only the
+previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
+also covers the angle CNN and explains how to complete the dataset if TE files are missing.
 
 `mlp_dense.py` follows the forward-MLP method of S. S. Gürbüz (branch `feature/forward-mlp`, which also holds
 its full-band version and its noise, calibration, resolution and blur studies), rewritten on `helpers.py`.
@@ -93,30 +98,31 @@ Settings: `noise`, `level`, `shape`, `blur_angle`, `blur_wavelength`, `shift_ang
 
 ## Results
 
-One training of each script (default settings, 11 to 13 December 2026). Errors are mean absolute errors on 500 (MLP,
-CNN, dense MLP) or 300 (flow) simulated gratings never seen in training; they are in nm.
+Each row reports one default training run. Errors are mean absolute errors in nm on 500 (MLP,
+CNN, dense MLP) or 300 (flow) held-out simulated gratings.
 
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
 | `mlp.py` | 13.6 / 5.6 / 7.6 | 355 ± 10, 166 ± 8, 457 ± 10 |
-| `cnn.py` | 22.7 / 13.7 / 32.1 | 341 ± 12, 189 ± 11, 457 ± 46 |
+| `cnn.py` | 7.0 / 4.8 / 14.7 | Printed locally by `cnn.py` |
 | `mlp_dense.py` | 1.8 / 0.4 / 0.7 (14.6 / 6.2 / 12.5 with bench defects) | 304, 200, 446 (no error bar) |
 | `flow.py` | 2.6 / 1.7 / 4.2 | 302.5 [297.5, 307.1], 204.8 [200.1, 208.8], 458.2 [445.6, 466.9] |
 
-The MLP, the CNN and the dense MLP are trained on the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index; the
-flow on the focused range (`P` from 250 to 400 nm) with the index unknown. Their test errors are therefore not
-directly comparable. For the MLP and the CNN the ± is one standard deviation; for the flow the brackets are the
-95 % interval.
+The 1D CNN recovered all three dimensions within 20 nm on 373 of 500 clean simulations (74.6%).
+The previous 2D checkpoint reached 76 of 500 (15.2%) on the same split.
+
+The MLP, CNN and dense MLP use the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index.
+The flow uses the focused range (`P` from 250 to 400 nm) with the index unknown, so its errors cannot be
+compared directly. The MLP and CNN report one standard deviation. The flow reports a 95% interval.
 
 The reference for the measured sample is a physical fit of the same maps (the solver adjusted by least squares):
 `P` = 302, `w` = 199, `h` = 446 nm; the lithography fixes `P` near 300 nm. No electron-microscope measurement of
 the sample exists yet.
 
-The MLP and the CNN are accurate on simulations and unreliable on the real sample: it differs from their training
-data (unknown index, instrument effects). Their answer for `P` also moves by tens of nanometres from one training
-to the next (the CNN gave 341 nm here and 310 nm in another run), which their error bars do not show. The dense MLP avoids this by fitting the maps instead of predicting the geometry: it lands
-on the fit (it is a fast copy of the same procedure) but gives no error bar. The flow treats index and instrument as unknowns and agrees with the fit. Its result moves by
-a few nanometres from one training to the next (`--seed`).
+Simulation accuracy alone does not establish performance on a real sample with an unknown index and
+instrument effects. The MLP and CNN error bars omit variation between training runs. The dense MLP
+fits the maps and gives no error bar. The flow treats index and instrument as unknowns and agrees
+with the physical fit. Its result moves by a few nanometres between training runs (`--seed`).
 
 ## Generating simulations
 
