@@ -5,7 +5,7 @@ The network learns the solver: from (P, w/P, h, wavelength, angle) it returns th
 TM at that one point (5 numbers in, 2 out, about 50 000 weights). To read a geometry from two maps, it does not
 answer in one pass like mlp.py: it starts from a few guesses (the nearest training maps and a library of 16 384
 quasi-random geometries) and moves them by gradient descent until the predicted maps match the observed ones.
-It is a least-squares fit in which the network replaces the solver. Method of dense_mlp/ (S. S. Gurbuz), rewritten
+It is a least-squares fit in which the network replaces the solver. Method of experiments/dense_mlp/ (S. S. Gurbuz), rewritten
 on helpers.py so that the four models share the data, the split, the bench defects and the measurement.
 
     python mlp_dense.py               train for 100 epochs (about 50 minutes on an RTX 4070 Ti), test, fit the measured sample

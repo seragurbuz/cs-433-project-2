@@ -1,0 +1,95 @@
+contrast,A,B,gain_pp,wins,losses,mae_reduction_nm,fold_min_pp,fold_max_pp,positive_folds,conditional_se_pp
+archived single vs old,archive/sparse_72,archive/old_cnn,52.44,2683,61,10.6765434302,48.5,58.4,5,0.7400802819726743
+averaging vs best single,archive/cnn_average,archive/sparse_72,0.7,106,71,0.35526831233333356,0.2,2.0,5,0.2659250707034704
+CPU silu vs baseline,cpu/silu,cpu/baseline,17.68,1602,718,3.338444759133333,14.9,22.4,5,0.9304067128574823
+CPU cosine vs baseline,cpu/cosine,cpu/baseline,-7.56,853,1231,-1.7794709297333355,-14.1,-0.2,0,0.9068261943445115
+CPU both vs baseline,cpu/both,cpu/baseline,5.84,1265,973,0.950238950000001,1.6,10.8,5,0.9426327977098311
+CPU both vs silu,cpu/both,cpu/silu,-11.84,740,1332,-2.388205809133332,-15.5,-9.8,0,0.8949430510445469
+CPU both vs cosine,cpu/both,cpu/cosine,13.4,1437,767,2.7297098797333366,11.0,15.7,5,0.9197049371588077
+full vs short,seed72/full/selected,seed72/short/selected,5.42,336,65,1.7747877199808753,4.4,7.6,5,0.39313563960321024
+full vs old,seed72/full/selected,seed72/old/selected,53.72,2739,53,11.072362410990397,51.4,56.7,5,0.7346701763741406
+full vs old_arch_new_training,seed72/full/selected,seed72/old_arch_new_training/selected,37.56,1935,57,7.642674082438152,35.2,39.5,5,0.7174623547239877
+new_arch_old_training vs old,seed72/new_arch_old_training/selected,seed72/old/selected,45.82,2502,211,8.383367096455892,40.7,51.5,5,0.8157442048347902
+old_arch_new_training vs old,seed72/old_arch_new_training/selected,seed72/old/selected,16.16,1501,693,3.4296883285522455,12.5,17.8,5,0.908590109563955
+full vs new_arch_old_training,seed72/full/selected,seed72/new_arch_old_training/selected,7.9,498,103,2.688995314534505,3.1,10.8,5,0.47745533060019724
+short vs old_arch_short,seed72/short/selected,seed72/old_arch_short/selected,50.86,2665,122,10.525213692474367,48.9,53.5,5,0.7730275508148877
+short vs new_arch_old_training,seed72/short/selected,seed72/new_arch_old_training/selected,2.48,391,267,0.9142075945536297,-2.1,6.1,4,0.5118811624438752
+old_arch_short vs old,seed72/old_arch_short/selected,seed72/old/selected,-2.56,979,1107,-1.2276390014648442,-5.7,0.9,2,0.9128285332888303
+short_low vs short_fixed_low,seed72/short_low/selected,seed72/short_fixed_low/selected,-3.94,316,513,-0.8512146481831868,-6.0,-1.9,0,0.5732024007263401
+short_fixed vs short_fixed_low,seed72/short_fixed/selected,seed72/short_fixed_low/selected,4.6,448,218,0.6878225644429525,2.8,6.2,5,0.5120746469889109
+short vs short_relu,seed72/short/selected,seed72/short_relu/selected,6.96,580,232,1.3623871543884283,5.8,8.6,5,0.5614042348815945
+short vs short_fixed,seed72/short/selected,seed72/short_fixed/selected,-0.92,260,306,0.15438127136230495,-2.4,0.2,1,0.47568474349619305
+short vs short_fixed_low,seed72/short/selected,seed72/short_fixed_low/selected,3.68,393,209,0.8422038358052575,1.9,5.6,5,0.48799502848857573
+short vs short_low,seed72/short/selected,seed72/short_low/selected,7.62,519,138,1.6934184839884443,5.7,10.2,5,0.5012358401725625
+short vs short_narrow,seed72/short/selected,seed72/short_narrow/selected,12.62,813,182,2.490007788848877,11.4,13.8,5,0.6051614363728199
+short vs short_shallow,seed72/short/selected,seed72/short_shallow/selected,0.94,204,157,0.16058153864542657,-0.9,1.8,4,0.3798053849356078
+short vs short_old_noise,seed72/short/selected,seed72/short_old_noise/selected,0.38,90,71,0.0683745457967122,-0.1,1.1,3,0.25374001812753116
+short vs short_no_noise,seed72/short/selected,seed72/short_no_noise/selected,-0.02,60,61,0.032761534627279154,-0.8,0.4,2,0.22002182146410862
+short vs short_beta,seed72/short/selected,seed72/short_beta/selected,5.7,401,116,1.3713331802368165,3.7,8.2,5,0.44759587622506386
+short vs short_no_clip,seed72/short/selected,seed72/short_no_clip/selected,-0.18,52,61,0.0321054227193196,-1.4,0.5,2,0.2126089379873349
+short vs short_decay,seed72/short/selected,seed72/short_decay/selected,-0.36,28,46,-0.02425207010904895,-0.7,0.2,1,0.17198836006892979
+short vs short_scaling,seed72/short/selected,seed72/short_scaling/selected,0.18,119,110,0.03626525650024437,-0.2,1.1,2,0.3026744825195439
+short vs short_batch,seed72/short/selected,seed72/short_batch/selected,-4.38,77,296,-1.1075741493225095,-5.3,-3.1,0,0.38130328931139307
+short vs short_head,seed72/short/selected,seed72/short_head/selected,7.86,650,257,1.636772750091553,5.4,10.4,5,0.5920423826353712
+short vs short_gain,seed72/short/selected,seed72/short_gain/selected,-2.3,167,282,-0.40645616022745745,-4.1,-1.1,0,0.42258456614399525
+full vs full_original_layout,seed72/full/selected,seed72/full_original_layout/selected,0.62,156,125,0.4343036572774248,0.0,1.8,4,0.3351799354344224
+full vs short,seed72/full/final,seed72/short/final,5.48,335,61,1.7792801948547363,4.4,7.8,5,0.39041568216578615
+full vs old,seed72/full/final,seed72/old/final,54.26,2763,50,11.132494349670411,51.4,58.0,5,0.7324464318672808
+full vs old_arch_new_training,seed72/full/final,seed72/old_arch_new_training/final,37.38,1930,61,7.575013451131186,35.4,39.4,5,0.7190622574617731
+new_arch_old_training vs old,seed72/new_arch_old_training/final,seed72/old/final,45.26,2492,229,8.050120108540852,36.3,52.0,5,0.8239188360813764
+old_arch_new_training vs old,seed72/old_arch_new_training/final,seed72/old/final,16.88,1511,667,3.5574808985392252,14.5,18.6,5,0.9024278337900709
+full vs new_arch_old_training,seed72/full/final,seed72/new_arch_old_training/final,9.0,547,97,3.0823742411295574,3.0,15.6,5,0.4913738797066156
+short vs old_arch_short,seed72/short/final,seed72/old_arch_short/final,50.94,2669,122,10.537588999938965,48.9,53.7,5,0.7730089188086459
+short vs new_arch_old_training,seed72/short/final,seed72/new_arch_old_training/final,3.52,461,285,1.303094046274821,-2.1,7.8,4,0.5440414655366304
+old_arch_short vs old,seed72/old_arch_short/final,seed72/old/final,-2.16,998,1106,-1.1843748451232905,-5.7,2.0,2,0.9169705813216703
+short_low vs short_fixed_low,seed72/short_low/final,seed72/short_fixed_low/final,-1.04,459,511,-0.4214066014607747,-6.0,11.4,1,0.6227850770935749
+short_fixed vs short_fixed_low,seed72/short_fixed/final,seed72/short_fixed_low/final,6.58,591,262,1.0042196856180832,1.5,17.5,5,0.5767211123656646
+short vs short_relu,seed72/short/final,seed72/short_relu/final,7.04,582,230,1.3747624618530274,5.9,8.6,5,0.5612046597579414
+short vs short_fixed,seed72/short/final,seed72/short_fixed/final,0.04,304,302,0.26794959869384716,-2.2,4.1,2,0.492390261514103
+short vs short_fixed_low,seed72/short/final,seed72/short_fixed_low/final,6.62,548,217,1.2721692843119303,1.9,18.0,5,0.5452472640149449
+short vs short_low,seed72/short/final,seed72/short_low/final,7.66,516,133,1.693575885772705,5.9,10.2,5,0.4979100951904656
+short vs short_narrow,seed72/short/final,seed72/short_narrow/final,12.56,808,180,2.484613623046874,11.4,13.8,5,0.6030937111302695
+short vs short_shallow,seed72/short/final,seed72/short_shallow/final,0.94,203,156,0.1695128097534182,-0.7,2.0,4,0.37875053847364865
+short vs short_old_noise,seed72/short/final,seed72/short_old_noise/final,0.26,87,74,0.04359293721516888,-0.5,0.8,3,0.2537702895769605
+short vs short_no_noise,seed72/short/final,seed72/short_no_noise/final,-0.14,54,61,0.026587082672119067,-0.6,0.4,1,0.21448841706770838
+short vs short_beta,seed72/short/final,seed72/short_beta/final,5.66,399,116,1.378420113881429,3.7,7.6,5,0.4468028721498019
+short vs short_no_clip,seed72/short/final,seed72/short_no_clip/final,-0.16,54,62,0.027485032145182053,-1.1,0.5,2,0.21541625015807525
+short vs short_decay,seed72/short/final,seed72/short_decay/final,-0.44,28,50,-0.02268715057373072,-0.9,0.2,1,0.176543234089275
+short vs short_scaling,seed72/short/final,seed72/short_scaling/final,0.28,117,103,0.030698108164469495,0.0,1.1,2,0.296651176272869
+short vs short_batch,seed72/short/final,seed72/short_batch/final,-4.26,81,294,-1.1162355817159018,-5.3,-2.9,0,0.3826222157062896
+short vs short_head,seed72/short/final,seed72/short_head/final,7.94,652,255,1.6491480575561521,5.6,10.6,5,0.591828803174071
+short vs short_gain,seed72/short/final,seed72/short_gain/final,-2.36,167,285,-0.41369272308349636,-3.9,-1.1,0,0.4239363447557676
+full vs full_original_layout,seed72/full/final,seed72/full_original_layout/final,0.76,156,118,0.446295910644531,0.0,2.2,4,0.3309174840896976
+full selection vs final,seed72/full/selected,seed72/full/final,-0.14,4,11,-0.016867782338460202,-0.4,0.1,1,0.0774421038963378
+short selection vs final,seed72/short/selected,seed72/short/final,-0.08,9,13,-0.012375307464599139,-0.2,0.0,0,0.09381087408194855
+old selection vs final,seed72/old/selected,seed72/old/final,0.4,475,455,0.04326415634155367,0.0,1.1,3,0.6099527920107394
+new_arch_old_training selection vs final,seed72/new_arch_old_training/selected,seed72/new_arch_old_training/final,0.96,279,231,0.37651114425659227,0.0,4.4,2,0.45150465256767625
+old_arch_new_training selection vs final,seed72/old_arch_new_training/selected,seed72/old_arch_new_training/final,-0.32,107,123,-0.08452841364542607,-2.0,0.5,2,0.30331158827831944
+old_arch_short selection vs final,seed72/old_arch_short/selected,seed72/old_arch_short/final,0.0,0,0,0.0,0.0,0.0,0,0.0
+short_relu selection vs final,seed72/short_relu/selected,seed72/short_relu/final,0.0,0,0,0.0,0.0,0.0,0,0.0
+short_fixed selection vs final,seed72/short_fixed/selected,seed72/short_fixed/final,0.88,188,144,0.10119301986694307,-0.7,3.9,2,0.3642412035051309
+short_fixed_low selection vs final,seed72/short_fixed_low/selected,seed72/short_fixed_low/final,2.86,188,45,0.4175901410420737,0.0,14.3,1,0.3026258357762863
+short_low selection vs final,seed72/short_low/selected,seed72/short_low/final,-0.04,10,12,-0.012217905680338426,-0.2,0.0,0,0.09381599164352318
+short_narrow selection vs final,seed72/short_narrow/selected,seed72/short_narrow/final,-0.14,29,36,-0.017769473266602276,-0.4,0.0,0,0.16124912482258996
+short_shallow selection vs final,seed72/short_shallow/selected,seed72/short_shallow/final,-0.08,5,9,-0.003444036356607505,-0.4,0.0,0,0.07483207846902022
+short_old_noise selection vs final,seed72/short_old_noise/selected,seed72/short_old_noise/final,-0.2,18,28,-0.03715691604614246,-0.6,0.0,0,0.13563067181071975
+short_no_noise selection vs final,seed72/short_no_noise/selected,seed72/short_no_noise/final,-0.2,11,21,-0.018549759419759226,-0.5,0.0,0,0.11311303599401071
+short_beta selection vs final,seed72/short_beta/selected,seed72/short_beta/final,-0.12,6,12,-0.0052883738199867025,-0.6,0.0,0,0.08484432633913942
+short_no_clip selection vs final,seed72/short_no_clip/selected,seed72/short_no_clip/final,-0.06,8,11,-0.016995698038736684,-0.3,0.1,1,0.08718256798255031
+short_decay selection vs final,seed72/short_decay/selected,seed72/short_decay/final,-0.16,4,12,-0.010810387929280907,-0.4,0.0,0,0.07997599159651833
+short_scaling selection vs final,seed72/short_scaling/selected,seed72/short_scaling/final,0.02,13,12,-0.017942455800374013,-0.2,0.3,1,0.10000960145944397
+short_batch selection vs final,seed72/short_batch/selected,seed72/short_batch/final,0.04,12,10,-0.02103673985799137,-0.2,0.4,1,0.09381599164352317
+short_head selection vs final,seed72/short_head/selected,seed72/short_head/final,0.0,0,0,0.0,0.0,0.0,0,0.0
+short_gain selection vs final,seed72/short_gain/selected,seed72/short_gain/final,-0.14,3,10,-0.019611870320638047,-0.7,0.0,0,0.07209104954073547
+factor_0001 selection vs final,seed72/factor_0001/selected,seed72/factor_0001/final,-0.12,22,28,-0.03519382731119691,-0.6,0.0,0,0.14142531677194436
+factor_0010 selection vs final,seed72/factor_0010/selected,seed72/factor_0010/final,-0.14,30,37,-0.010615042368570471,-0.7,0.0,0,0.16371145435814075
+factor_0011 selection vs final,seed72/factor_0011/selected,seed72/factor_0011/final,-0.38,11,30,-0.013947368876139343,-1.0,0.0,0,0.12796247449536052
+factor_0100 selection vs final,seed72/factor_0100/selected,seed72/factor_0100/final,-0.2,22,32,-0.018156797027588212,-1.0,0.0,0,0.14695686191482443
+factor_0101 selection vs final,seed72/factor_0101/selected,seed72/factor_0101/final,-0.3,10,25,-0.023598852793376146,-1.0,0.0,0,0.11825733363894131
+factor_0110 selection vs final,seed72/factor_0110/selected,seed72/factor_0110/final,-0.42,14,35,-0.014675700887043952,-1.1,0.0,0,0.1398879327416963
+factor_0111 selection vs final,seed72/factor_0111/selected,seed72/factor_0111/final,-0.2,5,15,-0.012813840230306184,-0.4,0.0,0,0.08940692769435683
+factor_1000 selection vs final,seed72/factor_1000/selected,seed72/factor_1000/final,-0.42,54,75,-0.028271691640217256,-1.1,0.0,0,0.22710137605704062
+factor_1001 selection vs final,seed72/factor_1001/selected,seed72/factor_1001/final,0.0,0,0,0.0,0.0,0.0,0,0.0
+factor_1010 selection vs final,seed72/factor_1010/selected,seed72/factor_1010/final,-0.38,70,89,-0.01584509404500345,-1.0,0.0,0,0.25215835652889523
+factor_1100 selection vs final,seed72/factor_1100/selected,seed72/factor_1100/final,0.06,27,24,-0.04228045730590679,0.0,0.3,1,0.14284033279201788
+full_original_layout selection vs final,seed72/full_original_layout/selected,seed72/full_original_layout/final,0.0,4,4,-0.004875528971354015,0.0,0.0,0,0.05657420019784287

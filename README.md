@@ -15,6 +15,9 @@ We measure its zero-order transmission against the wavelength (600 to 1200 nm) a
 `helpers.py` holds what the four share: reading the simulations and the measurement, the train / validation / test
 split, scaling the parameters, processing the maps (noise, blur, intensity errors, ...) and drawing the figures.
 
+See the [experiment guide](experiments/README.md) for the seven supporting studies, their results and
+instructions for checking the saved predictions without downloading the simulations.
+
 ## Install and get the data
 
 ```
@@ -45,7 +48,7 @@ The first run of `mlp.py` or `cnn.py` reads the available pairs in `Dataset/aSiH
 `cnn.py` filters along wavelength using the TE and TM spectra at 41 angles as 82 input channels.
 It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. Hugging Face holds `models/cnn1d.pt` (default
 training), `models/cnn1d_plain.pt` (`--plain`) and `models/cnn1d_ensemble.pt` (`--ensemble`); the older
-`models/cnn.pt` fits only the previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
+`models/cnn.pt` fits only the previous 2D CNN. The [CNN comparison](experiments/cnn_comparison/README.md)
 also covers the angle CNN and explains how to complete the dataset if TE files are missing.
 After adding missing simulations, remove the corresponding cache file before retraining.
 
@@ -59,7 +62,8 @@ cos(angle)^p, stray light, level error, noise), then once more with one defect a
 of the dense MLP and of the flow for each case. `--seeds 0 1 2` repeats it over three trainings (the missing ones
 are trained first), `--maps 50` is a quick try. Results in `figures/heldout_test.json`.
 
-See the [Dense MLP experiment folder](dense_mlp_experiment/README.md) for experiment details and commands.
+See the [dense MLP study](experiments/dense_mlp/README.md) for the archived checkpoints, inverse search
+and separate tests of noise, blur, calibration and sampling.
 
 ### Optional CNN ensemble
 
@@ -95,6 +99,8 @@ with torch.no_grad():
 
 ```
 helpers.py  mlp.py  cnn.py  mlp_dense.py  flow.py  heldout_test.py
+experiments/              model comparisons, sampling studies, robustness tests and saved results
+tests/                    CPU tests for the main CNN
 measured_data/TE, TM      the measured sample, in the format of the simulations
 simulator/                the solver that made the simulations
 Dataset/aSiH/TE, TM       5000 simulated gratings, tabulated index (used by mlp.py and cnn.py)       } downloaded

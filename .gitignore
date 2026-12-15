@@ -5,6 +5,8 @@ __pycache__/
 # environment and local tools
 .venv/
 .cache/
+.pytest_cache/
+.env
 
 # data and trained models: on Hugging Face (see README), not in git
 Dataset/
@@ -17,6 +19,22 @@ cache/
 /figures/
 /data/
 /runs/
+
+# Local experiment outputs. Keep curated predictions, plots and split IDs.
+/experiments/**/runs/
+/experiments/sparse_cnn/sparse_[0-9]*/
+/experiments/sparse_cnn/baseline/results/gaussian_resnet/
+/experiments/shared/data/staging/
+/experiments/shared/data/arrays.npz
+/experiments/**/*.tmp
+/experiments/**/*.tmp.npz
+
+# Private lab exports stay local. The processed sample is already tracked.
+/measurements/
+/measured_data/
+/experiments/**/measurements/
+/experiments/**/measured_data/
+/experiments/**/*.zip
 
 # kept locally, not part of this repository
 tutorial/
