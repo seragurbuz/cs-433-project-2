@@ -59,8 +59,7 @@ cos(angle)^p, stray light, level error, noise), then once more with one defect a
 of the dense MLP and of the flow for each case. `--seeds 0 1 2` repeats it over three trainings (the missing ones
 are trained first), `--maps 50` is a quick try. Results in `figures/heldout_test.json`.
 
-`mlp_dense.py` follows the forward-MLP method of S. S. Gürbüz (branch `feature/forward-mlp`, which also holds
-its full-band version and its noise, calibration, resolution and blur studies), rewritten on `helpers.py`.
+See the [Dense MLP experiment folder](dense_mlp_experiment/README.md) for experiment details and commands.
 
 ### Optional CNN ensemble
 
