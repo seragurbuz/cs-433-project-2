@@ -1,0 +1,5 @@
+a,b,metric,b_minus_a,ci_low,ci_high
+wide,crop,mae_nm,4.442845926920573,3.937252878634135,4.962853497886657
+wide,crop,joint_20_pp,-19.6,-23.4,-15.6
+crop,main,mae_nm,-0.43865528361002587,-1.010909897295634,0.14512698974609373
+crop,main,joint_20_pp,0.6,-4.0,5.0

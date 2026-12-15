@@ -2,7 +2,7 @@
 
 **Filtering along wavelength gave the best accuracy on this grid.** The wavelength CNN recovered all three dimensions within 20 nm for 366 of 500 held-out simulations. The angle CNN succeeded on 263 and the 2D CNN on 76.
 
-Each model predicts the period, ridge width and height of an a-Si:H grating from its paired TE and TM transmission maps. All experiments use the same 151 wavelengths from 600 to 1,200 nm and 41 incidence angles from 0° to 80°. With seed 0, the split contains 4,000 training, 500 validation and 500 test gratings. The scores concern simulated gratings only.
+Each model predicts the period, ridge width and height of an a-Si:H grating from its paired TE and TM transmission maps. The filter-direction comparison uses 151 wavelengths from 600 to 1,200 nm and 41 incidence angles from 0° to 80°. With seed 0, the split contains 4,000 training, 500 validation and 500 test gratings. The scores concern simulated gratings only.
 
 The 73.2% single-model and 80.6% ensemble scores below belong to the archived comparison.
 The [main CNN results](../../README.md#results) come from separate training runs on the same grid.
@@ -10,6 +10,10 @@ For a paired comparison with the angle and 2D models, use the predictions in thi
 The [single-model trainer](train.py) keeps the benchmark settings fixed at 100 epochs,
 a peak learning rate of 0.002 and weight decay of 0.0001. Its loss and schedule follow
 the main MLP training loop, which uses different defaults.
+
+Two related comparisons use the same 500 test geometries. The [released checkpoints](#released-mlp-and-cnns)
+give the direct MLP and CNN results on the laboratory grid. The [wavelength coverage study](coverage/README.md)
+varies the input grid and retrains the ensemble each time. All three studies evaluate the same dimensions.
 
 ## How the three models read a scan
 
@@ -44,9 +48,44 @@ The [longer runs](ensemble.py) use smooth L1 loss and bench augmentation. Seeds 
 | Three wavelength CNNs | **7.47** | **80.6%** | **8.31** | **76.7%** |
 | Equal average of both groups | 8.11 | 77.8% | 9.07 | 73.8% |
 
+## Released MLP and CNNs
+
+The table below uses the [published weights](https://huggingface.co/datasets/phdmustafayucel/ridge-grating-transmission/tree/775f01c7ba7cd2a57d9c37eb3449f54dd90df84e/models).
+Each test map has one clean version and one shared draw of simulated bench effects (seed 7, PyTorch 2.11 on CUDA).
+A pass requires all three dimensions within 20 nm. Errors are mean absolute errors in nm for period, width and height.
+
+| Checkpoint | Clean MAE | Clean passes | Bench MAE | Bench passes |
+|---|---|---:|---|---:|
+| Direct MLP | 13.6 / 5.6 / 7.6 | 376 (75.2%) | 14.9 / 6.4 / 8.9 | 348 (69.6%) |
+| Wavelength CNN, light | 8.2 / 4.8 / 12.3 | 378 (75.6%) | 30.1 / 23.0 / 64.8 | 69 (13.8%) |
+| Wavelength CNN, bench | 7.8 / 5.1 / 15.4 | 351 (70.2%) | 8.7 / 5.7 / 17.4 | 325 (65.0%) |
+| Three wavelength CNNs | 7.0 / 3.9 / 11.6 | 403 (80.6%) | 7.7 / 4.7 / 13.0 | 392 (78.4%) |
+
+The direct MLP passed more gratings than the single bench-trained CNN on both tests. The ensemble passed the most.
+The filter-direction study above uses separately trained models and averages ten distorted draws. Its clean ensemble
+score also happens to be 80.6%. For a comparison of filter directions, use its matched rows together.
+
+[released.npz](results/released.npz) stores test IDs, true dimensions and four prediction arrays of shape
+`[2, 500, 3]`, ordered clean then distorted. The verifier checks the test IDs and dimensions against the
+filter-direction archive and recomputes the eight rows of [released.csv](results/released.csv).
+
+```sh
+python -B -m experiments.cnn_comparison.released
+```
+
+To repeat inference, install the [experiment requirements](../requirements.txt) and prepare the 5,000 paired
+simulations as described below. From the repository root, download just the four weights into a separate folder.
+The evaluator checks their SHA-256 hashes and writes new scores to `runs/cnn_comparison/released/`.
+Random draws can differ between devices. This command reads only simulations and model weights.
+
+```sh
+hf download phdmustafayucel/ridge-grating-transmission models/mlp.pt models/cnn1d_plain.pt models/cnn1d.pt models/cnn1d_ensemble.pt --repo-type dataset --revision 775f01c7ba7cd2a57d9c37eb3449f54dd90df84e --local-dir runs/released
+python -B -m experiments.cnn_comparison.released --models runs/released/models
+```
+
 ## Check the archived results offline
 
-Run these commands from the repository root. Verification uses only NumPy and the three files in [results](results).
+Run these commands from the repository root. The filter-direction check uses NumPy and the three files listed below in [results](results).
 
 ```sh
 python -m pip install "numpy>=2.0"

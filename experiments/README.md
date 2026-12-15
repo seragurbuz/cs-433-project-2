@@ -12,6 +12,8 @@ MAE is mean absolute error. Each row uses its own grid and evaluation split.
 | Study | Question | Result on held-out simulations |
 |---|---|---|
 | [CNN comparison](cnn_comparison/README.md) | Which direction should the filters move on the main 151 × 41 grid? | Of 500 gratings, 366 passed with wavelength filters, 263 with angle filters and 76 with 2D filters. Averaging three wavelength CNNs raised the pass rate to 80.6%. |
+| [Released MLP and CNNs](cnn_comparison/README.md#released-mlp-and-cnns) | How do the published models compare on the same distorted maps? | On the same 500 test gratings with bench seed 7, 348 passed with the MLP, 325 with the bench-trained CNN and 392 with the ensemble. |
+| [Wavelength coverage](cnn_comparison/coverage/README.md) | How much do spectral range and sampling density matter? | On 500 clean test gratings, narrowing the wavelength range reduced recovery from 95.6% to 76.0%. Denser sampling of the narrow range gave 76.6%. |
 | [Dense MLP](dense_mlp/README.md) | Can a network predict transmission well enough to fit the geometry by search? | The epoch-100 checkpoint and inverse search recovered 496 of 500 gratings on a 301 × 51 grid. In a separate [full-band evaluation](dense_mlp/README.md#full-band-results), 498 of 500 passed at **10 nm**, with 0.610 nm MAE. |
 | [Kernel ridge regression](ridge/README.md) | How well does a simpler spectral similarity model work? | On 70 test gratings, the paired model's MAEs were 34.54, 27.05 and 90.76 nm for period, width and height. |
 | [Polarization](polarization/README.md) | Does using both TE and TM help at a fixed reading count? | On the 400-grating control, the forward MLP and search passed 93.00% with both polarizations, 80.25% with TE and 78.00% with TM. |
@@ -33,6 +35,9 @@ The simulation studies alone cannot establish accuracy on a fabricated chip.
   reporting evidence. The added perturbations, placements and second seed answer separate questions.
 - The main CNN results and the [archived architecture comparison](cnn_comparison/README.md)
   come from separate training runs. Use the archived numbers when comparing the three filter directions.
+- The wavelength coverage control uses three new fits per grid with detector noise during training.
+  The three grids share the same 500 test geometries as the other CNN comparisons. The wide-band
+  95.6% here and the five-fold 95.72% in the sparse-grid study come from different splits.
 
 For more detail, see the [architecture ablations](sparse_cnn/ablation/README.md),
 [calibration and resolution sweeps](sparse_cnn/robustness/README.md),

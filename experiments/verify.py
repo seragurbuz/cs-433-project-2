@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .cnn_comparison.coverage.verify import main as check_coverage
+from .cnn_comparison.released import verify as check_released
 from .cnn_comparison.verify import verify as check_cnn_comparison
 from .noise_augmentation.verify import main as check_noise
 from .polarization.verify import main as check_polarization
@@ -105,6 +107,8 @@ def main():
     verify("geometry", geometry)
     check_dense_mlp(geometry)
     check_cnn_comparison()
+    check_released()
+    check_coverage()
     check_sparse_cnn(geometry)
     check_ablation()
     validate(BUNDLE)

@@ -15,7 +15,7 @@ We measure its zero-order transmission against the wavelength (600 to 1200 nm) a
 `helpers.py` holds what the four share: reading the simulations and the measurement, the train / validation / test
 split, scaling the parameters, processing the maps (noise, blur, intensity errors, ...) and drawing the figures.
 
-See the [experiment guide](experiments/README.md) for the seven supporting studies, their results and
+See the [experiment guide](experiments/README.md) for the supporting studies, their results and
 instructions for checking the saved predictions without downloading the simulations.
 
 ## Install and get the data
@@ -146,24 +146,28 @@ Settings: `noise`, `level`, `shape`, `blur_angle`, `blur_wavelength`, `shift_ang
 
 ## Results
 
-Each row reports one run of the listed command (default settings, on one NVIDIA GeForce RTX 4070 Ti). Errors are
-mean absolute errors in nm on 500 (MLP, CNN, dense MLP) or 300 (flow) held-out simulated gratings.
+Errors are mean absolute errors in nm on 500 (MLP, CNN, dense MLP) or 300 (flow) held-out simulated gratings.
+The direct MLP and CNN rows use the [released checkpoints on matched simulations](experiments/cnn_comparison/README.md#released-mlp-and-cnns).
+The dense MLP and flow rows each report one training run.
 
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
-| `mlp.py` | 13.6 / 5.6 / 7.6 | 355 ± 10, 166 ± 8, 457 ± 10 |
-| `cnn.py` | 7.8 / 5.2 / 15.4 (8.7 / 5.7 / 17.3 with bench defects) | 352.5 ± 3.3, 192.2 ± 3.4, 466.6 ± 7.9 |
+| `mlp.py` | 13.6 / 5.6 / 7.6 (14.9 / 6.4 / 8.9 with bench defects) | 355 ± 10, 166 ± 8, 457 ± 10 |
+| `cnn.py` | 7.8 / 5.1 / 15.4 (8.7 / 5.7 / 17.4 with bench defects) | 352.5 ± 3.3, 192.2 ± 3.4, 466.6 ± 7.9 |
 | `cnn.py --ensemble` | 7.0 / 3.9 / 11.6 (7.7 / 4.7 / 13.0 with bench defects) | 336.0, 183.7, 458.1 (spread 14.8, 3.7, 16.7) |
 | `mlp_dense.py` | 1.8 / 0.4 / 0.7 (14.6 / 6.2 / 12.5 with bench defects) | 304, 200, 446 (no error bar) |
 | `flow.py` | 2.6 / 1.7 / 4.2 | 302.5 [297.5, 307.1], 204.8 [200.1, 208.8], 458.2 [445.6, 466.9] |
 
-The CNN rows come from the runs of 15 December 2026 (RTX 4070 Ti), whose models are on Hugging Face.
-In that run the ensemble recovered all three dimensions within 20 nm on 403 of 500 clean simulations
-(80.6%) and on 392 of 500 (78.4%) with the script's default draw of bench effects (seed 7).
+The CNN checkpoints come from the runs of 15 December 2026 (RTX 4070 Ti). On 500 clean simulations,
+the direct MLP, bench-trained CNN and CNN ensemble recovered all three dimensions within 20 nm on
+376 (75.2%), 351 (70.2%) and 403 (80.6%) gratings. With the same bench draw (seed 7) these counts were
+348 (69.6%), 325 (65.0%) and 392 (78.4%). The [wavelength coverage study](experiments/cnn_comparison/coverage/README.md)
+tests how the accessible spectral range affects results on these same geometries.
+
 An earlier run of the same code gave 373 of 500 (74.6%) for the single CNN, 398 of 500 (79.6%) for the
 ensemble and 76 of 500 (15.2%) for the previous 2D checkpoint; averaging ten draws of bench effects (seeds 7
 through 16) gave 76.6% for the ensemble and 70.2% for the single CNN.
-With `--plain` the single CNN gives 8.2 / 4.8 / 12.3 nm on clean simulations, 30.1 / 23.0 / 64.7 nm with bench
+With `--plain` the single CNN gives 8.2 / 4.8 / 12.3 nm on clean simulations, 30.1 / 23.0 / 64.8 nm with bench
 effects and 391.4 ± 2.4, 185.8 ± 1.8, 434.6 ± 3.8 nm on the measured sample. Both CNNs miss the
 electron-microscope period (301 nm) by many times their own error bar.
 
