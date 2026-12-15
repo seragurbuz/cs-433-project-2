@@ -43,8 +43,9 @@ measured sample, and writes the model in `models/` and a figure in `figures/`. A
 The first run of `mlp.py` or `cnn.py` reads the available pairs in `Dataset/aSiH` and keeps the result in `cache/`.
 
 `cnn.py` filters along wavelength using the TE and TM spectra at 41 angles as 82 input channels.
-It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. The downloaded `models/cnn.pt` fits only the
-previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
+It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. Hugging Face holds `models/cnn1d.pt` (default
+training), `models/cnn1d_plain.pt` (`--plain`) and `models/cnn1d_ensemble.pt` (`--ensemble`); the older
+`models/cnn.pt` fits only the previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
 also covers the angle CNN and explains how to complete the dataset if TE files are missing.
 After adding missing simulations, remove the corresponding cache file before retraining.
 
@@ -146,16 +147,20 @@ mean absolute errors in nm on 500 (MLP, CNN, dense MLP) or 300 (flow) held-out s
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
 | `mlp.py` | 13.6 / 5.6 / 7.6 | 355 ± 10, 166 ± 8, 457 ± 10 |
-| `cnn.py` | 7.0 / 4.8 / 14.7 | Printed locally by `cnn.py` |
-| `cnn.py --ensemble` | 7.1 / 4.0 / 11.4 | Printed locally by `cnn.py` |
+| `cnn.py` | 7.8 / 5.2 / 15.4 (8.7 / 5.7 / 17.3 with bench defects) | 352.5 ± 3.3, 192.2 ± 3.4, 466.6 ± 7.9 |
+| `cnn.py --ensemble` | 7.0 / 3.9 / 11.6 (7.7 / 4.7 / 13.0 with bench defects) | 336.0, 183.7, 458.1 (spread 14.8, 3.7, 16.7) |
 | `mlp_dense.py` | 1.8 / 0.4 / 0.7 (14.6 / 6.2 / 12.5 with bench defects) | 304, 200, 446 (no error bar) |
 | `flow.py` | 2.6 / 1.7 / 4.2 | 302.5 [297.5, 307.1], 204.8 [200.1, 208.8], 458.2 [445.6, 466.9] |
 
-The single 1D CNN recovered all three dimensions within 20 nm on 373 of 500 clean simulations (74.6%).
-The ensemble reached 398 of 500 (79.6%) and the previous 2D checkpoint reached 76 of 500 (15.2%).
-On the same test set with simulated bench effects, the ensemble reached 77.0% for the script's
-default draw (seed 7). Averaging ten draws (seeds 7 through 16) gave 76.6% for the ensemble and
-70.2% for the single CNN. These numbers come from the native 1D models trained here.
+The CNN rows come from the runs of 15 December 2026 (RTX 4070 Ti), whose models are on Hugging Face.
+In that run the ensemble recovered all three dimensions within 20 nm on 403 of 500 clean simulations
+(80.6%) and on 392 of 500 (78.4%) with the script's default draw of bench effects (seed 7).
+An earlier run of the same code gave 373 of 500 (74.6%) for the single CNN, 398 of 500 (79.6%) for the
+ensemble and 76 of 500 (15.2%) for the previous 2D checkpoint; averaging ten draws of bench effects (seeds 7
+through 16) gave 76.6% for the ensemble and 70.2% for the single CNN.
+With `--plain` the single CNN gives 8.2 / 4.8 / 12.3 nm on clean simulations, 30.1 / 23.0 / 64.7 nm with bench
+effects and 391.4 ± 2.4, 185.8 ± 1.8, 434.6 ± 3.8 nm on the measured sample. Both CNNs miss the
+electron-microscope period (301 nm) by many times their own error bar.
 
 The MLP, CNN and dense MLP use the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index.
 The flow uses the focused range (`P` from 250 to 400 nm) with the index unknown, so its errors cannot be
