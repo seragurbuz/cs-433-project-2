@@ -8,7 +8,7 @@ quasi-random geometries) and moves them by gradient descent until the predicted 
 It is a least-squares fit in which the network replaces the solver. Method of dense_mlp/ (S. S. Gurbuz), rewritten
 on helpers.py so that the four models share the data, the split, the bench defects and the measurement.
 
-    python mlp_dense.py               train for 100 epochs (about 50 minutes on a GPU), test, fit the measured sample
+    python mlp_dense.py               train for 100 epochs (about 50 minutes on an RTX 4070 Ti), test, fit the measured sample
     python mlp_dense.py --epochs 5    shorter training, to try the script
 
 Writes models/mlp_dense.pt and figures/mlp_dense_test.png, and prints the fit of the measured sample.
@@ -69,7 +69,8 @@ def as_points(maps):
     return maps.flatten(2).transpose(1, 2)
 
 
-def train(model, units, targets, val_units, val_targets, optical, epochs=EPOCHS, batch=BATCH, lr=LEARNING_RATE):
+def train(model, units, targets, val_units, val_targets, optical, epochs=EPOCHS, batch=BATCH, lr=LEARNING_RATE,
+          seed=42):
     """Mean squared error on random (grating, optical point) pairs; every pair is seen once per epoch.
     Keeps the weights with the lowest validation error."""
     n_points = len(optical)
@@ -77,7 +78,7 @@ def train(model, units, targets, val_units, val_targets, optical, epochs=EPOCHS,
     steps_per_epoch = math.ceil(total/batch)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=WEIGHT_DECAY)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs*steps_per_epoch, eta_min=0.06*lr)
-    torch.manual_seed(42)
+    torch.manual_seed(seed)
     best, best_weights, start = math.inf, None, time.time()
     for epoch in range(1, epochs + 1):
         model.train()

@@ -229,8 +229,8 @@ INSTRUMENT = dict(BENCH, shift_angle=(-1.5, 1.5), drop=(0, 0.9), stray=(0, 0.05)
 
 
 def process_maps(maps, noise=0.0, level=0.0, shape=0.0, blur_angle=0.0, blur_wavelength=0.0, shift_angle=0.0,
-                 shift_wavelength=0.0, drop=0.0, stray=0.0, lorentzian=False, wavelengths=WAVELENGTHS, angles=ANGLES,
-                 return_values=False):
+                 shift_wavelength=0.0, drop=0.0, cos_power=0.0, stray=0.0, lorentzian=False, wavelengths=WAVELENGTHS,
+                 angles=ANGLES, return_values=False):
     """Applies to simulated maps what a real measurement does to them. Everything is off by default.
 
     maps: [N, 2, n_wavelengths, n_angles] or one map [2, n_wavelengths, n_angles]; torch tensor or numpy array
@@ -244,7 +244,9 @@ def process_maps(maps, noise=0.0, level=0.0, shape=0.0, blur_angle=0.0, blur_wav
       shift_wavelength  offset of the wavelength scale (nm): calibration of the spectrometer
       drop              light lost at large angles: T is multiplied by 1 - drop (angle / 80 deg)^2, one drop per
                         polarization (the beam footprint grows and leaves the detector)
-      stray             constant added to T: stray light
+      cos_power         another law for the same loss: T is multiplied by cos(angle)^p, one p per polarization.
+                        Give ((low_TE, high_TE), (low_TM, high_TM)) to draw TE and TM in different ranges
+      stray            constant added to T: stray light
       lorentzian        True: the two blurs have Lorentzian wings (the width is then the half width at half maximum)
     Random errors (their size is given; a new error is drawn for every map):
       level             each polarization is multiplied by a factor between 1 - level and 1 + level: error on the
@@ -266,6 +268,9 @@ def process_maps(maps, noise=0.0, level=0.0, shape=0.0, blur_angle=0.0, blur_wav
         """The value of one setting for every map, or None when it is switched off."""
         if torch.is_tensor(value):
             values[name] = value.to(x).reshape(size)
+        elif isinstance(value, (tuple, list)) and isinstance(value[0], (tuple, list)):     # one range per column
+            low, high = (torch.tensor([float(v[k]) for v in value], device=x.device) for k in (0, 1))
+            values[name] = low + (high - low)*torch.rand(size, device=x.device)
         elif isinstance(value, (tuple, list)):
             values[name] = value[0] + (value[1] - value[0])*torch.rand(size, device=x.device)
         elif value:
@@ -283,6 +288,8 @@ def process_maps(maps, noise=0.0, level=0.0, shape=0.0, blur_angle=0.0, blur_wav
         x = _shift(x, offset/step_wavelength, axis=2)
     if (lost := setting("drop", drop, (n, 2))) is not None:
         x = x*(1 - lost[:, :, None, None]*(angles_t/80.0)**2)
+    if (power := setting("cos_power", cos_power, (n, 2))) is not None:
+        x = x*torch.cos(torch.deg2rad(angles_t)).clamp_min(0)**power[:, :, None, None]
     if (added := setting("stray", stray)) is not None:
         x = x + added[:, None, None, None]
     if level:

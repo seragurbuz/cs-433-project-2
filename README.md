@@ -37,7 +37,7 @@ repository (`measured_data/`).
 .venv\Scripts\python.exe flow.py
 ```
 
-Each command above trains its network (2 to 5 minutes on a GPU; about 50 minutes for `mlp_dense.py`), tests it on simulations it has never seen, predicts the
+Each command above trains its network (2 to 5 minutes, about 50 for `mlp_dense.py`, on one NVIDIA GeForce RTX 4070 Ti), tests it on simulations it has never seen, predicts the
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
 `--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
 The first run of `mlp.py` or `cnn.py` reads the available pairs in `Dataset/aSiH` and keeps the result in `cache/`.
@@ -47,6 +47,16 @@ It writes `models/cnn1d.pt` and `figures/cnn1d_test.png`. The downloaded `models
 previous 2D CNN. The [cnn-comparison branch](https://github.com/seragurbuz/cs-433-project-2/tree/cnn-comparison)
 also covers the angle CNN and explains how to complete the dataset if TE files are missing.
 After adding missing simulations, remove the corresponding cache file before retraining.
+
+```
+.venv\Scripts\python.exe heldout_test.py
+```
+
+`heldout_test.py` checks how each method copes with a bench it was never trained for. It passes the simulated test
+maps of the focused box through an unseen instrument (Lorentzian blur, angle and wavelength offsets, light lost as
+cos(angle)^p, stray light, level error, noise), then once more with one defect at a time, and prints the mean error
+of the dense MLP and of the flow for each case. `--seeds 0 1 2` repeats it over three trainings (the missing ones
+are trained first), `--maps 50` is a quick try. Results in `figures/heldout_test.json`.
 
 `mlp_dense.py` follows the forward-MLP method of S. S. Gürbüz (branch `feature/forward-mlp`, which also holds
 its full-band version and its noise, calibration, resolution and blur studies), rewritten on `helpers.py`.
@@ -84,7 +94,7 @@ with torch.no_grad():
 ## Folders
 
 ```
-helpers.py  mlp.py  cnn.py  mlp_dense.py  flow.py
+helpers.py  mlp.py  cnn.py  mlp_dense.py  flow.py  heldout_test.py
 measured_data/TE, TM      the measured sample, in the format of the simulations
 simulator/                the solver that made the simulations
 Dataset/aSiH/TE, TM       5000 simulated gratings, tabulated index (used by mlp.py and cnn.py)       } downloaded
@@ -126,12 +136,12 @@ helpers.process_maps(maps, **helpers.BENCH)                          # ready-mad
 ```
 
 Settings: `noise`, `level`, `shape`, `blur_angle`, `blur_wavelength`, `shift_angle`, `shift_wavelength`, `drop`,
-`stray`, `lorentzian`. See its docstring.
+`cos_power`, `stray`, `lorentzian`. See its docstring.
 
 ## Results
 
-Each row reports one run of the listed command. Errors are mean absolute errors in nm on 500 (MLP,
-CNN, dense MLP) or 300 (flow) held-out simulated gratings.
+Each row reports one run of the listed command (default settings, on one NVIDIA GeForce RTX 4070 Ti). Errors are
+mean absolute errors in nm on 500 (MLP, CNN, dense MLP) or 300 (flow) held-out simulated gratings.
 
 | | Test on simulations: `P` / `w` / `h` | Measured sample: `P`, `w`, `h` |
 |---|---|---|
@@ -152,13 +162,34 @@ The flow uses the focused range (`P` from 250 to 400 nm) with the index unknown,
 compared directly. The MLP and single CNN report one standard deviation. The flow reports a 95% interval.
 
 The reference for the measured sample is a physical fit of the same maps (the solver adjusted by least squares):
-`P` = 302, `w` = 199, `h` = 446 nm; the lithography fixes `P` near 300 nm. No electron-microscope measurement of
-the sample exists yet.
+`P` = 302, `w` = 199, `h` = 446 nm. Independent measurements agree with it: a top-view electron-microscope image
+gives `P` = 301 nm and `w` between 200 and 215 nm, and ellipsometry of a flat film of the same material gives
+`h` = 447 ± 5 nm.
 
 Simulation accuracy alone does not establish performance on a real sample with an unknown index and
 instrument effects. The MLP and CNN error bars omit variation between training runs. The dense MLP
 fits the maps and gives no error bar. The flow treats index and instrument as unknowns and agrees
 with the physical fit. Its result moves by a few nanometres between training runs (`--seed`).
+
+### A bench the networks never saw
+
+`heldout_test.py`, seed 0, 300 test maps of the focused box, mean |error| on `P` / `w` / `h` in nm:
+
+| Test | `mlp_dense.py` | `flow.py` |
+|---|---|---|
+| clean (noise 0.01) | 3.0 / 3.7 / 9.9 | 2.2 / 1.8 / 4.4 |
+| unseen instrument, all defects together | 67.0 / 37.5 / 67.0 | 3.6 / 2.5 / 6.0 |
+| Lorentzian blur only | 2.9 / 3.6 / 9.8 | 2.4 / 1.9 / 4.6 |
+| angle offset only | 3.2 / 3.6 / 9.9 | 2.3 / 1.8 / 4.2 |
+| wavelength offset only | 3.0 / 3.7 / 10.0 | 2.2 / 1.7 / 4.2 |
+| cos^p loss only | 10.0 / 5.5 / 19.6 | 2.3 / 1.8 / 4.7 |
+| stray light only | 3.0 / 3.7 / 9.9 | 2.2 / 1.7 / 4.5 |
+| level error only | 4.0 / 3.7 / 10.2 | 2.2 / 1.8 / 4.5 |
+
+No single defect breaks the dense MLP (the worst, light lost at large angles, costs it 10 nm on `P`), but together
+they do: its search explains the distorted map with another geometry. The flow, which learned to separate the
+instrument from the grating, stays within 2 to 4 nm, and its 90 % intervals still hold the truth 82 to 95 % of the
+time. On the measured sample the two agree (`P` 304 and 303 nm), so our bench is mild enough for both.
 
 ## Generating simulations
 
