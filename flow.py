@@ -6,12 +6,17 @@ k_scale) is unknown as well, and so is the instrument: the flow learns six instr
 grating, which is what makes it agree with the physical fit on the measured sample.
 
     python flow.py                     grating + instrument (12 unknowns), simulations of the "focused" box
-    python flow.py --no-instrument     grating only (6 unknowns); the bench defects are added but not inferred
+    python flow.py --training fixed    another way of degrading the training maps (ideal, fixed, family, infer):
+                                       ideal adds noise only, fixed adds the bench defects of helpers.BENCH,
+                                       family draws a whole instrument (helpers.INSTRUMENT) at every step, and
+                                       infer (the default) does the same and learns the instrument settings too
+    python flow.py --no-instrument     the same as --training fixed
     python flow.py --box broad         another set of simulations (broad, medium, focused, narrow)
     python flow.py --epochs 10         shorter training, to try the script
 
 Writes models/flow.pt, figures/flow_test.png and figures/flow_measurement.png, and prints the result for the
-measured sample. The step-by-step version is tutorial/3_flow.ipynb; the theory is tutorial/3_flow_theory.pdf.
+measured sample. Another training, box or seed adds its name to these files (models/flow_family.pt,
+models/flow_seed1.pt, ...), so the default model is never overwritten. The step-by-step version is tutorial/3_flow.ipynb; the theory is tutorial/3_flow_theory.pdf.
 """
 import argparse
 import math
@@ -135,23 +140,30 @@ def instrument_logit(values):
     return torch.log(unit/(1 - unit))
 
 
-def observe(maps, v, infer_instrument):
-    """What the bench would record for simulated maps. With infer_instrument, the settings that were drawn are
-    appended to the parameters v, so the flow learns to recover them too."""
-    if not infer_instrument:
-        return helpers.process_maps(maps, **helpers.BENCH), v
+# How the simulated maps are degraded during training, for each variant.
+TRAININGS = {"ideal": dict(noise=0.01), "fixed": helpers.BENCH, "family": helpers.INSTRUMENT,
+             "infer": helpers.INSTRUMENT}
+
+
+def observe(maps, v, training):
+    """What the bench would record for simulated maps, for one training variant of TRAININGS (True means "infer",
+    False "fixed"). With "infer", the settings that were drawn are appended to the parameters v, so the flow learns
+    to recover them too."""
+    training = {True: "infer", False: "fixed"}.get(training, training)
+    if training != "infer":
+        return helpers.process_maps(maps, **TRAININGS[training]), v
     maps, values = helpers.process_maps(maps, **helpers.INSTRUMENT, return_values=True)
     return maps, torch.cat([v, instrument_logit(values)], 1)
 
 
-def train(flow, x_train, v_train, x_val, v_val, infer_instrument, epochs=EPOCHS, batch=BATCH, lr=LEARNING_RATE,
+def train(flow, x_train, v_train, x_val, v_val, training, epochs=EPOCHS, batch=BATCH, lr=LEARNING_RATE,
           report_every=25):
     """Maximises log q(true parameters | map) on the training set; keeps the best model on the validation set."""
     optimizer = torch.optim.AdamW(flow.parameters(), lr=lr, weight_decay=1e-4)
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, lr, total_steps=epochs*math.ceil(len(x_train)/batch))
     generator_state = torch.random.get_rng_state()
     torch.manual_seed(1234)
-    x_val, v_val = observe(x_val, v_val, infer_instrument)      # one fixed draw of the defects for the validation
+    x_val, v_val = observe(x_val, v_val, training)      # one fixed draw of the defects for the validation
     torch.random.set_rng_state(generator_state)
 
     best_loss, best_weights, start = np.inf, None, time.time()
@@ -160,7 +172,7 @@ def train(flow, x_train, v_train, x_val, v_val, infer_instrument, epochs=EPOCHS,
         order = torch.randperm(len(x_train), device=x_train.device)
         for i in range(0, len(x_train), batch):
             chosen = order[i:i + batch]
-            maps, v = observe(x_train[chosen], v_train[chosen], infer_instrument)
+            maps, v = observe(x_train[chosen], v_train[chosen], training)
             loss = -flow.log_prob(v, maps).mean()
             optimizer.zero_grad()
             loss.backward()
@@ -211,12 +223,15 @@ def plot_posterior(samples, names, path, title=""):
     return helpers._finish(fig, path)
 
 
-def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
+def run(box="focused", training="infer", epochs=EPOCHS, seed=0):
     """Train on simulations from one parameter box, test on held-out scans, and fit the measured sample.
 
     Report test MAE and 90% interval coverage, then report 95% intervals for the measurement.
     Save the trained flow and its parameter bounds for reuse.
     """
+    infer_instrument = training == "infer"
+    stem = "flow" + "".join(f"_{part}" for part, default in ((training, "infer"), (box, "focused"), (f"seed{seed}", "seed0"))
+                            if part != default)
     torch.manual_seed(seed)
     data = helpers.load_index_simulations(box)
     lo, hi = helpers.box_limits(box, 6)
@@ -226,14 +241,14 @@ def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
     pixel_mean, pixel_std = helpers.pixel_statistics(maps[i_train])
     flow = PosteriorFlow(pixel_mean, pixel_std, dim=12 if infer_instrument else 6).to(helpers.DEVICE)
     print(f"Flow: {sum(p.numel() for p in flow.parameters())/1e6:.1f} million weights, {len(i_train)} training maps "
-          f"of the '{box}' box, {flow.dim} unknowns, on {helpers.DEVICE}")
+          f"of the '{box}' box, training '{training}', {flow.dim} unknowns, on {helpers.DEVICE}")
 
-    train(flow, maps[i_train], v[i_train], maps[i_val], v[i_val], infer_instrument, epochs)
+    train(flow, maps[i_train], v[i_train], maps[i_val], v[i_val], training, epochs)
 
     # Test: each test map is "measured" by a bench drawn at random, then its posterior is sampled.
     torch.manual_seed(7)
     truth = data["params"][i_test]
-    observed, _ = observe(maps[i_test], v[i_test], infer_instrument)
+    observed, _ = observe(maps[i_test], v[i_test], training)
     samples = helpers.from_logit(posterior(flow, observed)[..., :6], lo, hi)             # [N, n, 6]
     median = np.median(samples, 1)
     low, high = np.percentile(samples, [5, 95], 1)
@@ -243,7 +258,7 @@ def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
                                                                    for n, c in zip(helpers.NAMES, inside)))
     helpers.plot_predictions(truth[:, :3], median[:, :3], (high - low)[:, :3]/3.29, colour=helpers.COBALT,
                              title="Flow on the test set: posterior median (nm)",
-                             path=helpers.ROOT/"figures"/"flow_test.png")
+                             path=helpers.ROOT/"figures"/f"{stem}_test.png")
 
     measured, _ = helpers.fill_missing(helpers.load_measurement(), pixel_mean)
     drawn = posterior(flow, torch.tensor(measured[None], device=helpers.DEVICE), n=5000)[0]
@@ -257,12 +272,12 @@ def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
         instrument = instrument_settings(drawn[:, 6:])
         print("      instrument: " + ", ".join(f"{n} {np.median(s):.3g}" for n, s in zip(INSTRUMENT_NAMES, instrument.T)))
         names, shown = names + INSTRUMENT_NAMES, np.concatenate([grating, instrument], 1)
-    plot_posterior(shown[:, :6], names[:6], helpers.ROOT/"figures"/"flow_measurement.png",
+    plot_posterior(shown[:, :6], names[:6], helpers.ROOT/"figures"/f"{stem}_measurement.png",
                    "Posterior for the measured sample")
 
-    path = helpers.ROOT/"models"/"flow.pt"
+    path = helpers.ROOT/"models"/f"{stem}.pt"
     path.parent.mkdir(exist_ok=True)
-    torch.save(dict(weights=flow.state_dict(), lo=lo, hi=hi, box=box, infer_instrument=infer_instrument,
+    torch.save(dict(weights=flow.state_dict(), lo=lo, hi=hi, box=box, training=training, infer_instrument=infer_instrument,
                     wavelengths=data["wavelengths"], angles=data["angles"]), path)
     print(f"   model: {path}")
     return flow
@@ -271,8 +286,10 @@ def run(box="focused", infer_instrument=True, epochs=EPOCHS, seed=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--box", default="focused", choices=list(helpers.GEOMETRY_BOXES))
-    parser.add_argument("--no-instrument", action="store_true", help="do not infer the instrument settings")
+    parser.add_argument("--training", default="infer", choices=list(TRAININGS),
+                        help="how the training maps are degraded (default: infer)")
+    parser.add_argument("--no-instrument", action="store_true", help="the same as --training fixed")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
-    run(args.box, not args.no_instrument, args.epochs, args.seed)
+    run(args.box, "fixed" if args.no_instrument else args.training, args.epochs, args.seed)

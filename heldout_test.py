@@ -8,6 +8,10 @@ see which one hurts which method.
 
     python heldout_test.py                        dense MLP and flow, the trained models of models/, all tests
     python heldout_test.py --methods dense        one method only (dense, flow)
+    python heldout_test.py --methods flow-ideal flow-fixed flow-family flow --seeds 0 1 2
+                                                  the four trainings of the flow (flow.py --training ...), three
+                                                  seeds each: the flow table of the report (add
+                                                  --out heldout_flows.json to keep figures/heldout_test.json)
     python heldout_test.py --seeds 0 1 2          three trainings of each method; the missing ones are trained
                                                   first (the dense MLP takes about 50 min on an RTX 4070 Ti)
     python heldout_test.py --only held-out        some tests only (names as printed in the table)
@@ -15,8 +19,9 @@ see which one hurts which method.
 
 The dense MLP (mlp_dense.py) is trained on ideal maps of the broad box; it reads a map by a search. The flow
 (flow.py) is trained on the focused box with random instruments, which it infers together with the geometry.
-Seed 0 uses models/mlp_dense.pt and models/flow.pt; the other seeds are saved in models/heldout/.
-Writes figures/heldout_test.json and prints one table.
+Seed 0 uses models/mlp_dense.pt and models/flow.pt; the other seeds and the other trainings of the flow are saved
+in models/heldout/. For every flow, the table also gives how often the truth falls inside its 90 % interval.
+Writes figures/heldout_test.json (or the file given by --out) and prints one table.
 """
 import argparse
 import json
@@ -78,27 +83,38 @@ def dense_reader(seed, epochs):
     return read
 
 
-def flow_reader(seed, epochs):
-    """Loads (or trains) the flow of this seed. Returns read(maps) -> posterior median and 90 % interval of P, w, h."""
+FLOWS = {"flow": "infer", "flow-family": "family", "flow-fixed": "fixed", "flow-ideal": "ideal"}
+
+
+def flow_reader(seed, epochs, training="infer"):
+    """Loads (or trains) the flow of this seed and training (see flow.TRAININGS). Returns read(maps) -> posterior
+    median and 90 % interval of P, w, h."""
     data = helpers.load_index_simulations("focused")
     lo, hi = helpers.box_limits("focused", 6)
     maps = torch.tensor(data["maps"], device=helpers.DEVICE)
     v = torch.tensor(helpers.to_logit(data["params"], lo, hi), dtype=torch.float32, device=helpers.DEVICE)
     i_train, i_val, _ = helpers.split(len(maps))
     pixel_mean, pixel_std = helpers.pixel_statistics(maps[i_train])
-    path = MODELS/"flow.pt" if seed == 0 else MODELS/"heldout"/f"flow_seed{seed}.pt"
+    infer = training == "infer"
+    if infer:
+        path = MODELS/"flow.pt" if seed == 0 else MODELS/"heldout"/f"flow_seed{seed}.pt"
+    else:
+        path = MODELS/"heldout"/f"flow_{training}_seed{seed}.pt"
     torch.manual_seed(seed)
-    model = flow_module.PosteriorFlow(pixel_mean, pixel_std, dim=12).to(helpers.DEVICE)
+    model = flow_module.PosteriorFlow(pixel_mean, pixel_std, dim=12 if infer else 6).to(helpers.DEVICE)
     saved = torch.load(path, weights_only=False) if path.exists() else None
-    if saved is not None and (saved.get("box") != "focused" or not saved.get("infer_instrument")):
-        raise SystemExit(f"{path} was not trained with 'python flow.py' (focused box, instrument inferred)")
+    if saved is not None:
+        trained = saved.get("training", "infer" if saved.get("infer_instrument") else "fixed")
+        if saved.get("box") != "focused" or trained != training:
+            raise SystemExit(f"{path} was not trained on the focused box with --training {training}")
     if saved is not None:
         model.load_state_dict(saved["weights"])
     else:
-        print(f"   training the flow, seed {seed} ({path.name} not found)")
-        flow_module.train(model, maps[i_train], v[i_train], maps[i_val], v[i_val], True, epochs)
+        print(f"   training the flow ({training}), seed {seed} ({path.name} not found)")
+        flow_module.train(model, maps[i_train], v[i_train], maps[i_val], v[i_val], training, epochs)
         path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(dict(weights=model.state_dict(), lo=lo, hi=hi, box="focused", infer_instrument=True,
+        torch.save(dict(weights=model.state_dict(), lo=lo, hi=hi, box="focused", training=training,
+                        infer_instrument=infer,
                         wavelengths=data["wavelengths"], angles=data["angles"]), path)
 
     def read(observed):
@@ -109,7 +125,7 @@ def flow_reader(seed, epochs):
     return read
 
 
-def main(methods, seeds, only, n_maps, dense_epochs, flow_epochs):
+def main(methods, seeds, only, n_maps, dense_epochs, flow_epochs, out_name="heldout_test.json"):
     focused = helpers.load_index_simulations("focused")
     i_test = helpers.split(len(focused["maps"]))[2][:n_maps]
     clean = torch.tensor(focused["maps"][i_test], device=helpers.DEVICE)
@@ -126,17 +142,18 @@ def main(methods, seeds, only, n_maps, dense_epochs, flow_epochs):
     for method in methods:
         for seed in seeds:
             start = time.time()
-            reader = (dense_reader(seed, dense_epochs) if method == "dense" else flow_reader(seed, flow_epochs))
+            reader = (dense_reader(seed, dense_epochs) if method == "dense"
+                      else flow_reader(seed, flow_epochs, FLOWS[method]))
             entry = {}
             for name, maps in observed.items():
                 out = reader(maps)
                 entry[name] = dict(error=np.abs(out["value"] - truth).mean(0).tolist())
                 if "low" in out:
                     entry[name]["coverage90"] = ((truth >= out["low"]) & (truth <= out["high"])).mean(0).tolist()
-                print(f"   {method:5s} seed {seed}  {name:18s} mean |error| P, w, h = "
+                print(f"   {method:11s} seed {seed}  {name:18s} mean |error| P, w, h = "
                       + " / ".join(f"{e:5.1f}" for e in entry[name]["error"]) + " nm", flush=True)
             entry["measured sample"] = reader(measured)["value"][0].tolist()
-            print(f"   {method:5s} seed {seed}  measured sample: "
+            print(f"   {method:11s} seed {seed}  measured sample: "
                   + ", ".join(f"{n} {v:.0f}" for n, v in zip("Pwh", entry["measured sample"]))
                   + f" nm   ({time.time() - start:.0f} s)", flush=True)
             results[f"{method} seed {seed}"] = entry
@@ -151,12 +168,18 @@ def main(methods, seeds, only, n_maps, dense_epochs, flow_epochs):
             error = np.mean([results[f"{method} seed {s}"][name]["error"] for s in seeds], 0)
             row += f"{' / '.join(f'{e:.1f}' for e in error):>24s}"
         print(row)
-    if "flow" in methods:
-        print("flow, truth inside the 90 % interval (P / w / h): " + "; ".join(
-            f"{name} " + " / ".join(f"{100*c:.0f}" for c in np.mean(
-                [results[f"flow seed {s}"][name]["coverage90"] for s in seeds], 0)) + " %" for name in tests))
+    row = f"{'measured sample':20s}"
+    for method in methods:
+        value = np.mean([results[f"{method} seed {s}"]["measured sample"] for s in seeds], 0)
+        row += f"{', '.join(f'{e:.0f}' for e in value):>24s}"
+    print(row)
+    for method in methods:
+        if method in FLOWS:
+            print(f"{method}, truth inside the 90 % interval (P / w / h): " + "; ".join(
+                f"{name} " + " / ".join(f"{100*c:.0f}" for c in np.mean(
+                    [results[f"{method} seed {s}"][name]["coverage90"] for s in seeds], 0)) + " %" for name in tests))
 
-    path = helpers.ROOT/"figures"/"heldout_test.json"
+    path = helpers.ROOT/"figures"/out_name
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(dict(n_maps=len(i_test), tests={k: str(v) for k, v in tests.items()},
                                     results=results), indent=1))
@@ -165,11 +188,12 @@ def main(methods, seeds, only, n_maps, dense_epochs, flow_epochs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--methods", nargs="+", default=["dense", "flow"], choices=["dense", "flow"])
+    parser.add_argument("--methods", nargs="+", default=["dense", "flow"], choices=["dense", *FLOWS])
     parser.add_argument("--seeds", nargs="+", type=int, default=[0])
     parser.add_argument("--only", nargs="+", choices=list(TESTS), metavar="TEST", help=", ".join(TESTS))
     parser.add_argument("--maps", type=int, default=None, help="number of test maps (default: all 300)")
     parser.add_argument("--dense-epochs", type=int, default=mlp_dense.EPOCHS)
     parser.add_argument("--flow-epochs", type=int, default=flow_module.EPOCHS)
+    parser.add_argument("--out", default="heldout_test.json", help="file written in figures/")
     a = parser.parse_args()
-    main(a.methods, a.seeds, a.only, a.maps, a.dense_epochs, a.flow_epochs)
+    main(a.methods, a.seeds, a.only, a.maps, a.dense_epochs, a.flow_epochs, a.out)

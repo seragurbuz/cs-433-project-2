@@ -42,7 +42,7 @@ repository (`measured_data/`).
 
 Each command above trains its network (2 to 5 minutes, about 50 for `mlp_dense.py`, on one NVIDIA GeForce RTX 4070 Ti), tests it on simulations it has never seen, predicts the
 measured sample, and writes the model in `models/` and a figure in `figures/`. Add `--epochs 10` for a quick try,
-`--plain` (MLP, CNN) to train without the defects of a bench, `--no-instrument` or `--box broad` (flow).
+`--plain` (MLP, CNN) to train without the defects of a bench, `--training family`, `--no-instrument` or `--box broad` (flow).
 The first run of `mlp.py` or `cnn.py` reads the available pairs in `Dataset/aSiH` and keeps the result in `cache/`.
 
 `cnn.py` filters along wavelength using the TE and TM spectra at 41 angles as 82 input channels.
@@ -208,6 +208,47 @@ No single defect breaks the dense MLP (the worst, light lost at large angles, co
 they do: its search explains the distorted map with another geometry. The flow, which learned to separate the
 instrument from the grating, stays within 2 to 4 nm, and its 90 % intervals still hold the truth 82 to 95 % of the
 time. On the measured sample the two agree (`P` 304 and 303 nm), so our bench is mild enough for both.
+
+## Reproducing the report
+
+Every table of the report comes from the commands below, run from this folder after the download. A new training
+gives numbers within a few nanometres of the report, because the networks start from random weights and the bench
+defects are drawn at random.
+
+| Report | Command | Notes |
+|---|---|---|
+| Table I, CNN (ideal) | `cnn.py --plain` | or load `models/cnn1d_plain.pt` |
+| Table I, CNN (fixed) | `cnn.py` | `models/cnn1d.pt` |
+| Table I, 3 CNNs (fixed) | `cnn.py --ensemble` | `cnn.py --ensemble --load` reuses `models/cnn1d_ensemble.pt` |
+| Table I, MLP (ideal) | `mlp.py --plain` | writes `models/mlp.pt`: rename the default model first; `models/mlp_plain.pt` on Hugging Face |
+| Table I, MLP (fixed) | `mlp.py` | `models/mlp.pt` |
+| Table I, dense MLP | `mlp_dense.py` | about 50 min of training; `models/mlp_dense.pt` |
+| Table I, box centre | none | the centre of the broad box: `P` 600, `w` 300, `h` 650 nm |
+| Table II, the four flows | `heldout_test.py --methods flow-ideal flow-fixed flow-family flow --seeds 0 1 2 --only clean held-out --out heldout_flows.json` | 11 trainings, about 25 min |
+| Table II, dense MLP | `heldout_test.py --methods dense --seeds 0 1 2 --only clean held-out --out heldout_dense.json` | two extra trainings of about 50 min |
+| Table III | the commands of Table I, plus `flow.py --seed 0`, `1` and `2` | `flow.py` prints the 95 % interval of each seed |
+
+`flow.py --training ideal|fixed|family|infer` trains one variant of the flow alone. `ideal` adds detector noise
+only, `fixed` adds the bench defects of `helpers.BENCH`, `family` draws a whole instrument (`helpers.INSTRUMENT`)
+at every step and `infer` (the default) does the same while learning the instrument settings as six extra unknowns.
+
+Running the Table II command on 18 December 2026 gave, averaged over three seeds (300 test maps, coverage of the
+90 % interval on `P`, clean / held-out instrument):
+
+| Flow training | Clean: `P` / `w` / `h` | Held-out instrument: `P` / `w` / `h` | Coverage on `P` | Measured sample |
+|---|---|---|---|---|
+| ideal | 3.2 / 2.6 / 6.8 | 30.5 / 21.8 / 45.3 | 0.86 / 0.40 | 373, 196, 497 |
+| fixed | 2.2 / 1.7 / 4.2 | 3.8 / 3.1 / 8.2 | 0.89 / 0.74 | 305, 207, 457 |
+| family | 2.4 / 1.7 / 4.1 | 3.0 / 2.1 / 4.8 | 0.88 / 0.83 | 305, 204, 458 |
+| family + infer | 2.1 / 1.7 / 4.2 | 3.4 / 2.4 / 5.8 | 0.92 / 0.83 | 303, 202, 458 |
+
+These match the report within a few nanometres and a few points of coverage. The largest difference is the
+held-out coverage of the ideal flow, 0.40 here against 0.29 in the report: in both runs it collapses while the
+family variants stay above 0.8, which is the result the report relies on.
+
+Two statements of the report cannot be reproduced from this repository. The least-squares fit of the measured
+sample (302, 199, 446 nm) calls the modal solver of the separate package `modal`, which is not published yet. The
+comparison with the Cramér–Rao bound in the discussion comes from code that is not in this repository either.
 
 ## Generating simulations
 
