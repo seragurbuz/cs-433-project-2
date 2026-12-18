@@ -171,6 +171,10 @@ With `--plain` the single CNN gives 8.2 / 4.8 / 12.3 nm on clean simulations, 30
 effects and 391.4 ± 2.4, 185.8 ± 1.8, 434.6 ± 3.8 nm on the measured sample. Both CNNs miss the
 electron-microscope period (301 nm) by many times their own error bar.
 
+With `--plain` the MLP gives 14.0 / 5.4 / 12.8 nm on clean simulations, 35.4 / 22.7 / 34.4 nm with bench effects
+and 431 ± 7, 153 ± 4, 428 ± 11 nm on the measured sample. This model is `models/mlp_plain.pt` on Hugging Face.
+`mlp.py --plain` itself writes `models/mlp.pt`, so rename the default model first if you want to keep both.
+
 The MLP, CNN and dense MLP use the broad range of `Dataset/` (`P` from 200 to 1000 nm) with a fixed index.
 The flow uses the focused range (`P` from 250 to 400 nm) with the index unknown, so its errors cannot be
 compared directly. The MLP and single CNN report one standard deviation. The flow reports a 95% interval.
